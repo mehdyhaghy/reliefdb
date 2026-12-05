@@ -14,16 +14,13 @@ Fresh production databases get no sample accounts unless `SEED_ADMIN_PASSWORD` a
 
 ## Updating
 
+Push to `main`, then on the server, as root:
+
 ```sh
-git archive HEAD | tar -x -C /tmp/reliefdb-export
-rsync -az --delete --exclude=/.env.production --exclude=/deploy/secrets/ \
-  --exclude=/deploy/ssl/ --exclude=/deploy/backup/ /tmp/reliefdb-export/ root@<host>:/opt/reliefdb/
-ssh root@<host> 'cd /opt/reliefdb && sh deploy/vps.sh'
+sh /opt/reliefdb/deploy/deploy.sh
 ```
 
-`--delete` is required: production eager-loads `lib/`, so removed files must not linger.
-
-`sh deploy/update_ccc.sh` does all of this from a dev machine: it snapshots the database first (keeping the newest 3 snapshots in `deploy/backup/`), has the server fetch the latest `main` from GitHub and runs `deploy/vps.sh`, which also removes Docker build cache and images unused for 7 days. Deploys come only from GitHub: push to `main` first; the server fetches it with a read-only deploy key into `/opt/reliefdb-src.git` (one-time setup: `deploy/setup_github_source.sh`). The scripts that reach the server read its address and SSH key from `deploy/host.env`, which is not in git: copy `deploy/host.env.example`.
+It snapshots the database first (keeping the newest 3 snapshots in `deploy/backup/`), fetches the latest `main` from GitHub with a read-only deploy key into `/opt/reliefdb-src.git`, copies it into `/opt/reliefdb` (with `--delete`, since production eager-loads `lib/` and removed files must not linger) and runs `deploy/vps.sh`, which also removes Docker build cache and images unused for 7 days. Deploys come only from GitHub; nothing is copied from a dev machine. Only one deploy runs at a time. One-time setup of the deploy key: `deploy/setup_github_source.sh`. The dev-machine scripts that reach the server (diagnostics, data fixes) read its address and SSH key from `deploy/host.env`, which is not in git: copy `deploy/host.env.example`.
 
 Inspect: `docker compose --env-file .env.production -f deploy/docker-compose.prod.yml ps` (or `logs --tail=100 web`).
 
@@ -56,7 +53,7 @@ The site is HTTPS-only: port 80 serves nothing but a `308` redirect to HTTPS, Ra
 
 DigitalOcean blocks outbound SMTP (25/465/587), so account mail goes through **Mailjet** on port 2525: sign-up verification, password reset and account-deactivated notices, each as plain text plus an HTML version in the email theme (Admin → Site settings → Theme).
 
-- `.env.production`: `SMTP_ADDRESS=in-v3.mailjet.com`, `SMTP_PORT=2525`, `SMTP_USERNAME`/`SMTP_PASSWORD` = Mailjet API key/secret key, `MAIL_FROM=noreply@reliefdb.org` (the sender) and `ADMIN_EMAIL=info@reliefdb.org` (the public contact in "email us" links). Change them, then redeploy (`sh deploy/update_ccc.sh`): the app reads them at start.
+- `.env.production`: `SMTP_ADDRESS=in-v3.mailjet.com`, `SMTP_PORT=2525`, `SMTP_USERNAME`/`SMTP_PASSWORD` = Mailjet API key/secret key, `MAIL_FROM=noreply@reliefdb.org` (the sender) and `ADMIN_EMAIL=info@reliefdb.org` (the public contact in "email us" links). Change them, then redeploy (`sh /opt/reliefdb/deploy/deploy.sh` on the server): the app reads them at start.
 - Sending domain `reliefdb.org` is validated in Mailjet; its DNS has DKIM (`mailjet._domainkey`), DMARC (`p=none`) and an MX for the registrar's email. SPF is checked against Mailjet's own bounce domain, so reliefdb.org's SPF records don't affect Mailjet mail.
 - Admin → Announcements sends occasional emails to users, a few at a time within **Emails per day** (Admin → Site settings, 150 by default) so password resets keep room in the free plan's 200 a day.
 - Mailjet adds its own `List-Unsubscribe` header to every email and replaces ours, so mail programs' Unsubscribe button goes to Mailjet. Mailjet reports those unsubscribes, spam reports and hard bounces to `/mailjet/events/<MAILJET_EVENTS_SECRET>`, which turns off all but account emails for that person. Set `MAILJET_EVENTS_SECRET` (`openssl rand -hex 32`), redeploy, then register once: `docker compose ... exec web bin/rails mailjet:register_events`. Every email carries `X-MJ-CustomID: reliefdb...`, so reports about other sites' emails on the same Mailjet account are ignored.

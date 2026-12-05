@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs on the production server: fetches the latest main from GitHub with the read-only deploy key
-# into /opt/reliefdb-src.git and puts it in /opt/reliefdb. deploy/update_ccc.sh runs this file
+# into /opt/reliefdb-src.git and puts it in /opt/reliefdb. deploy/deploy.sh runs this file
 # from the fetched main, so nothing comes from a dev machine. One-time setup:
 # deploy/setup_github_source.sh.
 set -eu
