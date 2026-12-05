@@ -1,0 +1,13 @@
+<% @title = t(".title") %>
+<div class="error-page">
+  <div class="error-content">
+    <%= icon "lock", class: "icon-4x error-icon" %>
+    <h1><%= t(".heading") %></h1>
+    <p><%= t(".message") %></p>
+    <div class="error-actions">
+      <%= link_to t("errors.actions.login"), { controller: "/user", action: "login" }, class: "btn btn-primary" %>
+      <%= link_to t("errors.actions.home"), root_path, class: "btn btn-secondary" %>
+      <%= link_to t("errors.actions.sign_up"), { controller: "/user", action: "signup" }, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>

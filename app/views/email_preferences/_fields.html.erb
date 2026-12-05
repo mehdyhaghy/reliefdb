@@ -1,0 +1,18 @@
+<%# Email choices, on the account page and on the page opened from an email's link. %>
+<fieldset class="form-section email-preferences">
+  <legend><%= t("email_preferences.fields.heading") %></legend>
+  <p class="field-help"><%= t("email_preferences.fields.intro") %></p>
+  <% EmailPreference::KINDS.each_key do |kind| %>
+    <div class="form-field checkbox-field">
+      <%= hidden_field_tag "email[#{kind}]", "0", id: nil %>
+      <label><%= check_box_tag "email[#{kind}]", "1", user.email_choice(kind), id: "email_#{kind}" %>
+        <%= t("email_preferences.fields.kinds.#{kind}") %></label>
+      <small class="field-help"><%= t("email_preferences.fields.help.#{kind}") %></small>
+    </div>
+  <% end %>
+  <div class="form-field checkbox-field">
+    <%= hidden_field_tag "email[all_off]", "0", id: nil %>
+    <label><%= check_box_tag "email[all_off]", "1", user.emails_off_at.present?, id: "email_all_off" %>
+      <%= t("email_preferences.fields.all_off") %></label>
+  </div>
+</fieldset>

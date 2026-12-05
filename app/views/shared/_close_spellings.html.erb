@@ -1,0 +1,2 @@
+<%# Searches match the exact spelling; this also finds close spellings of a typo (bug bash 261019-001). %>
+<label class="list-checkbox"><input type="checkbox" name="close" value="1" <%= "checked" if close_spellings? %>> <%= t("shared.close_spellings") %></label>

@@ -1,0 +1,14 @@
+<%# Footer language picker: interface text only; what people enter stays as entered. Each language
+    has its own address (SiteLanguage); admin pages are English only. %>
+<% unless admin_page? %>
+<nav class="language-picker" aria-label="<%= t("layouts.footer.language") %>">
+  <%= icon "world" %>
+  <% SiteLanguage::ALL.each do |code, language| %>
+    <% if I18n.locale == code %>
+      <span aria-current="true" lang="<%= language[:tag] %>"><%= language[:name] %></span>
+    <% else %>
+      <%= link_to language[:name], localized_path(code, link_query_parameters), lang: language[:tag], hreflang: language[:tag] %>
+    <% end %>
+  <% end %>
+</nav>
+<% end %>

@@ -1,0 +1,484 @@
+es:
+  about:
+    feedback:
+      thanks: "¡Gracias! Leemos cada mensaje."
+    suggest:
+      wrong_answer: "La respuesta a la suma no era correcta. Pruebe con la nueva."
+      thanks: ¡Gracias! Revisaremos su sugerencia.
+      too_many: Demasiadas sugerencias en poco tiempo. Inténtelo de nuevo en unos minutos.
+    cookie_policy:
+      title: "Cookies"
+      heading: "Cookies"
+      description: "Las cookies son pequeños archivos que se guardan en su dispositivo. Aquí están todas las que usa este sitio y su decisión sobre las opcionales."
+      saved: "Se guardó su configuración de cookies."
+      essential_heading: "Cookies esenciales"
+      essential_intro: "Hacen que el sitio funcione, por eso siempre están activas."
+      optional_heading: "Cookies opcionales"
+      optional_intro: "Solo se usan si acepta las cookies opcionales."
+      name: "Nombre"
+      purpose: "Para qué sirve"
+      expires: "Vence"
+      session_purpose: "Mantiene su sesión iniciada y protege los formularios."
+      session_expires: "Al cerrar el navegador, o a los 7 días con \"Mantener la sesión iniciada\""
+      consent_purpose: "Recuerda su decisión en esta página."
+      one_year: "1 año"
+      two_years: "2 años"
+      tab_storage: "Almacenamiento de la pestaña"
+      tab_purpose: "Recuerda búsquedas y filtros de las listas mientras la pestaña está abierta."
+      tab_expires: "Al cerrar la pestaña"
+      locale_purpose: "Recuerda su idioma, así el idioma de su navegador solo elige su primera página. Sin consentimiento se guarda solo durante esta visita."
+      locale_expires: "1 año"
+      browser_storage: "Almacenamiento del navegador"
+      announcement_purpose: "Recuerda que cerró un aviso."
+      until_cleared: "Hasta que borre los datos del sitio"
+      ga_purpose: "Google Analytics: cuenta las visitas y las páginas vistas."
+      no_ads: "No usamos cookies de publicidad ni de rastreo."
+      choice_heading: "Su decisión"
+      current_none: "Aún no ha elegido. Las cookies opcionales están desactivadas hasta que las acepte."
+      current_accepted: "Aceptó las cookies opcionales."
+      current_rejected: "Rechazó las cookies opcionales."
+    contact:
+      show_email: "Mostrar correo"
+      feedback:
+        heading: "Envíenos sus comentarios"
+        intro: "Cuéntenos qué funciona, qué falta o qué salió mal. Leemos cada mensaje."
+        message: "Sus comentarios"
+        message_placeholder: "¿Qué buscaba? ¿Qué mejoraría el sitio?"
+        submit: "Enviar comentarios"
+      suggest:
+        heading: ¿Conoce una organización que falta?
+        intro: Cuéntenos sobre un refugio, banco de alimentos o grupo que ayude a la gente. Revisamos cada sugerencia antes de agregarla.
+        name: Nombre de la organización
+        place: Ciudad y país
+        place_placeholder: "Acton, MA, US"
+        website: Sitio web
+        contact: Su correo (opcional)
+        contact_help: Solo si quiere que le respondamos. Nunca se muestra en el sitio.
+        details: ¿Qué hacen?
+        details_placeholder: Servicios, horario, a quién ayudan…
+        submit: Enviar sugerencia
+        check: "¿Cuánto es %{sum}?"
+        check_help: "Responda con un número, para saber que es una persona."
+      heading: Contacto
+      general: Consultas generales
+      support: Soporte técnico
+    donate:
+      title: Donar al Citizen Action Team
+      eyebrow: Donar
+      heading: Donaciones al Citizen Action Team
+      description: Ayudamos a las personas a encontrar, donar y ofrecer servicios y suministros de ayuda humanitaria.
+      funds_heading: Donar fondos
+      check_heading: Donar con cheque
+      check_payee: 'Emita su cheque a nombre de:'
+      send_to: 'Envíelo a:'
+      check_notice_html: "<strong>Importante:</strong> avísenos que lo está enviando para que podamos confirmar que lo recibimos."
+      online_heading: Donaciones en línea
+      paypal_heading: Donaciones por PayPal
+      online_intro: 'Puede donar en línea:'
+      online_button: Donar en línea
+      paypal_intro: 'También puede donar por PayPal. Para donaciones por PayPal, escríbanos a:'
+      informed_heading: "¡Donantes, infórmense!"
+      not_charity_html: "<strong>No somos una organización benéfica.</strong> Somos una red de personas que se brindan ayuda mutua."
+      maintenance: Todas las donaciones se usarán para mantener la base de datos.
+      questions_html: "¿Preguntas sobre las donaciones? Escriba a %{email}."
+      about_heading: Acerca de la base de datos de ayuda
+      about_tool_html: La base de datos de ayuda del Citizen Action Team es una herramienta para coordinar la ayuda en desastres. Conectamos a quienes necesitan asistencia con quienes pueden brindarla durante emergencias y crisis humanitarias prolongadas.
+      about_mission: 'Nuestra misión va más allá de la respuesta tradicional a desastres: reconocemos que la pobreza y la destrucción ambiental son desastres continuos que requieren la misma respuesta coordinada y el mismo enfoque de compartir recursos.'
+      what_heading: Lo que hacemos
+      what_database: Mantenemos una base de datos de ayuda en desastres
+      what_volunteers: Conectamos voluntarios con organizaciones que necesitan ayuda
+      what_resources: Coordinamos la distribución de recursos durante emergencias
+      what_community: Apoyamos la autoorganización de las comunidades
+      impact_heading: Nuestro impacto
+      impact_katrina: Creada después del huracán Katrina
+      impact_mutual_aid: Red de ayuda mutua entre pares
+      impact_volunteer: Organización formada solo por voluntarios
+      impact_since: Al servicio de las comunidades desde 2005
+      learn_more: Más información sobre nosotros
+      contact_us: Contáctenos
+      copyright: Copyright 2021–%{year} Citizen Action Team. Todos los derechos reservados.
+    faq:
+      title: Preguntas frecuentes
+      eyebrow: Ayuda
+      heading: Preguntas frecuentes
+      description_html: Seleccione una pregunta para ver la respuesta. Para instrucciones paso a paso, consulte la %{help_link}.
+      help_link: página de ayuda
+    help:
+      title: Ayuda y preguntas frecuentes
+      eyebrow: Ayuda
+      heading_html: Ayuda y preguntas frecuentes
+      description: Respuestas a preguntas comunes y una guía paso a paso para registrar un nuevo centro con lo que tiene y lo que necesita.
+      toc_label: En esta página
+      faq_heading: Preguntas frecuentes
+      edit_faq: Editar las preguntas frecuentes
+      entering_heading: Cómo registrar nuevos centros
+      guides_heading: Guías de las listas
+      more_help: Más ayuda
+      faq_more_html: Para cualquier otra consulta, %{email_link}.
+      email_us: escríbanos
+      entering_intro: Esta guía explica cómo ingresar información nueva en la base de datos. Puede imprimirla para consultarla mientras realiza el proceso por primera vez.
+      before_heading: Antes de comenzar
+      before_intro_html: 'Si no tiene prisa, recorra primero el sitio para ver cómo está organizado. Lo más importante es entender que hay dos tipos de registros:'
+      before_facilities_html: Los <strong>%{link}</strong> representan un lugar concreto (o a veces una región). Cada centro tiene un tipo, que se indica con el color de fondo en las listas.
+      facilities: Centros
+      before_conditions_html: Las <strong>%{link}</strong> (en conjunto, “condiciones”) son cosas que un centro <strong>tiene</strong> o <strong>necesita</strong>.
+      availabilities_and_needs: Disponibilidades y necesidades
+      before_categories_html: La lista de una categoría, como %{link}, muestra qué centros tienen o necesitan artículos de esa categoría. Un centro recién creado aparece solo en la lista de centros hasta que se le agregan disponibilidades y necesidades, para saber qué tiene y qué necesita.
+      services: Servicios
+      step_check_heading_html: Verifique que el centro no exista ya
+      step_check_html: Antes de registrar un centro nuevo, asegúrese de que nadie lo haya registrado ya. Vaya a %{link} y busque su nombre o ciudad, o filtre las columnas Estado, Condado y Ciudad. Por ejemplo, para registrar una clínica en Biloxi, busque “Biloxi” y revise los resultados.
+      step_check_existing_html: Si tiene información nueva sobre un centro que creó otra persona, %{email_link} para que le demos acceso para actualizarlo (o simplemente envíenos la información si tiene prisa). Siempre puede actualizar los centros que usted creó; use <strong>Mis centros</strong> en el menú de la cuenta para ver los registros que puede actualizar.
+      step_create_heading: Cree el centro
+      step_create_html: Elija %{link} en la página de centros. Se le pedirá que inicie sesión si aún no lo ha hecho. Complete el formulario (incluye instrucciones para ingresar la información correctamente) y guárdelo. Se abrirá la página del nuevo centro.
+      new_facility: Agregar un centro
+      step_offers_heading: Agregue lo que ofrece el centro
+      step_offers_html: En la página del centro, en <strong>Administrar necesidades y disponibilidad</strong>, elija <strong>varios artículos disponibles a la vez</strong>. Para una clínica, busque el encabezado <em>Servicios</em> y marque <em>Asistencia médica</em>, además de cualquier otro servicio o suministro disponible allí; luego cree las entradas.
+      step_needs_heading: Agregue lo que necesita el centro
+      step_needs_html: Haga lo mismo con <strong>varias necesidades a la vez</strong>. Si la clínica necesita más guantes de látex y voluntarios médicos, busque el encabezado <em>Médico</em>, marque esos artículos y cree las entradas.
+      step_quantities_heading: Ajuste las cantidades
+      step_quantities_html: Estos formularios tienen campos para cantidades y otros detalles. Puede dejarlos en blanco o fijar valores predeterminados para todo lo que está creando. Después, use <strong>Actualizar cantidades y urgencia</strong> para ajustar cada disponibilidad y necesidad por separado.
+      done_html: "¡Listo! El centro ahora aparece en todas las categorías correspondientes. Si indicó que hay asistencia médica disponible, quienes consulten %{services_link} lo encontrarán. Si registró una necesidad de %{gloves_link}, un donante con guantes de látex podrá encontrar el centro desde la lista de ese artículo en %{items_link}."
+      latex_gloves: guantes de látex
+      categories_items: Categorías/Artículos
+      thanks_heading: "¡Y gracias!"
+      thanks_html: Sabemos que ingresar datos no siempre es emocionante mientras se hace. ¡Pero sí lo es para las personas que ahora pueden encontrar lo que necesitan para vivir, gracias a su esfuerzo! Si alguien necesita cenar, 20 cajas de cepillos de dientes no le servirán, y después de cenar, toda la pasta de dientes del mundo no sirve sin un cepillo. Hacer llegar la ayuda adecuada a las personas adecuadas en el momento adecuado es un desafío enorme, y solo podemos lograrlo con su ayuda.
+      guide_facilities: Cómo usar la lista de centros
+      guide_conditions: Cómo usar la lista de disponibilidad/necesidades
+      guide_search: Búsqueda y filtros
+    helpcondlist:
+      title: Cómo usar la lista de disponibilidad/necesidades
+      description: Cómo encontrar qué centros tienen o necesitan determinados artículos y servicios.
+      find_heading: Encontrar artículos y servicios
+      find_support_html: Use los enlaces de <strong>Buscar apoyo</strong> en el encabezado (comidas, vivienda, atención médica y más) para ir a las categorías más comunes.
+      find_item_html: Después de elegir una categoría, seleccione el botón de un artículo para limitar la lista a ese artículo, o use <strong>Más artículos</strong> para buscar entre todos los artículos de la categoría.
+      find_filter: Filtre cualquier columna, como Estado, Ciudad o Categoría, con el icono de filtro de su encabezado.
+      read_heading: Cómo leer la lista
+      read_available_html: "<strong>Disponible</strong> muestra lo que un centro puede ofrecer; <strong>Necesario</strong> muestra lo que solicita, con cantidades cuando se conocen."
+      read_urgency_html: "<strong>Urgencia</strong> indica qué tan apremiante es una necesidad."
+      read_last_update_html: "<strong>Última actualización</strong> es la fecha del último cambio de la entrada. La situación cambia rápido, así que comuníquese con el centro antes de viajar o enviar algo."
+      read_matches_html: Seleccione el nombre de un centro para ver sus detalles y use allí <strong>Coincidencias de necesidades</strong> o <strong>Coincidencias de disponibilidad</strong> para encontrar centros que puedan ayudarse entre sí.
+      back: Volver a Disponibilidad/Necesidades
+    helpfaclist:
+      title: Cómo usar la lista de centros
+      description: Cómo buscar, filtrar y ordenar centros y organizaciones.
+      find_heading: Encuentre lo que necesita
+      find_search_html: "<strong>Busque</strong> por nombre, organización o ciudad con el cuadro de búsqueda que está sobre la lista."
+      find_filter_html: "<strong>Filtre una columna</strong> con el icono de filtro de su encabezado, por ejemplo Estado, Condado o Ciudad."
+      find_sort_html: "<strong>Ordene</strong> seleccionando el encabezado de una columna; vuelva a seleccionarlo para invertir el orden. De forma predeterminada, los centros actualizados más recientemente aparecen primero."
+      find_open_html: "<strong>Abra un centro</strong> seleccionando su nombre para ver los datos de contacto, el horario, la ubicación y lo que tiene y necesita."
+      read_heading: Cómo leer la lista
+      read_colors: El color de cada fila indica el tipo de centro; la leyenda sobre la lista explica cada color.
+      read_updates_html: "<strong>Última actualización</strong> es cuando cambió el registro del centro; <strong>Última actualización de artículos</strong> es cuando cambiaron sus disponibilidades o necesidades. Llame siempre antes de viajar."
+      share_heading: Compartir e imprimir
+      share_map_html: "El mapa pequeño sobre una lista muestra los mismos centros; <strong>Mapa más grande</strong> los abre en el mapa completo."
+      share_pdf_html: 'Cada página de campaña tiene <strong>Descargar PDF</strong>: una guía imprimible de los centros abiertos de la campaña.'
+      back: Volver a Centros
+    helpsearch:
+      title: Búsqueda y filtros
+      description: Formas de limitar las listas de centros y de disponibilidad/necesidades a lo que le interesa.
+      filters_heading: Búsqueda y filtros
+      search_box_html: "<strong>Cuadro de búsqueda</strong> (Centros): busca en nombres de centros, organizaciones y ciudades."
+      column_filters_html: "<strong>Filtros de columna</strong>: abra el icono de filtro en el encabezado de una columna, ingrese un valor y aplíquelo. Combine filtros en varias columnas para afinar más; restablezca un filtro para quitarlo."
+      sorting_html: "<strong>Orden</strong>: seleccione el encabezado de una columna para ordenar por ella."
+      map_html: "<strong>Mapa de centros</strong>: busque por centro, ciudad o artículo disponible, y centre el mapa en un lugar o en su ubicación."
+      keep_heading: Guarde sus búsquedas
+      keep_address: Los filtros forman parte de la dirección de la página, así que puede guardar en marcadores o compartir una lista filtrada.
+      keep_saved: Los usuarios con sesión iniciada pueden guardar búsquedas y volver a cargarlas más tarde.
+      back_conditions: Volver a Disponibilidad/Necesidades
+      back_facilities: Volver a Centros
+    index:
+      title: Acerca de la base de datos del Citizen Action Team
+      eyebrow: Acerca de
+      description: Un lugar central para consultar el estado de los recursos en zonas de desastre y ayudar a las regiones a prepararse ante desastres.
+      kinds_intro: 'La base de datos apoya tres tipos de trabajo:'
+      kind_response: Respuesta a desastres
+      kind_preparedness: Preparación ante desastres
+      kind_services: Servicios sociales continuos
+      approach_heading: Nuestro enfoque
+      serves_heading: A quién sirve
+      using_heading: Cómo usar el sitio
+      how_heading: Cómo usar la base de datos
+      help_us_heading: "¡Ayúdenos!"
+      touch_heading: Manténgase en contacto
+      approach_advance_html: Buscamos registrar información de mando y control para las regiones <strong>antes</strong> de un desastre <strong>y</strong> justo después, para que los grupos de ayuda puedan actuar de inmediato y los sobrevivientes encuentren enseguida servicios y suministros en su región.
+      approach_simple_html: Esta información de mando y control puede ser tan simple como el nombre y el celular de los grupos preparados para ser los primeros en responder en una región. O, si la comunidad de desastres de la región lo decide, puede ser una lista de unidades de respuesta y/o centros que están “en espera” para actuar ante un desastre.
+      approach_complement_html: Hay muchos sistemas de “mando y control” para la respuesta a desastres que usan las VOAD y las agencias de manejo de emergencias. Queremos complementar lo que ofrecen esos sistemas y dar a los grupos no afiliados una forma de registrar sus propias necesidades y recursos.
+      approach_serve_html: Esta herramienta pública en línea busca servir tanto a sobrevivientes de tragedias personales (incendio, inundación, pobreza, etc.) como a grupos de personas afectadas por desastres o que responden a ellos. Busca ayudar a los gestores de casos a encontrar recursos para sus clientes, y a las personas que trabajan y sobreviven <strong>en</strong> una zona de desastre. Pretende incluir tanto zonas urbanas como zonas que quizá no atienden las grandes ciudades.
+      serves_intro: 'Esta herramienta pública en línea busca servir a cuatro grupos en la zona de desastre:'
+      local_heading: Residentes locales
+      local_text: Encuentre dónde hay suministros y servicios gratuitos, y otra información útil, como dónde hay comidas calientes o albergues abiertos.
+      donors_heading: Donantes
+      donors_text: Ubique grupos que necesitan lo que usted puede ofrecer, con datos de contacto directo si desea enviar directamente a un albergue o centro de suministros.
+      depots_heading: Albergues y depósitos de suministros
+      depots_text: Ayude a los donantes a darle lo que necesita, y solo lo que necesita. Encuentre depósitos de su zona que puedan tener excedentes de lo que le falta, ubique grupos que necesiten sus excedentes y ayude a los residentes locales a encontrarlo.
+      volunteers_heading: Voluntarios
+      volunteers_text_html: Encuentre oportunidades de voluntariado acordes con sus habilidades e intereses. Comience con %{link}.
+      volunteers_link: Voluntarios
+      facilities: Centros
+      using_anyone_html: Cualquier persona puede usar este sitio. No necesita contraseña para consultar y ordenar la información sobre centros, recursos y necesidades. Para ver los centros conocidos, abra %{link}. Nos esforzamos por encontrar lugares abiertos y actualizar sus necesidades; en general, la información es bastante precisa.
+      using_missing_html: 'Si nos falta un lugar que podría ser un recurso para los sobrevivientes de un desastre, avísenos. Para publicar entradas usted mismo necesita acceso de “escritura”, que viene con una cuenta: %{link}. (Recuerde que no necesita iniciar sesión para consultar los datos existentes. Puede empezar ahora mismo.)'
+      signup_link: regístrese para obtener una cuenta
+      using_register_html: Si se registra, puede ingresarse como centro, registrar sus necesidades o lo que puede dar, y usar <strong>Coincidencias de necesidades</strong> o <strong>Coincidencias de disponibilidad</strong> en la página de su centro. El sistema le mostrará quién tiene lo que usted necesita y quién necesita lo que usted tiene.
+      using_history_html: Esta herramienta se creó para ayudar a sobrevivientes y trabajadores de ayuda en las regiones afectadas por el huracán Katrina. Desde entonces su uso se ha extendido a muchas regiones de Estados Unidos y del extranjero. Para saber más sobre nuestra misión, lea el resto de esta página o visite %{link}.
+      how_beginner_html: Para instrucciones básicas, consulte %{guide_link} y desplácese hasta las instrucciones, o lea nuestra %{help_link}.
+      beginner_guide: la guía para principiantes
+      help_link: página de ayuda
+      for_local_heading: Para residentes locales
+      for_local_html: Abra %{facilities_link} y filtre por estado y/o condado para encontrar recursos en su zona, o use el %{map_link}. Si conoce recursos que no aparecen, %{login_link} y regístrelos. Si nota información incorrecta, %{contact_link}.
+      facility_map: mapa de centros
+      log_in: inicie sesión
+      contact_us: contáctenos
+      for_local_services_html: "¿Busca un servicio en particular, como %{showers_link}, %{financial_link} o %{medical_link}? Vaya a %{categories_link} y seleccione %{services_link} para ver lugares donde las personas pueden recibir distintos tipos de asistencia. También hay una categoría de %{meals_link} preparadas."
+      showers: duchas
+      financial_assistance: asistencia financiera
+      medical_assistance: asistencia médica
+      categories: Categorías
+      services: Servicios
+      meals: comidas
+      for_donors_heading: Para donantes
+      for_donors_html: Abra %{conditions_link} para ver un resumen de las necesidades registradas recientemente, o recorra %{items_link} para encontrar centros que necesiten algo que usted pueda donar. Haga clic en el nombre de un centro para ver sus detalles y comuníquese directamente con él, o %{contact_link} para ayudarle a organizar su donación.
+      availability_needs: Disponibilidad/Necesidades
+      categories_items: Categorías/Artículos
+      for_donors_signup_html: Los donantes también pueden %{link} y registrarse como centro de tipo Donante. Cuando ingrese lo que puede dar (sus “disponibilidades”), el sistema mostrará los lugares que lo necesitan.
+      sign_up: registrarse
+      money_warning_html: Si desea donar dinero, puede hacerlo, pero tenga en cuenta que figurar en este sitio no significa que supervisemos lo que un grupo hace con el dinero de los donantes. Para donar dinero al Citizen Action Team, use la página %{link}. Todas las donaciones se destinan exclusivamente a los costos de envío de los suministros donados.
+      donate: Donar
+      call_first_html: "<strong>Llame primero.</strong> Confirme siempre que el lugar todavía necesita lo que desea enviar. Intentamos mantener todo actualizado, pero la situación suele cambiar a diario."
+      major_donations_html: "<strong>Avísenos de las donaciones grandes.</strong> %{link} para ayudar a que el lugar esté listo para recibirlas. Nuestros voluntarios ayudan con frecuencia con envíos grandes, como semirremolques, y conocen los aspectos logísticos."
+      contact_us_capital: Contáctenos
+      for_workers_heading: Para trabajadores de ayuda
+      for_workers_intro: 'Si trabaja con un albergue u otro centro o recurso de ayuda, o lo conoce:'
+      workers_existing_html: Si su albergue o centro ya tiene una entrada en la base de datos, %{link} para que le demos acceso de lectura y escritura. Con una cuenta puede crear y actualizar centros nuevos, pero solo puede actualizar una entrada existente después de avisarnos que trabaja con ese centro.
+      write_to_us: escríbanos
+      workers_new_html: Si su albergue o centro no tiene una entrada, ¡regístrelo! Si tiene preguntas sobre cómo ingresar datos o usar la base de datos, no dude en %{link}.
+      call: llamarnos
+      help_us_intro: Necesitamos personas que ayuden a ingresar datos y nos den información actualizada.
+      help_ground_html: Si está en una zona de desastre, o en una región propensa a desastres, y ve algo que a la gente le gustaría saber, cuéntenos o regístrelo.
+      help_hotline_html: Si atiende una línea de ayuda o administra centros, queremos que este sitio le sirva a usted y a sus usuarios. Podemos actualizar su información a diario, o puede hacerlo usted.
+      help_volunteer_html: Si es voluntario y le gustaría ayudar a encontrar lugares e ingresar datos útiles, empiece ahora mismo, o %{link} para recibir orientación.
+      help_voad: Si dirige una VOAD o un grupo benéfico o de ayuda, contáctenos para que podamos seguir sus indicaciones y ayudarle a responder a los desastres de su zona y recuperarse de ellos.
+      touch_text_html: Si tiene preguntas o comentarios, ¡%{link}! Valoramos sus opiniones y trabajamos para que el sitio sea lo más fácil de usar y útil posible. Espero que le hayamos sido de ayuda.
+      coordinator: Coordinadora de la base de datos
+  user:
+    login:
+      eyebrow: Base de datos de ayuda
+      heading: Le damos la bienvenida de nuevo
+      description: Inicie sesión para actualizar centros y ayudar a coordinar el apoyo local.
+      username: Nombre de usuario
+      password: Contraseña
+      submit: Iniciar sesión
+      remember_me: "Mantener la sesión iniciada 7 días"
+      signup: Crear una cuenta
+      forgot: "¿Olvidó su contraseña?"
+      just_registered_html: "<strong>¿Acaba de registrarse?</strong> Revise su correo y abra el enlace de verificación antes de iniciar sesión. El correo puede tardar hasta 15 minutos en llegar."
+    signup:
+      heading: Crear una cuenta
+      intro: Regístrese para agregar centros y ayudar a coordinar la ayuda. Le enviaremos por correo un enlace para verificar su cuenta.
+      errors_heading: 'Revise estos datos:'
+      firstname: Nombre
+      lastname: Apellido
+      username: Nombre de usuario
+      email: Correo electrónico
+      password: Contraseña
+      password_help: Use al menos 12 caracteres.
+      password_confirmation: Confirmar contraseña
+      submit: Crear cuenta
+      have_account: "¿Ya tiene una cuenta?"
+      login: Iniciar sesión
+    forgot_password:
+      heading: Restablecer su contraseña
+      intro: Ingrese el correo electrónico de su cuenta. Le enviaremos un enlace para elegir una nueva contraseña.
+      email: Correo electrónico
+      submit: Enviar enlace
+      back: Volver a iniciar sesión
+    logout:
+      message: Sesión cerrada.
+    edit:
+      heading: Preferencias de la cuenta
+      change_password: Cambiar contraseña
+      deactivate: Desactivar cuenta
+      country: País
+      country_help: El mapa se abre en este país. Déjelo en blanco para usar el país desde el que nos visita.
+      detect_country: Detectar según mi ubicación
+    welcome:
+      title: Bienvenida
+      eyebrow: Cuenta verificada
+      heading: "¡Le damos la bienvenida!"
+      heading_named: "¡Bienvenido/a, %{name}!"
+      description: Su cuenta está verificada y su sesión está iniciada. Ya puede crear y editar centros nuevos.
+      next_heading_html: Próximos pasos
+      next_login_html: La próxima vez, inicie sesión con el nombre de usuario %{login} y la contraseña que eligió al registrarse.
+      next_existing_html: Para editar centros que ya existen, escriba a %{email} e indíquenos con qué centros trabaja.
+      next_help_html: Para empezar a ingresar datos, lea la %{link}.
+      help_link: página de ayuda
+      new_facility: Agregar un centro
+      read_help: Leer la ayuda
+      thanks_html: CAT y todas las personas que usan la base de datos agradecen profundamente su ayuda para mantener este recurso vital preciso y actualizado. Si tiene sugerencias para que el sitio sea más útil o más fácil de usar, %{link}.
+      send_them: envíenoslas
+  faq_entries:
+    form:
+      errors_heading:
+        one: '1 error impidió guardar esta pregunta frecuente:'
+        other: "%{count} errores impidieron guardar esta pregunta frecuente:"
+      category: Categoría
+      category_prompt: Seleccione una categoría
+      highlighted: Destacar esta pregunta
+      highlighted_help: Se destaca en la página de preguntas frecuentes con una estrella. Use las flechas de la lista para subirla.
+      title: Título
+      text: Texto
+    edit:
+      heading: Editar pregunta frecuente
+      submit: Guardar cambios
+      delete: Eliminar esta pregunta
+      confirm_delete: "¿Eliminar \"%{title}\"? No se puede deshacer."
+    new:
+      heading: Nueva pregunta frecuente
+      submit: Crear
+    list:
+      heading: Preguntas frecuentes
+      new: Nueva pregunta
+      categories: Categorías
+      view_page: Ver la página
+      empty: Todavía no hay preguntas frecuentes.
+      no_category: Sin categoría
+      highlighted: Destacada
+      order: Orden
+      title: Pregunta
+      text: Respuesta
+  faq_categories:
+    form:
+      errors_heading:
+        one: '1 error impidió guardar esta categoría:'
+        other: "%{count} errores impidieron guardar esta categoría:"
+      name: Nombre
+    edit:
+      heading: Editar categoría de preguntas frecuentes
+      submit: Guardar cambios
+      delete: Eliminar esta categoría
+      confirm_delete: "¿Eliminar la categoría \"%{name}\"?"
+      delete_blocked:
+        one: "Para eliminar esta categoría, primero mueva o elimine su pregunta."
+        other: "Para eliminar esta categoría, primero mueva o elimine sus %{count} preguntas."
+    new:
+      heading: Nueva categoría de preguntas frecuentes
+      submit: Crear
+    list:
+      heading: Categorías de preguntas frecuentes
+      new: Nueva categoría
+      empty: Todavía no hay categorías.
+      name: Nombre
+      entries: Preguntas
+  faq_shared:
+    show: Ver
+    back: Volver
+    edit: Editar
+    previous: Anterior
+    next: Siguiente
+    results_pages: Páginas de resultados
+    actions: Acciones
+  controllers:
+    user:
+      rate_limited: Demasiados intentos. Vuelva a intentarlo más tarde.
+      login_title: Iniciar sesión
+      login_failed: No se pudo iniciar sesión. Revise sus datos y la verificación de su correo, o use ¿Olvidó su contraseña?
+      signup_title: Crear una cuenta
+      check_email: Revise su correo para verificar su cuenta.
+      verification_invalid: Este enlace de verificación no es válido o ya venció.
+      verification_resent: Si la cuenta necesita verificación, se envió un correo.
+      reset_title: Restablecer su contraseña
+      reset_sent: Si esa cuenta existe, se envió un correo para restablecer la contraseña.
+      change_password_title: Cambiar contraseña
+      reset_invalid: Este enlace para restablecer la contraseña no es válido o ya venció.
+      password_changed: Contraseña cambiada. Inicie sesión.
+      preferences_title: Preferencias de la cuenta
+      changes_saved: Cambios guardados.
+      account_restored: Cuenta restaurada. Inicie sesión.
+      restore_invalid: Este enlace de restauración no es válido o ya venció.
+    faq_entries:
+      created: La pregunta frecuente se creó correctamente.
+      updated: La pregunta frecuente se actualizó correctamente.
+      deleted: "Se eliminó \"%{title}\"."
+    faq_categories:
+      created: La categoría se creó correctamente.
+      updated: La categoría se actualizó correctamente.
+      deleted: "Se eliminó la categoría \"%{name}\"."
+    application:
+      access_denied: Acceso denegado. Ha iniciado sesión como %{name}. Si esa no es su cuenta, vuelva a iniciar sesión con el usuario correcto. De lo contrario, intentó abrir una página para la que no tiene permiso. Si llegó aquí por error, use el botón Atrás del navegador para volver. Si tiene problemas para crear centros nuevos, consulte la ayuda. Si necesita más permisos, comuníquese con el administrador. Disculpe las molestias.
+  user_notify:
+    subject: 'Base de datos de ayuda: %{subject}'
+    body: |
+      Hola, %{name}:
+
+      %{message}
+
+      %{url}
+
+      Su nombre de usuario es %{login}.
+    signup:
+      subject: Verifique su cuenta
+      message: 'Verifique su correo electrónico con este enlace (válido por 24 horas):'
+    forgot_password:
+      subject: Restablezca su contraseña
+      message: Restablezca su contraseña con este enlace (válido por 30 minutos). Si no lo solicitó, ignore este correo.
+    pending_delete:
+      subject: Cuenta desactivada
+      message: 'Su cuenta fue desactivada. Puede restaurarla con este enlace en un plazo de siete días:'
+    greeting: "Hola, %{name}:"
+    login: "Su nombre de usuario es %{login}."
+    link_help: "Si el botón no funciona, copie este enlace en su navegador:"
+    button:
+      signup: "Verificar correo"
+      forgot_password: "Restablecer contraseña"
+      pending_delete: "Restaurar cuenta"
+  user_ui:
+    user_welcome_head: Bienvenida
+    user_now_logged_in_message: Ya inició sesión en el sistema...
+    user_welcome_logout_link: "« Cerrar sesión"
+    user_signup_head: Registrarse
+    user_signup_button: Registrarse
+    user_login_head: Inicie sesión
+    user_firstname_form: Nombre
+    user_lastname_form: Apellido
+    user_login_form: Nombre de usuario
+    user_email_form: Correo electrónico
+    user_password_form: Contraseña
+    user_password_confirmation_form: Confirmación de contraseña
+    user_login_button: Iniciar sesión
+    user_login_signup_link: Registrarse para obtener una cuenta
+    user_login_forgot_password_link: Olvidé mi contraseña
+    user_logoff_head: Cerrar sesión
+    user_logged_off_message: Ya cerró sesión en el sistema...
+    user_logout_login_link: "« Iniciar sesión"
+    user_change_password_head: Cambiar contraseña
+    user_change_message: Ingrese su nueva contraseña en los campos de abajo y haga clic en “Cambiar contraseña” para que se envíe una nueva contraseña a su correo.
+    user_change_password_button: Cambiar contraseña
+    user_change_cancel_welcome_link: Cancelar
+    user_forgot_password_head: Contraseña olvidada
+    user_forgot_reset_message: Ingrese su correo electrónico en el campo de abajo y haga clic en “Restablecer contraseña” para recibir por correo instrucciones para recuperar su contraseña.
+    user_forgot_password_logged_in: Ya inició sesión. Puede cambiar su contraseña ahora.
+    user_forgot_reset_button: Enviar solicitud
+    user_forgot_cancel_login_link: Cancelar
+    user_edit_head: Editar usuario
+    user_change_settings_button: Cambiar configuración
+    user_delete_account_button: Eliminar cuenta
+  email_preferences:
+    show:
+      title: "Preferencias de correo"
+      heading: "Preferencias de correo"
+      for_html: "Para %{email}."
+      save: "Guardar"
+    update:
+      saved: "Preferencias de correo guardadas."
+    fields:
+      heading: "Correo"
+      intro: "Los correos de la cuenta, como el restablecimiento de contraseña, siempre se envían."
+      all_off: "Desactivar todos los correos excepto los de la cuenta"
+      kinds:
+        announcements: "Anuncios"
+      help:
+        announcements: "Noticias ocasionales de los administradores del sitio."
+    invalid:
+      title: "Enlace no válido"
+      heading: "Este enlace no es válido"
+      body_html: "%{sign_in} para cambiar tus preferencias de correo."
+      sign_in: "Inicia sesión"

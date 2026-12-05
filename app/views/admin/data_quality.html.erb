@@ -1,0 +1,32 @@
+<% if current_user.priv_admin %><nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav><% end %>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+
+<%= render "admin/data_quality_filters", url: data_quality_admin_index_path %>
+<% filters = @report.filters.compact_blank %>
+
+<div class="table-scroll">
+<table class="admin-table dq-checks card-table">
+  <thead><tr><th scope="col"><%= t(".check") %></th><th scope="col"><%= t(".records") %></th><th scope="col"><span class="visually-hidden"><%= t("admin.common.actions") %></span></th></tr></thead>
+  <tbody>
+    <% @checks.each do |check| %>
+      <tr id="<%= check.key %>">
+        <td><strong><%= check.title %></strong><br><span class="small muted"><%= check.description %></span></td>
+        <td class="dq-count-cell" data-label="<%= t(".records") %>"><%= number_with_delimiter(check.count) %></td>
+        <td class="dq-actions">
+          <% if check.kind == :facility %>
+            <% if check.count.positive? %>
+              <%= link_to t(".review"), admin_data_quality_check_path(check.key, filters), class: "btn btn-secondary" %>
+              <%= link_to "CSV", admin_data_quality_check_path(check.key, filters.merge(format: :csv)), class: "btn btn-secondary", title: t(".csv_title", check: check.title) %>
+            <% end %>
+          <% elsif check.count.positive? %>
+            <details><summary><%= t(".show_categories") %></summary>
+              <ul class="ranked-list"><% check.records.each do |category| %><li><span><%= category.name %></span><%= link_to t("admin.common.edit"), edit_category_path(category) %></li><% end %></ul>
+            </details>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>

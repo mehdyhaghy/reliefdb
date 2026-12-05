@@ -1,0 +1,31 @@
+<% if campaign.errors.any? %>
+  <div class="form-errors" role="alert"><h2><%= t(".errors", count: campaign.errors.count) %></h2>
+    <ul><% campaign.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+<% end %>
+<%# A new campaign named like an existing one asks first (bug bash 261023-001). %>
+<% if @similar.present? %>
+  <div class="form-errors" role="alert"><h2><%= t(".similar", count: @similar.size) %></h2>
+    <ul><% @similar.each do |other| %><li><%= link_to other.name, campaign_path(other) %></li><% end %></ul>
+    <p><%= t(".similar_help") %></p></div>
+<% end %>
+<%= form_with model: [ :admin, campaign ], local: true, class: "record-form content-card" do |form| %>
+  <div class="form-field"><%= form.label :name, t(".name") %><%= form.text_field :name, required: true, maxlength: 200 %></div>
+  <div class="form-field"><%= form.label :description, t(".description") %><%= form.text_area :description, rows: 5 %></div>
+  <div class="form-grid">
+    <%# Networks are always on-going (bug bash 261018-004). %>
+    <div class="form-field"><%= form.label :status, t(".status") %><%= form.select :status, Campaign::STATUSES.invert, {}, disabled: campaign.network? %>
+      <% if campaign.network? %><small class="field-help"><%= t(".network_status_help") %></small><% end %></div>
+    <div class="form-field"><%= form.label :started_on, t(".started_on") %><%= form.date_field :started_on %></div>
+    <div class="form-field"><%= form.label :ended_on, t(".ended_on") %><%= form.date_field :ended_on %></div>
+  </div>
+  <div class="form-field"><label class="checkbox-label"><%= form.check_box :network %> <%= t(".network") %></label><small class="field-help"><%= t(".network_help") %></small></div>
+  <div class="form-field"><label class="checkbox-label"><%= form.check_box :editors_only %> <%= t(".editors_only") %></label><small class="field-help"><%= t(".editors_only_help") %></small></div>
+  <div class="form-actions-bar">
+    <% if @similar.present? %>
+      <%= form.button t(".create_anyway"), name: "create_anyway", value: "1", class: "btn btn-primary" %>
+    <% else %>
+      <%= form.submit campaign.new_record? ? t(".create") : t(".save"), class: "btn btn-primary" %>
+    <% end %>
+    <%= link_to t("admin.common.cancel"), campaigns_back_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

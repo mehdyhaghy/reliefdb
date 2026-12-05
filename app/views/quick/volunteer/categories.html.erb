@@ -1,0 +1,7 @@
+<h3><%= t(".heading") %></h3>
+<ul>
+<% for item in @items %>
+<li><%= link_to h(item.name), { action: "list", id: item } %>
+<% end %>
+</ul>
+<%= t(".all_html", link: link_to(t(".all_link"), { action: "list" })) %>

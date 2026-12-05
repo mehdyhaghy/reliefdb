@@ -1,0 +1,10 @@
+<div class="page-heading"><h1><%= t(".heading") %></h1><%= link_to t(".new_resource"), new_resource_path, class: "btn" %></div>
+<% if @resources.empty? %><p><%= t(".empty") %></p><% end %>
+<table class="server-results data-grid" data-server-grid="true" data-total="<%= @records %>"><thead><tr><th scope="col" data-filter-key="resources.name"><%= t(".name") %></th><th scope="col" data-filter-key="resources.kind"><%= t(".kind") %></th><th scope="col" data-filter-key="resources.notes"><%= t(".notes") %></th><th scope="col"><%= t(".actions") %></th></tr></thead><tbody>
+<% @resources.each do |resource| %><tr>
+<td data-label="<%= t(".name") %>"><%= resource.name %></td>
+<td data-label="<%= t(".kind") %>"><%= resource.kind %></td>
+<td data-label="<%= t(".notes") %>"><%= resource.notes %></td>
+<td><%= render "shared/record_actions", record: resource %></td></tr><% end %>
+</tbody></table>
+<noscript><nav class="results-navigation" aria-label="<%= t(".pages_aria") %>"><%= link_to t(".previous"), page: @page - 1 if @page > 1 %><%= link_to t(".next"), page: @page + 1 if @has_next %></nav></noscript>

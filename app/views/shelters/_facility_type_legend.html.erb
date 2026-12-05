@@ -1,0 +1,20 @@
+<%# Each type is a filter: click one to list only that type, click it again or "All types" to clear. %>
+<%# link: false shows a plain key; types: limits it to those type numbers (campaign pages, bug bash 261114-002). %>
+<% linked = local_assigns.fetch(:link, true) %>
+<% only = local_assigns[:types]&.map(&:to_i) %>
+<% chosen = params[:types].respond_to?(:to_unsafe_h) ? params[:types].to_unsafe_h.select { |_, value| value == "1" }.keys : [] %>
+<% current = chosen.one? ? chosen.first : nil %>
+<% base = link_query_parameters.except("page", "types", "types_submitted") %>
+<%# Starts open so a chosen type is easy to clear; its heading folds it away (bug bash 261016-026). %>
+<details class="facility-type-legend-details" open>
+  <summary><%= t(".heading") %></summary>
+  <ul class="facility-type-legend" aria-label="<%= t(".heading") %>">
+    <% (only ? Shelter::FacilityType.levels : Shelter::FacilityType.selectable).sort.each do |type, name| %>
+      <% next if type == MapController::INTERNAL_TYPE && !current_user&.priv_admin %>
+      <% next if only && !only.include?(type) %>
+      <% unless linked %><li><span class="facility-type-swatch has-icon" style="background-color: <%= Shelter::FacilityType.colors[type] || "#FFFFFF" %>"><%= icon Shelter::FacilityType.icons[type] %></span><%= Shelter::FacilityType.label(type) %></li><% next %><% end %>
+      <li><%= link_to (current == name ? base : base.merge(types_submitted: 1, types: { name => 1 })), class: ("is-active" if current == name), aria: { current: (current == name ? "true" : nil) } do %><span class="facility-type-swatch has-icon" style="background-color: <%= Shelter::FacilityType.colors[type] || "#FFFFFF" %>"><%= icon Shelter::FacilityType.icons[type] %></span><%= Shelter::FacilityType.label(type) %><% end %></li>
+    <% end %>
+    <% if current %><li><%= link_to t(".all"), base, class: "facility-type-clear" %></li><% end %>
+  </ul>
+</details>

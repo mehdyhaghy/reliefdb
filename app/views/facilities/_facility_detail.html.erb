@@ -1,0 +1,33 @@
+<tr class="facility-type-row" style="background-color: <%= facility_detail.facility_type.bgcolor %>">
+<% for col in @fac_columns
+    col = col.split(/\./)[1] %>
+<% @class = col == "name" ? "tdleft" : "" %>
+<td class="<%= @class %>" data-label="<%= Facility.col_names[Facility.cols.index("shelters.#{col}")] %>">
+    <%= case col
+        when "name"
+            safe_join([ link_to(h(facility_detail.send(col).to_s), { controller: "shelters", action: "show", id: facility_detail.id }),
+                        (render("shared/archived_badge") if facility_detail.archived?) ].compact, " ")
+        when "main_phone"
+            phone = facility_detail.access("main_phone", current_user)
+            phone.present? ? link_to(phone, "tel:#{phone.to_s.gsub(/[^+0-9]/, '')}") : t(".not_provided")
+        when "updated_at"
+            updated_stamp(facility_detail.updated_at)
+        when "cond_updated_at"
+            updated_stamp(facility_detail.cond_updated_at)
+        when "website"
+            website_link(facility_detail.website)
+        else
+            no_empty_cell(facility_detail.send(col).to_s)
+        end %>
+</td>
+<% if col == "updated_at" && current_user %>
+<td data-label="<%= t(".updated_by") %>"><%= editor_name(facility_detail.updated_by_user) %></td>
+<% end %>
+<% end %>
+
+<td align="left">
+<% if current_user && !facility_detail.archived? && (current_user.priv_write or facility_detail.users.include?(current_user)) %>
+<%= link_to(render("shared/edit_icon"), { controller: "shelters", action: "edit", id: facility_detail.id }, { aria: { label: t(".edit") }, title: t(".edit"), class: "action-link icon-action" }) %>
+<% end %>
+</td>
+</tr>

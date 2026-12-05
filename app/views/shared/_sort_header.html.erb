@@ -1,0 +1,6 @@
+<%# Sortable admin table header. Locals: key, label, sorts (the controller's SORTS, each with a first-click :dir). Uses @sort and @dir. %>
+<% active = @sort == key %>
+<% next_dir = active ? (@dir == "asc" ? "desc" : "asc") : sorts[key][:dir] %>
+<th scope="col"<% if active %> aria-sort="<%= @dir == "asc" ? "ascending" : "descending" %>"<% end %>>
+  <%= link_to link_query_parameters.except("page").merge("sort" => key, "dir" => next_dir), class: "sort-link" do %><%= label %><%= icon(@dir == "asc" ? "chevron-down" : "chevron-up", class: "sort-indicator") if active %><% end %>
+</th>

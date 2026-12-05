@@ -1,0 +1,61 @@
+<% settings = site_settings %>
+<%# Addresses appear only when "Show email" is clicked, so bots don't collect them (bug bash 261016-09). %>
+<% reveal = ->(address) { tag.span(tag.button(t(".show_email"), type: "button", class: "link-button", data: { action: "email-reveal#reveal" }), data: { controller: "email-reveal", email_reveal_address_value: address.to_s.strip.reverse }) } %>
+<h1><%= t(".heading") %></h1>
+<div class="contact-grid">
+  <% if settings.contact_general_name.present? || settings.contact_general_email.present? || settings.contact_general_phone.present? %>
+  <section class="content-card"><h2><%= t(".general") %></h2><% if settings.contact_general_name.present? %><p><%= settings.contact_general_name %></p><% end %>
+    <p><%= safe_join([ (reveal.call(settings.contact_general_email) if settings.contact_general_email.present?),
+                        (link_to(settings.contact_general_phone, "tel:#{settings.contact_general_phone.gsub(/[^+0-9]/, '')}") if settings.contact_general_phone.present?) ].compact, tag.br) %></p></section>
+  <% end %>
+  <% if settings.contact_support_name.present? || settings.contact_support_email.present? %>
+  <section class="content-card"><h2><%= t(".support") %></h2><% if settings.contact_support_name.present? %><p><%= settings.contact_support_name %></p><% end %>
+    <% if settings.contact_support_email.present? %><p><%= reveal.call(settings.contact_support_email) %></p><% end %></section>
+  <% end %>
+</div>
+
+<%# Feedback and suggestions both go to Admin › Suggestions (bug bash 261011-74, 89). %>
+<section class="content-card suggest-card" id="feedback" aria-labelledby="feedback-heading">
+  <h2 id="feedback-heading"><%= t(".feedback.heading") %></h2>
+  <p><%= t(".feedback.intro") %></p>
+  <% if @feedback&.errors&.any? %>
+    <div class="form-errors" role="alert"><ul><% @feedback.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+  <% end %>
+  <%= form_with model: @feedback || OrgSuggestion.new(kind: "feedback"), scope: :feedback, url: feedback_about_index_path(anchor: "feedback"), method: :post, local: true, class: "record-form" do |form| %>
+    <%= hidden_field_tag :stamp, @stamp, id: "feedback-stamp" %>
+    <div class="visually-hidden" aria-hidden="true"><label for="feedback-nickname">Leave this empty</label><input type="text" id="feedback-nickname" name="nickname" tabindex="-1" autocomplete="off"></div>
+    <div class="form-field"><%= form.label :details, t(".feedback.message") %><%= form.text_area :details, rows: 5, maxlength: 2000, required: true, placeholder: t(".feedback.message_placeholder") %></div>
+    <div class="form-field"><%= form.label :contact, t(".suggest.contact") %><small class="field-help"><%= t(".suggest.contact_help") %></small><%= form.text_field :contact, maxlength: 200, autocomplete: "email" %></div>
+    <div class="form-field suggest-check">
+      <label for="feedback-answer"><%= t(".suggest.check", sum: @challenge) %></label>
+      <small class="field-help"><%= t(".suggest.check_help") %></small>
+      <input type="text" id="feedback-answer" name="answer" required inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+    </div>
+    <button type="submit" class="btn btn-primary"><%= t(".feedback.submit") %></button>
+  <% end %>
+</section>
+
+<section class="content-card suggest-card" id="suggest" aria-labelledby="suggest-heading">
+  <h2 id="suggest-heading"><%= t(".suggest.heading") %></h2>
+  <p><%= t(".suggest.intro") %></p>
+  <% if @suggestion&.errors&.any? %>
+    <div class="form-errors" role="alert"><ul><% @suggestion.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+  <% end %>
+  <%= form_with model: @suggestion || OrgSuggestion.new, url: suggest_about_index_path(anchor: "suggest"), method: :post, local: true, class: "record-form" do |form| %>
+    <%= hidden_field_tag :stamp, @stamp %>
+    <div class="visually-hidden" aria-hidden="true"><label for="nickname">Leave this empty</label><input type="text" id="nickname" name="nickname" tabindex="-1" autocomplete="off"></div>
+    <div class="form-grid">
+      <div class="form-field"><%= form.label :name, t(".suggest.name") %><%= form.text_field :name, required: true, maxlength: 200, autocomplete: "off" %></div>
+      <div class="form-field"><%= form.label :place, t(".suggest.place") %><%= form.text_field :place, maxlength: 200, placeholder: t(".suggest.place_placeholder"), autocomplete: "off" %></div>
+      <div class="form-field"><%= form.label :website, t(".suggest.website") %><%= form.text_field :website, maxlength: 300, inputmode: "url", placeholder: "example.org", autocomplete: "off" %></div>
+      <div class="form-field"><%= form.label :contact, t(".suggest.contact") %><small class="field-help"><%= t(".suggest.contact_help") %></small><%= form.text_field :contact, maxlength: 200, autocomplete: "email" %></div>
+    </div>
+    <div class="form-field"><%= form.label :details, t(".suggest.details") %><%= form.text_area :details, rows: 4, maxlength: 2000, placeholder: t(".suggest.details_placeholder") %></div>
+    <div class="form-field suggest-check">
+      <label for="answer"><%= t(".suggest.check", sum: @challenge) %></label>
+      <small class="field-help"><%= t(".suggest.check_help") %></small>
+      <input type="text" id="answer" name="answer" required inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+    </div>
+    <button type="submit" class="btn btn-primary"><%= t(".suggest.submit") %></button>
+  <% end %>
+</section>

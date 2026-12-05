@@ -1,0 +1,17 @@
+<%# By date of latest activity, so no one has to mark campaigns archived by hand. %>
+<%# Networks are not campaigns and have their own page (bug bash 261017-013). %>
+<% recent_campaigns = Campaign.visible_to(current_user).causes.by_recent_activity.limit(4).to_a %>
+<% if recent_campaigns.any? %>
+  <section class="recent-campaigns" aria-labelledby="recent-campaigns-heading">
+    <%# Buttons for each kind of campaign beside the heading (bug bash 261015-08). %>
+    <div class="recent-campaigns-head"><h2 id="recent-campaigns-heading"><%= t(".heading") %></h2>
+      <div class="recent-campaigns-links">
+        <%= link_to t(".disasters"), campaigns_path(type: "disasters"), class: "btn btn-secondary btn-small" %>
+        <%= link_to t(".ongoing"), campaigns_path(type: "ongoing"), class: "btn btn-secondary btn-small" %>
+        <%= link_to t(".networks"), networks_path, class: "btn btn-secondary btn-small" if Campaign.visible_to(current_user).networks.exists? %>
+        <%= link_to t(".all"), campaigns_path %>
+      </div></div>
+    <% counts = CampaignMembership.joins(:shelter).merge(Shelter.not_closed).where(campaign_id: recent_campaigns.map(&:id)).group(:campaign_id).count %>
+    <ul class="campaign-grid"><% recent_campaigns.each do |campaign| %><%= render "campaigns/card", campaign: campaign, count: counts[campaign.id] %><% end %></ul>
+  </section>
+<% end %>

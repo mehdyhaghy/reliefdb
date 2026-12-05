@@ -1,0 +1,13 @@
+<nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to t(".back_to", name: @shelter.name), shelter_path(@shelter) %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @shelter.name %></h1></div></div>
+
+<%= form_with model: @shelter, url: shelter_path(@shelter), method: :patch, local: true, class: "facility-form" do |form| %>
+  <%= render partial: "form", locals: { form: form } %>
+  <div class="form-actions-bar">
+    <%= form.submit t(".save"), class: "btn btn-primary" %>
+    <%= link_to t(".cancel"), shelter_path(@shelter), class: "btn btn-secondary" %>
+  </div>
+<% end %>
+<% if current_user&.priv_admin %>
+<%= button_to t(".archive"), shelter_path(@shelter), method: :delete, class: "btn-delete", form: { class: "delete-record" }, data: { controller: "confirm", confirm_message_value: t(".archive_confirm"), action: "click->confirm#ask" } %>
+<% end %>

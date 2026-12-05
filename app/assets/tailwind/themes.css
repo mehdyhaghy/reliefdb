@@ -1,0 +1,156 @@
+/*
+ * Site themes. Admin › Site settings › Theme picks one for the website and one for emails.
+ *
+ * @theme holds the default theme ("relief", the original look); Tailwind turns each token into a
+ * CSS variable on :root and a utility class (--color-primary → bg-primary, text-primary, ...).
+ * Every other theme is a :root[data-theme="name"] block that overrides only the tokens it changes.
+ * The layout puts data-theme on <html>, so switching themes needs no rebuild.
+ *
+ * SiteTheme (app/models/site_theme.rb) reads this file for the list of themes and for the
+ * email colors, so keep one "--token: value;" per line. Theme names come from config/locales.
+ */
+
+@theme static {
+  /* Brand */
+  --color-primary: #17665b;
+  --color-primary-hover: #104d44;
+  --color-primary-ink: #145c50;
+  --color-primary-soft: #e8f3ef;
+  --color-primary-soft-hover: #d5ebe3;
+  --color-primary-line: #9bbcaf;
+  --color-on-primary: #fff;
+  --color-focus: #247a68;
+
+  /* Text */
+  --color-ink: #203431;
+  --color-ink-soft: #546763;
+  --color-ink-muted: #61716e;
+  --color-table-ink: #354e44;
+
+  /* Surfaces and lines */
+  --color-surface: #fff;
+  --color-canvas: #f5f7f5;
+  --color-subtle: #f3f6f4;
+  --color-tint: #edf3ef;
+  --color-line: #dce5df;
+  --color-line-soft: #e5ece7;
+  --color-line-medium: #c8d9ce;
+  --color-line-strong: #b6c8bf;
+  --color-field-border: #aabeb5;
+  --color-grid-line: #8f9a95;
+
+  /* Status */
+  --color-danger: #a33127;
+  --color-danger-strong: #8f1d1d;
+  --color-danger-soft: #fbe1e1;
+  --color-danger-line: #f3b4b4;
+  --color-urgent: #b42318;
+  --color-success: #135c2b;
+  --color-success-soft: #dcf3e2;
+  --color-warning: #5c3b00;
+  --color-warning-soft: #fff4d6;
+  --color-warning-line: #f0d48a;
+  --color-info: #0b3a66;
+  --color-info-soft: #e8f1fb;
+  --color-info-line: #b6d2ee;
+  --color-info-ink: #1d4f91;
+  --color-neutral-soft: #eef0f2;
+  --color-highlight: #fff8db;
+  --color-highlight-line: #e9c46a;
+
+  /* Accent: the "Suggest an organization" button and network badges */
+  --color-accent: #5b2f94;
+  --color-accent-hover: #46217a;
+  --color-accent-soft: #ece4fb;
+  --color-accent-ink: #4f2a9a;
+
+  /* Favorites, charts and the saved-changes toast */
+  --color-star: #f6c945;
+  --color-star-ink: #b8860b;
+  --color-chart-views: #8fcfc3;
+  --color-chart-visitors: #1a73e8;
+  --color-trend-up: #188038;
+  --color-trend-down: #c5221f;
+  --color-toast: #10b981;
+  --color-toast-end: #059669;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Corners */
+  --radius-md: 6px;
+  --radius-control: 7px;
+  --radius-lg: 8px;
+  --radius-panel: 10px;
+  --radius-xl: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgb(24 52 42 / 4%);
+  --shadow-lg: 0 10px 20px rgb(0 0 0 / 19%), 0 6px 6px rgb(0 0 0 / 23%);
+}
+
+/* Ocean: blue with a warm orange accent and serif headings. */
+:root[data-theme="ocean"] {
+  --color-primary: #1d5f99;
+  --color-primary-hover: #154a78;
+  --color-primary-ink: #184f80;
+  --color-primary-soft: #e7f0f9;
+  --color-primary-soft-hover: #d3e4f4;
+  --color-primary-line: #9bb5cf;
+  --color-focus: #1f6fb3;
+  --color-ink: #1d2a38;
+  --color-ink-soft: #4f5f70;
+  --color-ink-muted: #5c6b7a;
+  --color-table-ink: #33475b;
+  --color-canvas: #f4f6f9;
+  --color-subtle: #f2f5f9;
+  --color-tint: #edf2f8;
+  --color-line: #d9e1ea;
+  --color-line-soft: #e3e9f0;
+  --color-line-medium: #c5d2e0;
+  --color-line-strong: #b3c3d4;
+  --color-field-border: #a7b8ca;
+  --color-grid-line: #8e9aa8;
+  --color-accent: #b5471b;
+  --color-accent-hover: #923815;
+  --color-accent-soft: #fbe9e1;
+  --color-accent-ink: #8a3412;
+  --color-chart-views: #9cc3e6;
+  --color-chart-visitors: #b5471b;
+  --font-heading: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --shadow-sm: 0 2px 6px rgb(20 40 70 / 5%);
+}
+
+/* High contrast: darker text and lines, black focus ring, square corners. */
+:root[data-theme="contrast"] {
+  --color-primary: #0b4f45;
+  --color-primary-hover: #06352e;
+  --color-primary-ink: #06352e;
+  --color-primary-soft: #dcefe8;
+  --color-primary-soft-hover: #c5e4d8;
+  --color-primary-line: #3f6f62;
+  --color-focus: #000;
+  --color-ink: #000;
+  --color-ink-soft: #2b2b2b;
+  --color-ink-muted: #3d3d3d;
+  --color-table-ink: #000;
+  --color-canvas: #fff;
+  --color-subtle: #f2f2f2;
+  --color-tint: #e8ecea;
+  --color-line: #7a7a7a;
+  --color-line-soft: #9a9a9a;
+  --color-line-medium: #6b6b6b;
+  --color-line-strong: #4d4d4d;
+  --color-field-border: #3d3d3d;
+  --color-grid-line: #4d4d4d;
+  --color-danger: #8a1c12;
+  --color-accent: #3d1a6b;
+  --color-accent-hover: #2a1049;
+  --radius-md: 3px;
+  --radius-control: 3px;
+  --radius-lg: 4px;
+  --radius-panel: 4px;
+  --radius-xl: 4px;
+  --shadow-sm: none;
+}

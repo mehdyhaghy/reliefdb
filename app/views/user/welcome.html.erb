@@ -1,0 +1,22 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1><%= current_user&.firstname.present? ? t(".heading_named", name: current_user.firstname) : t(".heading") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </header>
+
+  <section class="content-section">
+    <h2><%= t(".next_heading_html") %></h2>
+    <ul>
+      <li><%= t(".next_login_html", login: tag.strong(current_user&.login)) %></li>
+      <li><%= t(".next_existing_html", email: mail_to(admin_email)) %></li>
+      <li><%= t(".next_help_html", link: link_to(t(".help_link"), controller: "about", action: "help", anchor: "entering-facilities")) %></li>
+    </ul>
+    <div class="content-actions">
+      <%= link_to t(".new_facility"), { controller: "shelters", action: "new" }, class: "btn btn-primary" %>
+      <%= link_to t(".read_help"), { controller: "about", action: "help" }, class: "btn btn-secondary" %>
+    </div>
+    <p><%= t(".thanks_html", link: mail_to(admin_email, t(".send_them"))) %></p>
+  </section>
+</div>

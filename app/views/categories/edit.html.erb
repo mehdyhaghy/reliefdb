@@ -1,0 +1,20 @@
+<nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to t(".all_categories"), { action: "list" } %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @category.name %></h1></div></div>
+
+<div class="facility-layout">
+  <div class="facility-main">
+    <%= form_with model: @category, url: category_path(@category), method: :patch, local: true, class: "record-form content-card" do |form| %>
+      <%= render partial: "form", locals: { form: form } %>
+      <div class="form-actions-bar">
+        <%= form.submit t(".save"), class: "btn btn-primary" %>
+        <%= link_to t(".cancel"), { action: "list" }, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+  <aside class="facility-side">
+    <section class="content-card" aria-labelledby="record-heading">
+      <h2 id="record-heading"><%= t(".record") %></h2>
+      <%= render "shared/record_meta", record: @category %>
+    </section>
+  </aside>
+</div>

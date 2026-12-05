@@ -1,0 +1,28 @@
+<%# In the order of the public FAQ, with arrows to reorder (bug bash 261020-005). %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("faq_entries.list.heading"), list_faq_entries_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".heading") %></h1></div>
+  <div class="page-actions"><%= link_to t(".new"), new_faq_category_path, class: "btn btn-primary" %></div></div>
+<% if @faq_categories.empty? %>
+  <p class="muted"><%= t(".empty") %></p>
+<% else %>
+<div class="table-scroll">
+<table class="admin-table card-table faq-admin-table">
+  <thead><tr>
+    <th scope="col" class="faq-order"><%= t("faq_entries.list.order") %></th>
+    <th scope="col"><%= t(".name") %></th>
+    <th scope="col"><%= t(".entries") %></th>
+    <th><span class="visually-hidden"><%= t("admin.common.actions") %></span></th>
+  </tr></thead>
+  <tbody>
+    <% @faq_categories.each_with_index do |category, index| %>
+      <tr>
+        <td class="faq-order"><%= render "shared/order_arrows", up: (up_faq_category_path(category) if index > 0), down: (down_faq_category_path(category) if index < @faq_categories.size - 1), name: category.name %></td>
+        <td data-label="<%= t(".name") %>"><%= link_to category.name, edit_faq_category_path(category) %></td>
+        <td data-label="<%= t(".entries") %>"><%= category.faq_entries.size %></td>
+        <td><%= link_to t("admin.common.edit"), edit_faq_category_path(category), class: "btn btn-secondary btn-small", aria: { label: t("admin.common.edit_named", name: category.name) } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>
+<% end %>

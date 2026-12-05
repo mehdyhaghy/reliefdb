@@ -1,0 +1,55 @@
+<%# Compact multi-select item filter for a category. Works as a plain GET form; the
+    item-filter Stimulus controller keeps client-side grid filters when applying. %>
+<div id="condition-item-filters" class="item-filter">
+  <% if @item_filter && @item_filter.options.any? %>
+    <% base_params = link_query_parameters.except("item_ids", "page") %>
+    <div data-controller="item-filter">
+      <details class="item-filter-control" data-item-filter-target="disclosure" data-action="keydown->item-filter#escape">
+        <summary class="btn btn-secondary item-filter-summary" data-item-filter-target="summary">
+          <%= t(".items", summary: @item_filter.summary) %> <%= icon "chevron-down" %>
+        </summary>
+        <%= form_with url: request.path, method: :get, local: true, class: "item-filter-panel", data: { action: "submit->item-filter#apply" } do %>
+          <% base_params.to_query.split("&").each do |pair| %>
+            <% key, value = pair.split("=", 2).map { |part| CGI.unescape(part.to_s) } %>
+            <%= hidden_field_tag key, value, id: nil %>
+          <% end %>
+          <label class="visually-hidden" for="item-filter-search"><%= t(".find_item") %></label>
+          <input type="search" id="item-filter-search" placeholder="<%= t(".find_item_placeholder") %>" autocomplete="off"
+                 data-item-filter-target="search" data-action="input->item-filter#filter keydown.enter->item-filter#searchEnter">
+          <p class="small muted item-filter-hint"><%= t(".hint") %></p>
+          <div class="item-filter-options">
+            <% @item_filter.groups.each do |group, options| %>
+              <fieldset class="item-filter-group" data-item-filter-target="group">
+                <% if group %><legend><%= group %></legend><% end %>
+                <% options.each do |option| %>
+                  <label class="item-filter-option" data-item-filter-target="option" data-search="<%= option.name.downcase %>" title="<%= option.name %>">
+                    <%= check_box_tag "item_ids[]", option.id, option.selected, id: "item-option-#{option.id}",
+                          aria: (option.label == option.name ? {} : { label: "#{option.name} (#{option.count})" }) %>
+                    <span class="item-filter-label"><%= option.label %></span>
+                    <span class="item-filter-count">(<%= number_with_delimiter(option.count) %>)</span>
+                  </label>
+                <% end %>
+              </fieldset>
+            <% end %>
+            <p class="muted small" data-item-filter-target="empty" hidden><%= t(".no_match") %></p>
+          </div>
+          <div class="item-filter-actions">
+            <button type="submit" class="btn btn-primary"><%= t(".apply") %></button>
+            <%= link_to t(".clear"), list_conditions_path(base_params), class: "btn btn-secondary", data: { action: "item-filter#clear" } %>
+          </div>
+        <% end %>
+      </details>
+      <% if (chosen = @item_filter.selected_options).any? %>
+        <ul class="item-filter-chips" aria-label="<%= t(".selected_items") %>">
+          <% chosen.each do |option| %>
+            <% remaining = @item_filter.selected_ids - [ option.id ] %>
+            <li><%= link_to list_conditions_path(remaining.any? ? base_params.merge("item_ids" => remaining) : base_params),
+                      class: "item-filter-chip", title: option.name, aria: { label: t(".remove", name: option.name) },
+                      data: { action: "item-filter#remove", item_id: option.id } do %><%= option.label %> <span aria-hidden="true">✕</span><% end %></li>
+          <% end %>
+          <li><%= link_to t(".clear_all"), list_conditions_path(base_params), class: "item-filter-clear", data: { action: "item-filter#clear" } %></li>
+        </ul>
+      <% end %>
+    </div>
+  <% end %>
+</div>

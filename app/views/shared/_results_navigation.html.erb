@@ -1,0 +1,9 @@
+<nav class="results-navigation" aria-label="<%= t(".label") %>">
+  <span role="status"><%= @records.zero? ? t(".none") : t(".range", first: @offset + 1, last: [ @offset + @linesperpage, @records ].min, count: @records) %></span>
+  <% if params[:page].to_i > 1 %>
+    <%= link_to t(".previous"), link_query_parameters.merge(page: params[:page].to_i - 1), rel: "prev" %>
+  <% end %>
+  <% if params[:page].to_i < @pages %>
+    <%= link_to t(".next"), link_query_parameters.merge(page: params[:page].to_i + 1), rel: "next" %>
+  <% end %>
+</nav>

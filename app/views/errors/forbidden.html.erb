@@ -1,0 +1,18 @@
+<% @title = t(".title") %>
+<% shelter = @denied_shelter %>
+<div class="error-page">
+  <div class="error-content">
+    <%= icon "lock", class: "icon-4x error-icon" %>
+    <h1><%= shelter ? t(".heading_facility") : t(".heading") %></h1>
+    <p><%= shelter ? t(".message_facility") : t(".message") %></p>
+    <div class="error-actions">
+      <% if shelter %>
+        <%= link_to t(".back_to_facility"), shelter_path(shelter), class: "btn btn-primary" %>
+        <%= link_to t("shared.suggest_change.link"), suggest_change_path(shelter), class: "btn btn-secondary" %>
+      <% else %>
+        <%= link_to t("errors.actions.home"), root_path, class: "btn btn-primary" %>
+        <%= link_to t("shared.suggest_change.link"), suggest_change_path, class: "btn btn-secondary" %>
+      <% end %>
+    </div>
+  </div>
+</div>

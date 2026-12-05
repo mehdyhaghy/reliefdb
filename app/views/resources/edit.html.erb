@@ -1,0 +1,9 @@
+<h1><%= t(".heading") %></h1>
+
+<%= form_with model: @resource, method: :patch do |form| %>
+  <%= render partial: "form", locals: { form: form } %>
+  <%= form.submit t(".update") %>
+<% end %>
+
+<%= link_to t(".show"), action: "show", id: @resource %> |
+<%= link_to t(".back"), action: "list" %>

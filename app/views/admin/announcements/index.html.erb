@@ -1,0 +1,33 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1></div>
+  <div class="page-actions"><%= link_to t(".new"), new_admin_announcement_path, class: "btn btn-primary" %></div></div>
+<p class="field-help"><%= t(".limit_html", limit: @limit, left: [ @room, 0 ].max, settings: link_to(t(".settings"), edit_admin_settings_path(anchor: "section-email"))) %></p>
+
+<% if @announcements.empty? %>
+  <p class="muted"><%= t(".empty") %></p>
+<% else %>
+<div class="table-scroll">
+<table class="admin-table card-table">
+  <thead><tr>
+    <th scope="col"><%= t(".subject") %></th>
+    <th scope="col"><%= t(".status") %></th>
+    <th scope="col"><%= t(".sent") %></th>
+    <th scope="col"><%= t(".by") %></th>
+    <th scope="col"><%= t(".date") %></th>
+  </tr></thead>
+  <tbody>
+  <% @announcements.each do |announcement| %>
+    <% sent = @counts[[ announcement.id, "sent" ]].to_i %>
+    <% total = @counts.select { |(id, _), _| id == announcement.id }.values.sum %>
+    <tr>
+      <td data-label="<%= t(".subject") %>"><%= link_to announcement.subject, admin_announcement_path(announcement) %></td>
+      <td data-label="<%= t(".status") %>"><%= t("admin.announcements.statuses.#{announcement.status}") %></td>
+      <td data-label="<%= t(".sent") %>"><%= total.positive? ? t(".sent_of", sent: sent, total: total) : "—" %></td>
+      <td data-label="<%= t(".by") %>"><%= (announcement.sent_by || announcement.created_by)&.login %></td>
+      <td data-label="<%= t(".date") %>"><%= l((announcement.started_at || announcement.scheduled_at || announcement.updated_at).in_time_zone(Announcement.zone), format: :short) %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+</div>
+<% end %>

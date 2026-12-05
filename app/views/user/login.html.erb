@@ -1,0 +1,26 @@
+<section class="auth-card" aria-labelledby="login-heading">
+  <p class="eyebrow"><%= t(".eyebrow") %></p>
+  <h1 id="login-heading"><%= t(".heading") %></h1>
+  <p class="page-description"><%= t(".description") %></p>
+  <% if flash['message'] %><p role="alert" class="auth-note"><%= flash["message"] %></p><% end %>
+  <%= form_tag url_for(action: "login") do %>
+    <div class="form-field">
+      <%= label_tag "user_login", t(".username") %>
+      <%= text_field_tag "user[login]", params.dig(:user, :login), id: "user_login", autocomplete: "username", required: true %>
+    </div>
+    <div class="form-field">
+      <%= label_tag "user_password", t(".password") %>
+      <%= password_field_tag "user[password]", nil, id: "user_password", autocomplete: "current-password", required: true %>
+    </div>
+    <label class="checkbox-row">
+      <%= check_box_tag "remember_me", "1", params[:remember_me] == "1", id: "remember_me" %>
+      <span><%= t(".remember_me") %></span>
+    </label>
+    <%= submit_tag t(".submit") %>
+    <div class="auth-links">
+      <%= link_to t(".signup"), action: "signup" %>
+      <%= link_to t(".forgot"), action: "forgot_password" %>
+    </div>
+  <% end %>
+  <p class="auth-note"><%= t(".just_registered_html") %></p>
+</section>

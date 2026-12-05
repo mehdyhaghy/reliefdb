@@ -1,0 +1,21 @@
+<%# Google Analytics 4 (GA_MEASUREMENT_ID, G-XXXXXXX) and/or Google Tag Manager (GTM_CONTAINER_ID,
+    GTM-XXXXXXX). Each renders only when configured; the layout renders this partial only after
+    optional cookies are accepted. The Tag Manager snippet is Google's nonce-aware version: it
+    copies the CSP nonce onto the gtm.js script it adds. %>
+<% if (ga_id = ENV["GA_MEASUREMENT_ID"].to_s.strip).match?(/\AG-[A-Z0-9]+\z/) %>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= ga_id %>" nonce="<%= content_security_policy_nonce %>"></script>
+<script nonce="<%= content_security_policy_nonce %>">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', <%= raw ga_id.to_json %>);
+</script>
+<% end %>
+<% if (gtm_id = ENV["GTM_CONTAINER_ID"].to_s.strip).match?(/\AGTM-[A-Z0-9]+\z/) %>
+<script nonce="<%= content_security_policy_nonce %>">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;var n=d.querySelector('[nonce]');
+n&&j.setAttribute('nonce',n.nonce||n.getAttribute('nonce'));f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',<%= raw gtm_id.to_json %>);</script>
+<% end %>

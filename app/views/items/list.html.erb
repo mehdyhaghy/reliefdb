@@ -1,0 +1,67 @@
+<h1><%= t(".heading") %></h1>
+<p><%= t(".intro") %></p>
+
+<% unless @tree_categories %>
+<div class="modern-page-header">
+  <div class="list-search-row item-search">
+    <label class="visually-hidden" for="item-list-search"><%= t(".search_label") %></label>
+    <input autocomplete="off" type="search" id="item-list-search" placeholder="<%= t(".search_placeholder") %>" maxlength="100" data-grid-quick-filter data-url-param="q">
+  </div>
+  <div class="page-actions">
+    <%= link_to t(".by_category"), { view: "categories" }, class: "btn btn-secondary" %>
+    <%= render "shared/archived_toggle" %>
+    <%= link_to t(".new_item"), new_item_path, class: "btn btn-primary" if current_user && current_user.priv_write %>
+  </div>
+</div>
+
+<table class="data-grid items-table">
+<thead>
+  <tr>
+    <th><%= t(".item_name") %></th>
+    <th><%= t(".category") %></th>
+    <th class="no-sort no-filter"><%= t(".actions") %></th>
+  </tr>
+</thead>
+<tbody>
+  <% for item in (show_archived? ? Item.with_archived : Item).visible_to(current_user).includes(:categories).order("upper(name)") %>
+  <tr>
+    <td class="item-name">
+      <% if item.archived? %>
+        <strong><%= item.name %></strong> <%= render "shared/archived_badge" %>
+      <% else %>
+        <strong><%= link_to item.name, item_path(item) %></strong>
+      <% end %>
+      <% if item.notes.present? %>
+        <div class="item-notes"><%= h truncate(item.notes, length: 100) %></div>
+      <% end %>
+    </td>
+    <td class="item-category">
+      <%= item.visible_categories(current_user).map(&:name).join(", ") %>
+    </td>
+    <td class="actions">
+      <div class="action-buttons">
+        <% if current_user && current_user.priv_write && !item.archived? %>
+          <%= link_to t(".edit"), edit_item_path(item), class: "action-link", title: t(".edit_item") %>
+        <% end %>
+      </div>
+    </td>
+  </tr>
+  <% end %>
+</tbody>
+</table>
+
+<% else %> <%# By Category %>
+
+<div class="page-header-controls">
+  <%= link_to t(".alphabetical"), { controller: "/items", action: "list" }, class: "btn btn-secondary" %>
+
+  <% if current_user && current_user.priv_write %>
+    <div class="admin-buttons">
+      <%= link_to t(".new_item"), new_item_path, class: "btn btn-primary" %>
+      <%= link_to t(".new_category"), new_category_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>
+
+<%= render "tree", categories: @tree_categories %>
+<% end %>

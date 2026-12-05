@@ -1,0 +1,13 @@
+<% @title = t(".title") %>
+<div class="error-page">
+  <div class="error-content">
+    <%= icon "alert-triangle", class: "icon-4x error-icon" %>
+    <h1><%= t(".heading") %></h1>
+    <p><%= t(".message") %></p>
+    <div class="error-actions">
+      <%= link_to t("errors.actions.home"), root_path, class: "btn btn-primary" %>
+      <%= link_to t("errors.actions.try_again"), "javascript:location.reload()", class: "btn btn-secondary" %>
+      <%= link_to t("errors.actions.contact"), { controller: "/about", action: "contact" }, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>

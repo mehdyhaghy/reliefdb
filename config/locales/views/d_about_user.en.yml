@@ -1,0 +1,484 @@
+en:
+  about:
+    feedback:
+      thanks: "Thank you! We read every message."
+    suggest:
+      wrong_answer: "The answer to the sum was wrong. Please try the new one."
+      thanks: Thank you! We'll look at your suggestion.
+      too_many: Too many suggestions in a short time. Please try again in a few minutes.
+    cookie_policy:
+      title: "Cookies"
+      heading: "Cookies"
+      description: "Cookies are small files saved on your device. Here is every one this site uses, and your choice about the optional ones."
+      saved: "Your cookie settings were saved."
+      essential_heading: "Essential cookies"
+      essential_intro: "These make the site work, so they are always on."
+      optional_heading: "Optional cookies"
+      optional_intro: "These are set only if you accept optional cookies."
+      name: "Name"
+      purpose: "Purpose"
+      expires: "Expires"
+      session_purpose: "Keeps you signed in and protects forms."
+      session_expires: "When you close the browser, or after 7 days with \"Keep me signed in\""
+      consent_purpose: "Remembers your choice on this page."
+      one_year: "1 year"
+      two_years: "2 years"
+      tab_storage: "Tab storage"
+      tab_purpose: "Remembers searches and filters in lists while the tab is open."
+      tab_expires: "When you close the tab"
+      locale_purpose: "Remembers your language, so your browser's language only picks your first page. Without consent it is kept only for this visit."
+      locale_expires: "1 year"
+      browser_storage: "Browser storage"
+      announcement_purpose: "Remembers that you closed an announcement."
+      until_cleared: "Until you clear site data"
+      ga_purpose: "Google Analytics: counts visits and pages viewed."
+      no_ads: "We don't use advertising or tracking cookies."
+      choice_heading: "Your choice"
+      current_none: "You haven't chosen yet. Optional cookies are off until you accept them."
+      current_accepted: "You accepted optional cookies."
+      current_rejected: "You rejected optional cookies."
+    contact:
+      show_email: "Show email"
+      feedback:
+        heading: "Send us feedback"
+        intro: "Tell us what works, what is missing or what went wrong. We read every message."
+        message: "Your feedback"
+        message_placeholder: "What were you looking for? What would make the site better?"
+        submit: "Send feedback"
+      suggest:
+        heading: Know an organization we're missing?
+        intro: Tell us about a shelter, food pantry or group that helps people. We check every suggestion before adding it.
+        name: Organization name
+        place: City and country
+        place_placeholder: "Acton, MA, US"
+        website: Website
+        contact: Your email (optional)
+        contact_help: Only if you'd like us to follow up. Never shown on the site.
+        details: What do they do?
+        details_placeholder: Services, hours, who they help…
+        submit: Send suggestion
+        check: "What is %{sum}?"
+        check_help: "Answer with a number, so we know you are a person."
+      heading: Contact
+      general: General inquiries
+      support: Technical support
+    donate:
+      title: Donate to the Citizen Action Team
+      eyebrow: Donate
+      heading: Citizen Action Team donations
+      description: Helping people find, give and provide services and supplies for humanitarian relief.
+      funds_heading: Donating funds
+      check_heading: Donate by check
+      check_payee: 'Please write your check to:'
+      send_to: 'Send to:'
+      check_notice_html: "<strong>Important:</strong> please let us know you're sending it, so we can make sure it is received."
+      online_heading: Online donations
+      paypal_heading: PayPal donations
+      online_intro: 'You can donate online:'
+      online_button: Donate online
+      paypal_intro: 'You can also donate using PayPal. For PayPal donations, please contact us at:'
+      informed_heading: Be informed, donors!
+      not_charity_html: <strong>We are not a "charity".</strong> We are a peer-to-peer network of people engaging in mutual aid.
+      maintenance: All donations will be used to maintain the database.
+      questions_html: Questions about donations? Email %{email}.
+      about_heading: About the Relief Database
+      about_tool_html: The Citizen Action Team's Relief Database is a tool for disaster relief coordination. We help connect people who need assistance with those who can provide help during emergencies and ongoing humanitarian crises.
+      about_mission: 'Our mission extends beyond traditional disaster response: we recognize that poverty and environmental destruction are ongoing disasters that need the same coordinated response and resource-sharing approach.'
+      what_heading: What we do
+      what_database: Maintain a disaster relief database
+      what_volunteers: Connect volunteers with organizations needing help
+      what_resources: Coordinate resource distribution during emergencies
+      what_community: Support community self-organization efforts
+      impact_heading: Our impact
+      impact_katrina: Created after Hurricane Katrina
+      impact_mutual_aid: Peer-to-peer mutual aid network
+      impact_volunteer: All-volunteer organization
+      impact_since: Serving communities since 2005
+      learn_more: Learn more about us
+      contact_us: Contact us
+      copyright: Copyright 2021–%{year} Citizen Action Team. All rights reserved.
+    faq:
+      title: Frequently asked questions
+      eyebrow: Help
+      heading: Frequently asked questions
+      description_html: Select a question to show its answer. For step-by-step instructions, see the %{help_link}.
+      help_link: help page
+    help:
+      title: Help and frequently asked questions
+      eyebrow: Help
+      heading_html: Help &amp; frequently asked questions
+      description: Answers to common questions, and a step-by-step guide to entering a new facility with what it has and what it needs.
+      toc_label: On this page
+      faq_heading: Frequently asked questions
+      edit_faq: Edit the FAQ
+      entering_heading: How to enter new facilities
+      guides_heading: Guides to the lists
+      more_help: More help
+      faq_more_html: For anything not covered here, %{email_link}.
+      email_us: email us
+      entering_intro: This guide explains how to enter new information into the database. You may want to print it to refer to while you go through the process for the first time.
+      before_heading: Before you begin
+      before_intro_html: 'If you''re not in a hurry, explore the site a bit first to get a sense of how things are laid out. The most important thing to understand is that there are two distinct sorts of records:'
+      before_facilities_html: "<strong>%{link}</strong> represent a particular location (or sometimes a region). Each facility has a type, shown by its background color in listings."
+      facilities: Facilities
+      before_conditions_html: <strong>%{link}</strong> (together called "conditions") are things a facility either <strong>has</strong> or <strong>needs</strong>.
+      availabilities_and_needs: Availabilities and needs
+      before_categories_html: A category listing, such as %{link}, shows which facilities have or need items in that category. A brand-new facility shows up only in the Facilities list until availabilities and needs are added to it, so that we know what it has and what it needs.
+      services: Services
+      step_check_heading_html: Check that the facility doesn't already exist
+      step_check_html: Before entering a new facility, make sure someone else hasn't already entered it. Go to %{link} and search for its name or city, or filter the State, County and City columns. For example, to enter a medical clinic in Biloxi, search for "Biloxi" and look through the results.
+      step_check_existing_html: If you have new information about a facility someone else created, %{email_link} so we can give you access to update it (or just send us the information if you're in a hurry). You can always update facilities you created; use <strong>My facilities</strong> in the account menu to see the records you can update.
+      step_create_heading: Create the facility
+      step_create_html: Choose %{link} on the Facilities page. You'll be asked to log in if you haven't already. Fill out the form (it includes instructions to help you enter information correctly), then save it. You'll be taken to the page for the new facility.
+      new_facility: Add a facility
+      step_offers_heading: Add what the facility offers
+      step_offers_html: On the facility's page, in <strong>Manage needs and availability</strong>, choose <strong>several available items at once</strong>. For a medical clinic, find the <em>Services</em> heading and check <em>Medical Assistance</em>, plus any other services or supplies available there, then create the entries.
+      step_needs_heading: Add what the facility needs
+      step_needs_html: Do the same with <strong>several needs at once</strong>. If the clinic needs more latex gloves and medical volunteers, find the <em>Medical</em> heading, check those items, then create the entries.
+      step_quantities_heading: Adjust quantities
+      step_quantities_html: These forms have fields for quantities and other details. You can leave them blank, or set defaults that apply to everything you're creating. Afterwards, use <strong>Update quantities and urgency</strong> to adjust each availability and need individually.
+      done_html: That's it! The facility now appears in all the relevant categories. If you entered that Medical Assistance is available, people browsing %{services_link} will find it. If you entered a need for %{gloves_link}, a donor with latex gloves can find the facility from that item's listing in %{items_link}.
+      latex_gloves: Latex Gloves
+      categories_items: Categories/Items
+      thanks_heading: And thanks!
+      thanks_html: We realize entering data isn't always exciting while you're doing it. But it is exciting for the people who can now find what they need to live, all because of your efforts! If someone needs dinner, 20 crates of toothbrushes won't help them, and when they're done with dinner, all the toothpaste in the world is no good without a brush. Getting the right help to the right people at the right time is an incredible challenge, and we can only do it with your help.
+      guide_facilities: Using the Facilities list
+      guide_conditions: Using the Availability/Needs list
+      guide_search: Searching and filtering
+    helpcondlist:
+      title: Using the Availability/Needs list
+      description: How to find which facilities have or need particular items and services.
+      find_heading: Find items and services
+      find_support_html: Use the <strong>Find support</strong> links in the header (Meals, Housing, Medical and more) to jump to common categories.
+      find_item_html: After choosing a category, select an item button to narrow the list to that item, or use <strong>More items</strong> to search all items in the category.
+      find_filter: Filter any column, such as State, City or Category, with the filter icon in its header.
+      read_heading: Read the list
+      read_available_html: "<strong>Available</strong> shows what a facility has to offer; <strong>Needed</strong> shows what it is asking for, with quantities when known."
+      read_urgency_html: "<strong>Urgency</strong> shows how pressing a need is."
+      read_last_update_html: "<strong>Last Update</strong> is when the entry last changed. Situations change quickly, so contact the facility before travelling or shipping."
+      read_matches_html: Select a facility's name to see its details, and use <strong>Need matches</strong> or <strong>Availability matches</strong> there to find facilities that can help each other.
+      back: Back to Availability/Needs
+    helpfaclist:
+      title: Using the Facilities list
+      description: How to find, filter and sort facilities and organizations.
+      find_heading: Find what you need
+      find_search_html: "<strong>Search</strong> by name, organization or city with the search box above the list."
+      find_filter_html: "<strong>Filter a column</strong> with the filter icon in its header, for example State, County or City."
+      find_sort_html: "<strong>Sort</strong> by selecting a column heading; select it again to reverse the order. By default the most recently updated facilities come first."
+      find_open_html: "<strong>Open a facility</strong> by selecting its name to see contact details, hours, location, and what it has and needs."
+      read_heading: Read the list
+      read_colors: Row colors show the facility type; the legend above the list explains each color.
+      read_updates_html: "<strong>Last Update</strong> is when the facility record changed; <strong>Last Item Update</strong> is when its availabilities or needs changed. Always call before travelling."
+      share_heading: Share and print
+      share_map_html: "The small map above a list shows the same facilities; <strong>Larger map</strong> opens them on the full facility map."
+      share_pdf_html: 'Each campaign page has <strong>Download PDF</strong>: a printable guide of the campaign''s open facilities.'
+      back: Back to Facilities
+    helpsearch:
+      title: Searching and filtering
+      description: Ways to narrow the Facilities and Availability/Needs lists to what matters to you.
+      filters_heading: Search and filters
+      search_box_html: "<strong>Search box</strong> (Facilities): matches facility names, organizations and cities."
+      column_filters_html: "<strong>Column filters</strong>: open the filter icon in a column header, enter a value, and apply. Combine filters on several columns to narrow further; reset a filter to remove it."
+      sorting_html: "<strong>Sorting</strong>: select a column heading to sort by it."
+      map_html: "<strong>Facility map</strong>: search by facility, city or available item, and center the map on a place or your location."
+      keep_heading: Keep your searches
+      keep_address: Filters are part of the page address, so you can bookmark or share a filtered list.
+      keep_saved: Signed-in users can save searches and reload them later.
+      back_conditions: Back to Availability/Needs
+      back_facilities: Back to Facilities
+    index:
+      title: About the Citizen Action Team Database
+      eyebrow: About
+      description: A central place to find resource status information for disaster zones and to help regions prepare for disaster.
+      kinds_intro: 'The database supports three kinds of work:'
+      kind_response: Disaster response
+      kind_preparedness: Disaster preparedness
+      kind_services: On-going human services
+      approach_heading: Our approach
+      serves_heading: Who it serves
+      using_heading: Using the site
+      how_heading: How to use the database
+      help_us_heading: Please help!
+      touch_heading: Stay in touch
+      approach_advance_html: We aim to enter command &amp; control information for regions <strong>in advance</strong> of a disaster, <strong>and</strong> immediately following, so relief groups can hit the ground running and survivors can immediately locate services and supplies in their region.
+      approach_simple_html: This command &amp; control information might be as simple as the name and cell phone for groups that are prepared to be first responders in a region. Or, if a region's disaster community chooses, it can mean a list of disaster response units and/or facilities that are on "standby" for disaster response activity.
+      approach_complement_html: There are many disaster response "command and control" systems in use by VOADs and EMA organizations. We hope to complement what these established systems offer, and to offer unaffiliated groups a way to track their own needs and resources.
+      approach_serve_html: This online, public tool aims to serve both survivors of personal tragedy (fire, flood, poverty, etc.) and groups of people affected by, or responding to, disasters. It aims to help case managers find resources for their clients, and to help people working and surviving <strong>in</strong> a disaster zone. It is intended to include urban areas as well as areas that may not be served by the larger cities.
+      serves_intro: 'This online, public tool aims to serve four groups in the disaster zone:'
+      local_heading: Local folks
+      local_text: Find where free supplies and services are located, and other useful information like where hot meals or open shelters are available.
+      donors_heading: Donors
+      donors_text: Locate groups that need what you have to offer, with direct contact information if you want to ship directly to a shelter or supply facility.
+      depots_heading: Shelters and supply depots
+      depots_text: Help donors give you what you need, and only what you need. Find supply depots in your area that might have an excess of what you need, locate groups that need your excess supplies, and help local folks find you.
+      volunteers_heading: Volunteers
+      volunteers_text_html: Find volunteering opportunities that match your skills and interests. Start with %{link}.
+      volunteers_link: Volunteers
+      facilities: Facilities
+      using_anyone_html: Anyone can use this site. You do not need a password to access and sort information on facilities, resources, and needs. To see currently known facilities, open %{link}. We work hard to find locations that are open and to update their needs information; generally, it is pretty accurate.
+      using_missing_html: 'If we are missing a location that could be a resource to disaster survivors, please let us know. To post entries yourself you need "write" access, which comes with an account: %{link}. (Remember, you don''t need to log in to browse the existing data. You can start right away.)'
+      signup_link: sign up for an account
+      using_register_html: If you do register, you can enter yourself as a facility, record your needs or what you have to give, and use <strong>Need matches</strong> or <strong>Availability matches</strong> on your facility page. The system then lists who has what you need and who needs what you have.
+      using_history_html: This tool was developed to help survivors and relief workers in the Katrina-impacted regions. Since then its use has expanded to many regions of the US and abroad. For more about our mission, see the rest of this page or visit %{link}.
+      how_beginner_html: For beginner instructions, see %{guide_link} and scroll down to the instructions, or read our %{help_link}.
+      beginner_guide: the beginner guide
+      help_link: help page
+      for_local_heading: For local folks
+      for_local_html: Open %{facilities_link}, then filter by state and/or county to find resources in your area, or use the %{map_link}. If you know of resources we don't list, please %{login_link} and enter them. If you notice incorrect information, please %{contact_link}.
+      facility_map: facility map
+      log_in: log in
+      contact_us: contact us
+      for_local_services_html: Looking for a particular service, such as %{showers_link}, %{financial_link}, or %{medical_link}? Go to %{categories_link} and select %{services_link} for locations where individuals can go for various types of assistance. There is also a category for prepared %{meals_link}.
+      showers: showers
+      financial_assistance: financial assistance
+      medical_assistance: medical assistance
+      categories: Categories
+      services: Services
+      meals: Meals
+      for_donors_heading: For donors
+      for_donors_html: Open %{conditions_link} for an overview of recently registered needs, or browse %{items_link} to find facilities that need an item you can donate. Click a facility's name to see its details, then contact them directly, or %{contact_link} to help arrange your donation.
+      availability_needs: Availability/Needs
+      categories_items: Categories/Items
+      for_donors_signup_html: Donors may also %{link} and enter themselves as a Donor facility. Once you enter what you have to give (your "availabilities"), the system lists places that need it.
+      sign_up: sign up
+      money_warning_html: 'If you want to give money, feel free, but be aware: being listed on this site does not mean we monitor what a group does with donor money. To give money to the Citizen Action Team, use the %{link} page. All donations go strictly to shipping costs for gathered donated supplies.'
+      donate: Donate
+      call_first_html: "<strong>Call first.</strong> Always confirm a location still needs what you want to send. We try to keep things updated, but the situation often changes daily."
+      major_donations_html: "<strong>Tell us about major donations.</strong> %{link} so we can help make sure the location is ready to receive it. Our volunteers regularly help with large shipments, such as semi-trailers, and know the logistical issues."
+      contact_us_capital: Contact us
+      for_workers_heading: For relief workers
+      for_workers_intro: 'If you are working with, or know about, a shelter or other relief facility or resource:'
+      workers_existing_html: If a database entry already exists for your shelter or facility, %{link} so we can give you read/write access. With an account you can create and update new facilities, but you can update an existing entry only after you let us know you're working with that facility.
+      write_to_us: write to us
+      workers_new_html: If no entry exists for your shelter or facility, please enter one! If you have any questions about entering data or using the database, don't hesitate to %{link}.
+      call: call
+      help_us_intro: We need people to help enter data and to give us updated information.
+      help_ground_html: If you're on the ground in a disaster zone, or in a region prone to disasters, and see something people would like to know about, tell us or enter it.
+      help_hotline_html: If you run a hotline or manage facilities, we'd like this site to serve you and your users. We can update your information daily, or you can.
+      help_volunteer_html: If you're a volunteer who would like to help find sites and enter useful data, start right away, or %{link} for guidance.
+      help_voad: If you manage a VOAD or a charity/relief group, please contact us so we can take direction from you and help you respond to and recover from disasters in your area.
+      touch_text_html: If you have any questions or comments, please %{link}! We enjoy feedback and are working to make the site as easy to use and as useful as possible. I hope we have served you well.
+      coordinator: Database Coordinator
+  user:
+    login:
+      eyebrow: Relief Database
+      heading: Welcome back
+      description: Log in to update facilities and help coordinate local support.
+      username: Username
+      password: Password
+      submit: Log in
+      remember_me: "Keep me signed in for 7 days"
+      signup: Create an account
+      forgot: Forgot password?
+      just_registered_html: "<strong>Just registered?</strong> Check your email and follow the verification link before logging in. Allow 15 minutes for the email to arrive."
+    signup:
+      heading: Create an account
+      intro: Register to add facilities and help coordinate relief. We’ll email you a link to verify your account.
+      errors_heading: 'Please check these details:'
+      firstname: First name
+      lastname: Last name
+      username: Username
+      email: Email
+      password: Password
+      password_help: Use at least 12 characters.
+      password_confirmation: Confirm password
+      submit: Create account
+      have_account: Already have an account?
+      login: Log in
+    forgot_password:
+      heading: Reset your password
+      intro: Enter the email address on your account. We’ll send you a link to choose a new password.
+      email: Email
+      submit: Send reset link
+      back: Back to login
+    logout:
+      message: Logged out.
+    edit:
+      heading: Account preferences
+      change_password: Change password
+      deactivate: Deactivate account
+      country: Country
+      country_help: The map opens on this country. Leave blank to use the country you are visiting from.
+      detect_country: Detect from my location
+    welcome:
+      title: Welcome
+      eyebrow: Account verified
+      heading: Welcome!
+      heading_named: Welcome, %{name}!
+      description: Your account is verified and you are signed in. You can now create and edit new facilities.
+      next_heading_html: What's next
+      next_login_html: Next time, sign in with the username %{login} and the password you chose when signing up.
+      next_existing_html: To edit facilities that already exist, email %{email} and tell us which facilities you work with.
+      next_help_html: To start entering new data, read the %{link}.
+      help_link: help page
+      new_facility: Add a facility
+      read_help: Read the help
+      thanks_html: Your help in keeping this vital resource accurate and up to date is deeply appreciated, by CAT and by everyone who uses the database. If you have suggestions to make the site more useful or easier to use, please %{link}.
+      send_them: send them to us
+  faq_entries:
+    form:
+      errors_heading:
+        one: '1 error prohibited this FAQ entry from being saved:'
+        other: "%{count} errors prohibited this FAQ entry from being saved:"
+      category: Category
+      category_prompt: Select a category
+      highlighted: Highlight this question
+      highlighted_help: It stands out on the FAQ page with a star. Use the arrows in the FAQ list to move it to the top.
+      title: Title
+      text: Text
+    edit:
+      heading: Edit FAQ question
+      submit: Save Changes
+      delete: Delete this question
+      confirm_delete: "Delete \"%{title}\"? This can't be undone."
+    new:
+      heading: New FAQ question
+      submit: Create
+    list:
+      heading: FAQ
+      new: New question
+      categories: Categories
+      view_page: View FAQ page
+      empty: No FAQ questions yet.
+      no_category: No category
+      highlighted: Highlighted
+      order: Order
+      title: Question
+      text: Answer
+  faq_categories:
+    form:
+      errors_heading:
+        one: '1 error prohibited this FAQ category from being saved:'
+        other: "%{count} errors prohibited this FAQ category from being saved:"
+      name: Name
+    edit:
+      heading: Edit FAQ category
+      submit: Save Changes
+      delete: Delete this category
+      confirm_delete: "Delete the category \"%{name}\"?"
+      delete_blocked:
+        one: "To delete this category, first move or delete its 1 question."
+        other: "To delete this category, first move or delete its %{count} questions."
+    new:
+      heading: New FAQ category
+      submit: Create
+    list:
+      heading: FAQ categories
+      new: New category
+      empty: No FAQ categories yet.
+      name: Name
+      entries: Questions
+  faq_shared:
+    show: Show
+    back: Back
+    edit: Edit
+    previous: Previous
+    next: Next
+    results_pages: Results pages
+    actions: Actions
+  controllers:
+    user:
+      rate_limited: Too many attempts. Please try again later.
+      login_title: Log in
+      login_failed: Login failed. Check your credentials and email verification, or use Forgot Password.
+      signup_title: Create an account
+      check_email: Check your email to verify your account.
+      verification_invalid: This verification link is invalid or expired.
+      verification_resent: If the account needs verification, an email has been sent.
+      reset_title: Reset your password
+      reset_sent: If that account exists, a password reset email has been sent.
+      change_password_title: Change password
+      reset_invalid: This reset link is invalid or expired.
+      password_changed: Password changed. Please log in.
+      preferences_title: Account preferences
+      changes_saved: Changes saved.
+      account_restored: Account restored. Please log in.
+      restore_invalid: This restoration link is invalid or expired.
+    faq_entries:
+      created: FaqEntry was successfully created.
+      updated: FaqEntry was successfully updated.
+      deleted: "Deleted \"%{title}\"."
+    faq_categories:
+      created: FaqCategory was successfully created.
+      updated: FaqCategory was successfully updated.
+      deleted: "Deleted the category \"%{name}\"."
+    application:
+      access_denied: Access denied. You are currently logged in as %{name}. If that is not your account, please log in again as the correct user. Otherwise, you have attempted to access a page which you are not permissioned for. If you got here by accident, just click your browser's back button to go back to where you were. If you're having trouble creating new facilities, please look at the help. If you need new permissions, please contact the administrator. We apologize for any inconvenience.
+  user_notify:
+    subject: 'Relief Database: %{subject}'
+    body: |
+      Hello %{name},
+
+      %{message}
+
+      %{url}
+
+      Your login is %{login}.
+    signup:
+      subject: Verify your account
+      message: 'Verify your email address using this link (valid for 24 hours):'
+    forgot_password:
+      subject: Reset your password
+      message: Reset your password using this link (valid for 30 minutes). If you did not request this, ignore this email.
+    pending_delete:
+      subject: Account deactivated
+      message: 'Your account has been deactivated. You can restore it using this link within seven days:'
+    greeting: "Hello %{name},"
+    login: "Your login is %{login}."
+    link_help: "If the button does not work, copy this link into your browser:"
+    button:
+      signup: "Verify email"
+      forgot_password: "Reset password"
+      pending_delete: "Restore account"
+  user_ui:
+    user_welcome_head: Welcome
+    user_now_logged_in_message: You are now logged into the system...
+    user_welcome_logout_link: "« Log out"
+    user_signup_head: Signup
+    user_signup_button: Signup
+    user_login_head: Please Log In
+    user_firstname_form: First name
+    user_lastname_form: Last name
+    user_login_form: Login ID
+    user_email_form: Email
+    user_password_form: Password
+    user_password_confirmation_form: Password confirmation
+    user_login_button: Log in
+    user_login_signup_link: Register for an account
+    user_login_forgot_password_link: Forgot my password
+    user_logoff_head: Logoff
+    user_logged_off_message: You are now logged out of the system...
+    user_logout_login_link: "« Log in"
+    user_change_password_head: Change Password
+    user_change_message: Enter your new password in the fields below and click 'Change Password' to have a new password sent to your email inbox.
+    user_change_password_button: Change password
+    user_change_cancel_welcome_link: Cancel
+    user_forgot_password_head: Forgotten Password
+    user_forgot_reset_message: Enter your email address in the field below and click 'Reset Password' to have instructions on how to retrieve your forgotten password emailed to you.
+    user_forgot_password_logged_in: You are currently logged in. You may change your password now.
+    user_forgot_reset_button: Submit request
+    user_forgot_cancel_login_link: Cancel
+    user_edit_head: Edit user
+    user_change_settings_button: Change settings
+    user_delete_account_button: Delete account
+  email_preferences:
+    show:
+      title: "Email preferences"
+      heading: "Email preferences"
+      for_html: "For %{email}."
+      save: "Save"
+    update:
+      saved: "Email preferences saved."
+    fields:
+      heading: "Email"
+      intro: "Account emails, such as password resets, are always sent."
+      all_off: "Turn off all email except account emails"
+      kinds:
+        announcements: "Announcements"
+      help:
+        announcements: "Occasional news from the site's admins."
+    invalid:
+      title: "Link not valid"
+      heading: "This link is not valid"
+      body_html: "%{sign_in} to change your email preferences."
+      sign_in: "Sign in"

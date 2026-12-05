@@ -1,0 +1,58 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+<div class="admin-sections backup-schedule">
+  <section class="admin-section"><h2><%= t(".kinds.database") %></h2><p><%= t(".schedule.database") %></p></section>
+  <section class="admin-section"><h2><%= t(".kinds.app") %></h2><p><%= t(".schedule.app") %></p></section>
+  <section class="admin-section"><h2><%= t(".schedule.retention_heading") %></h2><p><%= t(".schedule.retention") %></p></section>
+</div>
+<% if @heartbeat.nil? %>
+  <p class="service-note" role="status"><%= t(".scheduler_never") %></p>
+<% elsif @heartbeat < 5.minutes.ago %>
+  <p class="service-note" role="status"><%= t(".scheduler_late", time: l(@heartbeat, format: :admin_utc)) %></p>
+<% end %>
+<% %w[database app].each do |key| %>
+  <% if @backup_status.dig(key, "ok") == false %><p class="service-note" role="alert"><%= t(".failed.#{key}") %></p><% end %>
+<% end %>
+<section class="content-card backup-requests" aria-labelledby="backup-now-heading">
+  <h2 id="backup-now-heading"><%= t(".now.heading") %></h2>
+  <p><%= t(".now.text") %></p>
+  <div class="page-actions">
+    <% BackupRequest::KINDS.each_key do |kind| %>
+      <%= button_to t(".now.button.#{kind}"), admin_backup_request_path, params: { kind: kind }, method: :post, class: "btn btn-primary", form_class: "inline-form" %>
+    <% end %>
+  </div>
+  <% if @requests.any? %>
+    <div class="table-scroll">
+    <table class="backup-request-table">
+      <caption class="visually-hidden"><%= t(".requests.caption") %></caption>
+      <thead><tr><th scope="col"><%= t(".columns.backup") %></th><th scope="col"><%= t(".requests.requested") %></th><th scope="col"><%= t(".requests.by") %></th><th scope="col"><%= t(".requests.status") %></th><th scope="col"><%= t(".requests.result") %></th></tr></thead>
+      <tbody>
+        <% @requests.each do |request| %>
+          <tr>
+            <td><%= t(".kinds.#{request.kind}", default: request.label) %></td>
+            <td><%= l(request.requested_at.utc, format: :admin_utc) %></td>
+            <td><%= editor_name(request.requested_by) %></td>
+            <td><span class="badge request-status request-status-<%= request.status %>"><%= t(".statuses.#{request.status}", default: request.status.capitalize) %></span></td>
+            <td><%= request.status == "failed" ? t(".requests.failed", error: request.error) : request.filename %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    </div>
+  <% end %>
+</section>
+
+<h2><%= t(".recent.heading") %></h2>
+<% if @backups.empty? %>
+  <p><%= t(".recent.empty") %></p>
+<% else %>
+  <table class="server-results backup-table data-grid"><thead><tr><th><%= t(".columns.backup") %></th><th><%= t(".columns.created") %></th><th><%= t(".columns.size") %></th><th><%= t(".columns.download") %></th></tr></thead><tbody>
+  <% @backups.each do |backup| %><tr>
+    <td data-label="<%= t(".columns.backup") %>"><strong><%= t(".kinds.#{backup[:name].start_with?("database-") ? "database" : "app"}", default: backup[:kind]) %></strong><small class="backup-filename"><%= backup[:name] %></small></td>
+    <td data-label="<%= t(".columns.created") %>"><%= l(backup[:created_at], format: :admin_stamp) %></td>
+    <td data-label="<%= t(".columns.size") %>"><%= number_to_human_size(backup[:size]) %></td>
+    <td data-label="<%= t(".columns.download") %>"><%= link_to t(".download"), admin_backup_download_path(filename: backup[:name]), class: "btn btn-secondary", aria: { label: t(".download_label", name: backup[:name]) } %></td>
+  </tr><% end %>
+  </tbody></table>
+<% end %>

@@ -1,0 +1,7 @@
+<div class="row-actions">
+<%= link_to render("shared/eye_icon"), polymorphic_path(record), class: "action-link icon-action", title: t(".show"), aria: { label: t(".show") } %>
+<%= link_to edit_polymorphic_path(record), class: "action-link icon-action", title: t(".edit"), aria: { label: t(".edit") } do %>
+<%= render "shared/edit_icon" %>
+<% end %>
+<%= button_to t(".delete"), polymorphic_path(record), method: :delete, class: "btn-delete", data: { controller: "confirm", confirm_message_value: t(".confirm"), action: "click->confirm#ask" } %>
+</div>

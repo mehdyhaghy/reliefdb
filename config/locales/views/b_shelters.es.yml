@@ -1,0 +1,316 @@
+es:
+  shelters:
+    nationwide: Todo el país
+    controller:
+      suggested_source: "Sugerido por una persona del público el %{date} (página de Contacto)."
+      invalid_id: Lo sentimos, ese identificador no es válido.
+      title_show: "Centro: %{name}"
+      title_new: Agregar un centro
+      title_edit: "Editar centro: %{name}"
+      title_quickedit: "Edición rápida: %{name}"
+      created: El centro se creó correctamente.
+      updated: El centro se actualizó correctamente.
+      condition_updated: Los artículos se actualizaron correctamente.
+      condition_error: Error al actualizar los artículos.
+      archived: "“%{name}” se archivó. Puede volver a publicarlo desde Administración › Archivo."
+    show:
+      all_facilities: "← Todos los centros"
+      archived_html: "<strong>Archivado</strong> el %{date}"
+      archived_by: " por %{login}"
+      archived_admins_only: ". Solo los administradores pueden ver esta página."
+      bring_back_online: Volver a publicar
+      back_to_archive: Volver al archivo
+      last_updated_html: "Última actualización: %{stamp}."
+      updated_by: "Actualizado por %{editor}."
+      not_confirmation: Esto no confirma la disponibilidad actual; llame antes de trasladarse.
+      call: "Llamar al %{phone}"
+      directions: Cómo llegar
+      website: Sitio web
+      nearby_on_map: Cercanos en el mapa
+      edit_facility: Editar centro
+      manage_heading: "Administrar las necesidades y la disponibilidad de este centro"
+      add_need: Agregar una necesidad
+      add_available: Agregar un artículo disponible
+      update_quantities: Actualizar cantidades y urgencia
+      manage_more_html: "¿Va a agregar muchos artículos? Use %{needs} o %{available}."
+      several_needs: varias necesidades a la vez
+      several_available: varios artículos disponibles a la vez
+      lookup_pending: Ubicando en el mapa…
+      lookup_placed: Ubicado en el mapa.
+      lookup_failed: "No está en el mapa: el servicio de mapas no respondió. Inténtelo de nuevo en un minuto."
+      lookup_not_found: "No está en el mapa: no se encontró esta dirección. Revise la ciudad, el estado o la región, y el país, o use Buscar en el mapa en Editar."
+      lookup_retry: Intentar de nuevo
+      missing_heading: Información faltante
+      missing_html: "A este registro le falta: <strong>%{fields}</strong>. Complételo para que las personas puedan encontrar y contactar este centro."
+      available_here: Disponible en este centro
+      nothing_available: No hay nada disponible en la lista.
+      needed_here: Necesario en este centro
+      no_needs: No hay necesidades en la lista.
+      condition_updated_html: "Actualizado el %{stamp}"
+      edit_condition: Editar artículo
+      all_needing: Todos los que lo necesitan
+      all_having: Todos los que lo tienen
+      campaigns: Campañas
+      no_campaigns: Todavía no participa en ninguna campaña.
+      joined_html: "Se unió el %{stamp}"
+      leave: Salir
+      leave_confirm: "¿Quitar este centro de %{campaign}?"
+      join_campaign: Unirse a una campaña
+      group_campaigns: Campañas
+      group_networks: Redes
+      join: Unirse
+      choose_campaign: "Elija una campaña…"
+      choose_campaign_first: "Primero elija una campaña."
+      show_more: "Mostrar más"
+      notes_updated_html: "Última actualización: %{date}"
+      matches_heading: Buscar coincidencias
+      matches_needs: Quién tiene lo que este centro necesita
+      matches_available: Quién necesita lo que este centro tiene disponible
+      about_heading: Acerca de este centro
+      hours: Horario
+      mission: Misión
+      areas_served: Zonas atendidas
+      eligibility: Requisitos
+      fee: Costo del servicio
+      fee_details: Detalles del costo
+      payment: Formas de pago aceptadas
+      clients_must_bring: Los usuarios deben traer
+      service: Servicio
+      service_details: Detalles del servicio
+      waiting_list: Lista de espera
+      waiting_list_none: "No"
+      waiting_list_weeks: "Sí, de unas %{weeks} semanas"
+      waiting_list_details: Detalles de la lista de espera
+      resources: Recursos
+      notes: Notas
+      internal_notes: Notas internas
+      map_aria: "Mapa con la ubicación de %{name}"
+      approximate_location: Ubicación aproximada (ciudad).
+      map_location: Ubicación en el mapa.
+      location: Ubicación
+      region: Región
+      county: Condado
+      district: Distrito
+      contact: Contacto
+      phone: Teléfono
+      email: Correo privado
+      client_contact: Contacto para usuarios
+      client_address: Dirección para usuarios
+      client_phone: Teléfono para usuarios
+      client_email: Correo para usuarios
+      public_email: "Correo"
+      show_email: "Mostrar correo"
+      checks_payable: Cheques a nombre de
+      private_contacts: Contactos privados
+      management: Dirección
+      management_phone: Teléfono de la dirección
+      supply: Suministros
+      supply_phone: Teléfono de suministros
+      other_contacts: Otros contactos
+      contacts_hidden: Los contactos de dirección y suministros son visibles para los voluntarios que han iniciado sesión y tienen acceso a contactos.
+      capacity_heading: Capacidad y logística
+      capacity: Capacidad
+      current_population: Población actual
+      workers: Personal
+      loading_dock: Muelle de carga
+      forklift: Montacargas
+      pallet_jack: Patín hidráulico
+      population_served: Población atendida
+      shelters_served: Refugios atendidos
+      serving_other: Atiende a otros refugios
+      can_serve_more: Puede atender a más refugios
+      not_taking_new: No acepta nuevos refugios
+      record_heading: Registro
+      created: Creado
+      last_updated: Última actualización
+      updated_by_label: Actualizado por
+      new_facility: "Agregar un centro"
+    form:
+      errors_heading:
+        one: "Debe corregir %{count} problema antes de guardar:"
+        other: "Debe corregir %{count} problemas antes de guardar:"
+      sections_aria: Secciones del formulario
+      basics: Datos básicos
+      location: Ubicación
+      hours_capacity: Horario y capacidad
+      public_contact: Contacto público
+      private_contacts: Contactos privados
+      client_services: Servicios para usuarios
+      resources: Recursos
+      notes_sources: Notas y fuentes
+      required: (obligatorio)
+      required_us: (obligatorio en EE. UU.)
+      name: Nombre del centro
+      organization: Organización
+      organization_help: La organización que lo administra. Si lo administran varias, escriba “Various”.
+      organization_placeholder: Elija una sugerencia o escriba una organización
+      facility_type: Tipo de centro
+      facility_type_help: "Un lugar que se puede visitar: “Walk-in Resource”. Un servicio telefónico o en línea: “Info/Hotline”."
+      status: Estado
+      location_note: Ingrese solo ubicaciones seguras. Deje en blanco los campos que no conozca y describa la cobertura regional o las distintas sedes en Notas.
+      find_on_map: Buscar en el mapa
+      find_on_map_help: Verifica la dirección y sugiere una forma estándar con su posición en el mapa. Después de elegir una, puede arrastrar el marcador para corregirla.
+      check_checking: Buscando la dirección…
+      check_failed: No se pudo verificar la dirección. Inténtelo de nuevo en un momento.
+      check_no_match: No se encontró ninguna coincidencia. Revise la calle, la ciudad y el estado o la región, o fije la posición en Posición en el mapa.
+      check_use_this: Usar esta
+      check_used: Dirección y posición en el mapa completadas. Guarde para conservarlas.
+      check_dragged: Marcador movido. Guarde para conservar la nueva posición.
+      check_drag_pin: Arrastre para corregir la posición
+      check_precision_address: Dirección
+      check_precision_address_approx: Calle, aproximada
+      check_precision_town: Solo la ciudad
+      check_precision_region: "Solo el estado, la región o el país"
+      check_precision_exact: Coordenadas
+      fill_location: O completar con una ubicación existente
+      fill_location_help: Copia Estado, Región, Condado y Ciudad de una ubicación que ya está en la base de datos.
+      street_address: Dirección
+      street_address_help: No incluya el nombre, la ciudad, el estado, la región ni el código postal. Escriba la calle en la primera línea, por ejemplo “1234 Main St”, para que el centro pueda ubicarse en el mapa.
+      city: Ciudad
+      county: "Condado / Distrito"
+      county_help: "Para un condado de EE. UU., escriba “Harrison”, no “Harrison County”."
+      state: "Estado (EE. UU.)"
+      state_help: "¿Varios lugares? Use el estado de la sede."
+      nationwide: Todo el país
+      zip: "Código postal"
+      country: País
+      region: "Región / Provincia"
+      map_position: Posición en el mapa
+      placed_on_map: "Ubicado en el mapa %{source}%{precision}."
+      source_census: con el geocodificador del Censo de EE. UU.
+      source_nominatim: con OpenStreetMap
+      source_address_text: con las coordenadas de la dirección
+      source_manual: manualmente por un editor
+      source_imported: con datos importados
+      precision_town: " (a nivel de ciudad, aproximado)"
+      precision_region: " (a nivel de estado, región o país, aproximado)"
+      not_on_map: Todavía no está en el mapa. Al guardar una dirección se ubica automáticamente si se encuentra.
+      relocate_note: Al cambiar la dirección se vuelve a ubicar el centro; ingrese coordenadas aquí solo para corregir su posición.
+      latitude: Latitud
+      longitude: Longitud
+      hours: Horario
+      hours_help: "Ejemplo: 10:30AM–1:00PM M–Th, S; 11:00AM–2:00PM Su"
+      hours_placeholder: Elija una sugerencia o escriba el horario de atención
+      capacity: Capacidad
+      current_population: Población actual
+      current_population_help: Personas en el centro, no en la ciudad.
+      workers: Personal en el centro
+      dc: "¿Atiende a otros refugios o centros?"
+      option_unknown: Se desconoce
+      option_yes: Sí
+      option_no: "No"
+      option_na: No aplica
+      option_temporary: Temporal
+      option_permanent: Permanente
+      option_dont_know: No se sabe
+      public_contact_help: Visible para todos en la página del centro.
+      main_phone: Teléfono principal
+      website: Sitio web
+      payable_to: Cheques a nombre de
+      mission: Misión
+      private_contacts_help: Visible solo para los voluntarios que han iniciado sesión y tienen acceso a contactos.
+      mgt_contact: Nombre del contacto de la dirección
+      mgt_phone: Teléfono/celular de la dirección
+      supply_contact: Nombre del contacto de suministros
+      supply_phone: Teléfono/celular de suministros
+      public_email: "Correo público"
+      public_email_help: "Lo ve todo el mundo. Use solo un correo que el centro publica; el otro correo de abajo sigue siendo privado."
+      email_address: Correo electrónico
+      other_contacts: Otros contactos
+      eligibility: Requisitos para recibir servicios
+      areas_served: Zonas atendidas
+      areas_served_help: Lista separada por comas.
+      fee_required: "¿Se cobra por los servicios?"
+      temp_perm: "¿Servicio temporal o permanente?"
+      client_contact_heading: Contacto para usuarios (si es distinto del anterior)
+      contact_name: Nombre del contacto
+      phone_number: Número de teléfono
+      email: Correo electrónico
+      address: Dirección
+      resources_help: Recursos locales a los que tiene acceso este centro, como ayuda recibida de organizaciones de socorro o qué tiendas están abiertas cerca. Déjelo en blanco si no está seguro y use Notas.
+      add_resource: Agregar un recurso común
+      add: Agregar
+      info_source: Fuente de la información y cambios
+      please_document: (documéntelos)
+      notes: Notas
+      notes_help: Equipo, acuerdos de entrega, costos, tiempos de espera u otros requisitos especiales.
+      internal_notes: Notas internas
+      staff_only: (solo personal)
+    new:
+      all_facilities: "← Todos los centros"
+      eyebrow: Agregar al directorio
+      heading: Agregar un centro
+      guidance_heading: Antes de agregar un centro
+      guidance_confirmed_html: "<strong>Agregue solo lugares que haya confirmado</strong> hablando con ellos o visitándolos. No suponga que un lugar está abierto porque lo estuvo antes."
+      guidance_services_html: "Si ofrece servicios como comidas gratuitas o duchas, guarde primero el centro y luego agréguelos como <strong>artículos disponibles</strong> desde su página. Use el nombre real del centro, no “Comidas gratuitas”."
+      guidance_required_html: "El nombre, la ciudad y el país son obligatorios, y el estado para los centros de EE. UU. Deje en blanco los campos que no conozca y escriba todo lo demás en <strong>Notas</strong>."
+      create: Crear centro
+      cancel: Cancelar
+    edit:
+      back_to: "← Volver a %{name}"
+      eyebrow: Editar centro
+      save: Guardar cambios
+      cancel: Cancelar
+      archive: Archivar este centro
+      archive_confirm: "¿Archivar este centro? Quedará oculto en el sitio hasta que un administrador lo vuelva a publicar desde Administración › Archivo."
+    quickedit:
+      eyebrow: Actualizar cantidades y urgencia
+      description: Cambie cantidades o urgencia, o marque artículos para quitarlos, y luego guarde. Use las teclas ↑ y ↓ para moverse entre los campos de cantidad.
+      needs: Necesidades
+      no_needs: No hay necesidades en la lista.
+      available: Disponible
+      nothing_available: No hay nada disponible en la lista.
+      save: Guardar cambios
+      cancel: Cancelar
+    quickedit_rows:
+      select_all: Seleccionar todo
+      remove_all_needs: Quitar todas las necesidades
+      remove_all_available: Quitar todos los artículos disponibles
+      item: Artículo
+      urgency: Urgencia
+      quantity_needed: Cantidad necesaria
+      quantity_available: Cantidad disponible
+      pallets: Tarimas
+      remove_item: "Quitar %{item}"
+      has_notes: (tiene notas)
+      urgency_for: "Urgencia de %{item}"
+      quantity_needed_for: "Cantidad necesaria de %{item}"
+      quantity_available_for: "Cantidad disponible de %{item}"
+      pallets_for: "Tarimas de %{item}"
+    facility_type_legend:
+      heading: Colores por tipo de centro
+      all: Todos los tipos
+  resources:
+    controller:
+      created: El recurso se creó correctamente.
+      updated: El recurso se actualizó correctamente.
+    list:
+      heading: Recursos
+      new_resource: Nuevo recurso
+      empty: Todavía no hay recursos.
+      name: Nombre
+      kind: Tipo
+      notes: Notas
+      actions: Acciones
+      pages_aria: Páginas de resultados
+      previous: Anterior
+      next: Siguiente
+    form:
+      errors_heading:
+        one: "%{count} error impidió guardar este recurso:"
+        other: "%{count} errores impidieron guardar este recurso:"
+      name: Nombre
+      kind: Tipo
+      notes: Notas
+    new:
+      heading: Nuevo recurso
+      create: Crear
+      back: Volver
+    edit:
+      heading: Editar recurso
+      update: Actualizar
+      show: Ver
+      back: Volver
+    show:
+      edit: Editar
+      back: Volver

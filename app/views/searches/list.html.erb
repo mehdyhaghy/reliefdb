@@ -1,0 +1,4 @@
+<h1><%= t(".heading") %></h1>
+<% if @searches.empty? %><p><%= t(".empty") %></p><% end %>
+<table class="data-grid"><thead><tr><th><%= t(".name") %></th><th><%= t(".last_updated") %></th><th><%= t(".link") %></th></tr></thead>
+<tbody><%= render partial: "detail", collection: @searches %></tbody></table>

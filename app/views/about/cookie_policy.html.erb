@@ -1,0 +1,44 @@
+<% ga = ENV["GA_MEASUREMENT_ID"].to_s.strip.match?(/\AG-[A-Z0-9]+\z/) || ENV["GTM_CONTAINER_ID"].to_s.strip.match?(/\AGTM-[A-Z0-9]+\z/) %>
+<div class="content-page">
+  <header class="page-heading">
+    <h1><%= t(".heading") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </header>
+
+  <section class="content-section">
+    <h2><%= t(".essential_heading") %></h2>
+    <p><%= t(".essential_intro") %></p>
+    <table class="cookie-table">
+      <thead><tr><th scope="col"><%= t(".name") %></th><th scope="col"><%= t(".purpose") %></th><th scope="col"><%= t(".expires") %></th></tr></thead>
+      <tbody>
+        <tr><td><code>_reliefdb_session_id</code></td><td><%= t(".session_purpose") %></td><td><%= t(".session_expires") %></td></tr>
+        <tr><td><code>cookie_consent</code></td><td><%= t(".consent_purpose") %></td><td><%= t(".one_year") %></td></tr>
+        <tr><td><%= t(".tab_storage") %></td><td><%= t(".tab_purpose") %></td><td><%= t(".tab_expires") %></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="content-section">
+    <h2><%= t(".optional_heading") %></h2>
+    <p><%= t(".optional_intro") %></p>
+    <table class="cookie-table">
+      <thead><tr><th scope="col"><%= t(".name") %></th><th scope="col"><%= t(".purpose") %></th><th scope="col"><%= t(".expires") %></th></tr></thead>
+      <tbody>
+        <tr><td><code>locale</code></td><td><%= t(".locale_purpose") %></td><td><%= t(".locale_expires") %></td></tr>
+        <tr><td><%= t(".browser_storage") %></td><td><%= t(".announcement_purpose") %></td><td><%= t(".until_cleared") %></td></tr>
+        <% if ga %><tr><td><code>_ga</code>, <code>_ga_*</code></td><td><%= t(".ga_purpose") %></td><td><%= t(".two_years") %></td></tr><% end %>
+      </tbody>
+    </table>
+    <p><%= t(".no_ads") %></p>
+  </section>
+
+  <section class="content-section" id="choice">
+    <h2><%= t(".choice_heading") %></h2>
+    <p><%= cookie_choice_made? ? t(optional_cookies? ? ".current_accepted" : ".current_rejected") : t(".current_none") %></p>
+    <%= form_with url: cookie_choice_path, method: :post, class: "cookie-banner-actions" do %>
+      <%= hidden_field_tag :return_to, cookie_policy_path, id: nil %>
+      <button type="submit" name="choice" value="accept" class="btn btn-primary"><%= t("layouts.cookie_banner.accept") %></button>
+      <button type="submit" name="choice" value="reject" class="btn btn-primary"><%= t("layouts.cookie_banner.reject") %></button>
+    <% end %>
+  </section>
+</div>

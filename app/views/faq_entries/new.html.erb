@@ -1,0 +1,8 @@
+<h1><%= t(".heading") %></h1>
+
+<%= form_with model: @faq_entry, url: faq_entries_path, method: :post, local: true, class: "record-form" do |form| %>
+  <%= render partial: "form", locals: { form: form } %>
+  <%= form.submit t(".submit"), class: "btn btn-primary" %>
+<% end %>
+
+<%= link_to t("faq_shared.back"), action: "list" %>

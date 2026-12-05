@@ -1,0 +1,9 @@
+<li class="campaign-card">
+  <%= link_to campaign.name, campaign_path(campaign), class: "campaign-name" %>
+  <span class="campaign-meta">
+    <% if campaign.editors_only? %><span class="badge campaign-status campaign-editors-only"><%= t("campaigns.editors_only") %></span><% end %>
+    <span><%= t(".facilities", count: count.to_i) %></span>
+    <% if (updated = campaign_updated_on(campaign)) %><span><%= t(".updated", date: l(updated, format: :grid)) %></span><% end %>
+    <% if campaign.started_on %><span><%= t(".started", date: l(campaign.started_on, format: :grid)) %></span><% end %>
+  </span>
+</li>

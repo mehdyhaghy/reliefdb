@@ -1,0 +1,20 @@
+first_shelter:
+  id: 1
+  name: Test Shelter
+  state: TX
+  country: US
+  town: Austin
+  parish: Travis
+  facility_type: 1
+  status: 1
+  updated_at: 2026-09-14 12:00:00
+another_shelter:
+  id: 2
+  name: Test Shelter Two
+  state: TX
+  country: US
+  town: Austin
+  parish: Travis
+  facility_type: 1
+  status: 1
+  updated_at: 2026-09-14 12:00:00

@@ -1,0 +1,10 @@
+first_resource:
+  id: 1
+  name: Transport
+  kind: Service
+  updated_by_id: 1000001
+another_resource:
+  id: 2
+  name: Transport Two
+  kind: Service
+  updated_by_id: 1000001

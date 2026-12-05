@@ -1,0 +1,79 @@
+<% report = @report %>
+<% staff = report.hide_staff? ? nil : "show" %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+
+<%# Date range like Google Analytics: presets, or any From and To dates. %>
+<form class="stats-range" action="<%= admin_stats_path %>" method="get">
+  <div class="stats-presets" role="group" aria-label="<%= t(".presets_label") %>">
+    <% VisitorStatsReport::PRESETS.each do |preset| %>
+      <%= link_to t(".presets.#{preset}"), admin_stats_path(range: preset, staff: staff), class: "stats-preset#{" is-current" if report.preset == preset}", "aria-current": (report.preset == preset ? "true" : nil) %>
+    <% end %>
+  </div>
+  <div class="stats-custom">
+    <label><%= t(".from") %> <input type="date" autocomplete="off" name="from" value="<%= report.from.iso8601 %>" max="<%= report.zone.today.iso8601 %>" required></label>
+    <label><%= t(".to") %> <input type="date" autocomplete="off" name="to" value="<%= report.to.iso8601 %>" max="<%= report.zone.today.iso8601 %>" required></label>
+    <% if staff %><input type="hidden" name="staff" value="show"><% end %>
+    <button class="btn btn-secondary btn-small" type="submit"><%= t(".apply") %></button>
+  </div>
+</form>
+
+<p class="muted small stats-period">
+  <%= t(".period", from: l(report.from, format: :grid), to: l(report.to, format: :grid), previous_from: l(report.previous_from, format: :grid), previous_to: l(report.previous_to, format: :grid)) %>
+  · <%= t(".active_now", count: report.active_now) %>
+  <% if (last = report.last_page_view_at) %> · <%= t(".last_view", time: l(last.in_time_zone(report.zone), format: :long)) %><% end %>
+</p>
+
+<%# Admins' and editors' visits are left out unless this is checked (bug bash 261015-02, 261017-023). %>
+<form class="stats-staff" action="<%= admin_stats_path %>" method="get" data-controller="auto-submit">
+  <% request.query_parameters.except("staff").slice("range", "from", "to").each do |name, value| %><input type="hidden" name="<%= name %>" value="<%= value %>"><% end %>
+  <label class="checkbox-row"><input type="checkbox" name="staff" value="show"<%= " checked" unless report.hide_staff? %> data-action="change->auto-submit#submit"> <span><%= t(".include_staff") %></span></label>
+  <noscript><button class="btn btn-secondary btn-small" type="submit"><%= t(".apply") %></button></noscript>
+</form>
+
+<% totals = report.totals %>
+<ul class="stat-tiles stats-tiles">
+  <% [ [ :visitors, number_with_delimiter(totals.visitors) ], [ :visits, number_with_delimiter(totals.visits) ], [ :pageviews, number_with_delimiter(totals.pageviews) ],
+       [ :pages_per_visit, number_with_precision(totals.pages_per_visit, precision: 1) ], [ :avg_duration, stats_duration(totals.avg_duration) ], [ :bounce_rate, "#{totals.bounce_rate}%" ] ].each do |metric, value| %>
+    <li class="stat-tile"><span class="stat-label"><%= t(".tiles.#{metric}") %></span><span class="stat-value"><%= value %></span>
+      <%= stats_change(report.change(metric), lower_is_better: metric == :bounce_rate) %></li>
+  <% end %>
+</ul>
+
+<section class="content-card" aria-labelledby="stats-chart-heading">
+  <div class="stats-chart-head"><h2 id="stats-chart-heading"><%= t(report.hourly? ? ".chart_hourly" : ".chart_daily") %></h2>
+    <p class="stats-legend small"><span class="stats-key stats-key-visitors"></span><%= t(".tiles.visitors") %> <span class="stats-key stats-key-views"></span><%= t(".tiles.pageviews") %></p></div>
+  <%= stats_chart(report.series, hourly: report.hourly?) %>
+</section>
+
+<% if totals.visits.zero? %>
+  <p class="muted"><%= t(StatLogCursor.exists? || StatVisit.exists? ? ".empty_range" : ".not_connected") %></p>
+<% else %>
+  <div class="stats-panels">
+    <section class="content-card stats-panel stats-panel-wide" aria-labelledby="stats-pages">
+      <h2 id="stats-pages"><%= t(".pages.heading") %></h2>
+      <table class="stats-table"><thead><tr><th scope="col"><%= t(".pages.page") %></th><th scope="col"><%= t(".tiles.pageviews") %></th><th scope="col"><%= t(".tiles.visitors") %></th></tr></thead>
+        <tbody><% report.top_pages.each do |path, views, visitors| %>
+          <tr><td><%= link_to @page_names[path] || path, path, title: path %></td><td><%= number_with_delimiter(views) %></td><td><%= number_with_delimiter(visitors) %></td></tr>
+        <% end %></tbody></table>
+    </section>
+    <% { entry_pages: report.entry_pages, referrers: report.referrers, countries: report.countries, languages: report.languages, devices: report.devices,
+         browsers: report.browsers, operating_systems: report.operating_systems }.each do |panel, rows| %>
+      <section class="content-card stats-panel" aria-labelledby="stats-<%= panel %>">
+        <h2 id="stats-<%= panel %>"><%= t(".#{panel}.heading") %></h2>
+        <table class="stats-table"><thead><tr><th scope="col"><%= t(".#{panel}.column") %></th><th scope="col"><%= t(".tiles.visits") %></th><th scope="col"><%= t(".tiles.visitors") %></th></tr></thead>
+          <tbody><% rows.each do |value, visits, visitors| %>
+            <tr><td><%= case panel
+                        when :entry_pages then link_to(@page_names[value] || value, value, title: value)
+                        when :referrers then value || t(".direct")
+                        when :countries then value ? "#{Country.flag(value)} #{Country.name_for(value)}" : t(".unknown")
+                        when :languages then value ? "#{VisitorStatsReport::LANGUAGE_NAMES.fetch(value, value)} (#{value})" : t(".unknown")
+                        else value.presence || t(".unknown")
+                        end %></td><td><%= number_with_delimiter(visits) %></td><td><%= number_with_delimiter(visitors) %></td></tr>
+          <% end %></tbody></table>
+      </section>
+    <% end %>
+  </div>
+<% end %>
+<p class="muted small"><%= t(".notes") %></p>

@@ -1,0 +1,19 @@
+<h3><%= t(".heading", type: @item ? @item.name : t(".all")) %></h3>
+<h5><%= link_to t(".back"), { action: "categories" } %></h5>
+<h5><%= t(".hint") %></h5>
+<table class="data-grid">
+  <tr>
+    <th><%= t(".facility") %></th>
+    <th><%= t(".city") %></th>
+    <th><%= t(".state") %></th>
+    <th><%= t(".main_phone") %></th>
+  </tr>
+  <% for shelter in @shelters %>
+  <tr>
+    <td><%= link_to h(shelter.name), { controller: "/shelters", action: "show", id: shelter }, target: "_new" %></td>
+    <td><%= h shelter.town %></td>
+    <td><%= h shelter.state %></td>
+    <td><%= h shelter.main_phone %></td>
+  </tr>
+  <% end %>
+</table>

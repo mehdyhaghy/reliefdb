@@ -1,0 +1,294 @@
+<% if @shelter.errors.any? %>
+  <div id="error_explanation" class="form-errors" role="alert">
+    <h2><%= t(".errors_heading", count: @shelter.errors.count) %></h2>
+    <ul>
+      <% @shelter.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<nav class="form-sections-nav" aria-label="<%= t(".sections_aria") %>">
+  <a href="#section-basics"><%= t(".basics") %></a>
+  <a href="#section-location"><%= t(".location") %></a>
+  <a href="#section-hours"><%= t(".hours_capacity") %></a>
+  <a href="#section-contact"><%= t(".public_contact") %></a>
+  <a href="#section-private"><%= t(".private_contacts") %></a>
+  <a href="#section-services"><%= t(".client_services") %></a>
+  <a href="#section-resources"><%= t(".resources") %></a>
+  <a href="#section-notes"><%= t(".notes_sources") %></a>
+</nav>
+
+<fieldset class="form-section" id="section-basics">
+  <legend><%= t(".basics") %></legend>
+  <div class="form-field">
+    <label for="shelter_name"><%= t(".name") %> <span class="required"><%= t(".required") %></span></label>
+    <%= text_field_tag "shelter[name]", @shelter.name, maxlength: 255, required: true, autocomplete: "off" %>
+  </div>
+  <div class="form-field">
+    <label for="shelter_organization"><%= t(".organization") %></label>
+    <small class="field-help"><%= t(".organization_help") %></small>
+    <%= shelter_suggested_field "organization", maxlength: 255, placeholder: t(".organization_placeholder") %>
+  </div>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="shelter_facility_type"><%= t(".facility_type") %></label>
+      <small class="field-help"><%= t(".facility_type_help") %></small>
+      <%= select :shelter, :facility_type, Shelter::FacilityType.selectable(@shelter[:facility_type]).map { |id, _| [ Shelter::FacilityType.label(id), id ] }, selected: @shelter[:facility_type] %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_status"><%= t(".status") %></label>
+      <%= select :shelter, :status, Shelter::Status.levels.map { |id, _| [ Shelter::Status.label(id), id ] }, selected: @shelter[:status] %>
+    </div>
+  </div>
+</fieldset>
+
+<fieldset class="form-section" id="section-location">
+  <legend><%= t(".location") %></legend>
+  <p class="service-note"><%= t(".location_note") %></p>
+  <div class="form-field">
+    <label for="shelter_address"><%= t(".street_address") %></label>
+    <small class="field-help"><%= t(".street_address_help") %></small>
+    <%= text_area_tag "shelter[address]", @shelter.address, rows: 3 %>
+  </div>
+  <div class="form-grid" data-controller="country-fields">
+    <div class="form-field">
+      <label for="shelter_town"><%= t(".city") %></label>
+      <%= text_field_tag "shelter[town]", @shelter.town, autocomplete: "address-level2" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_parish"><%= t(".county") %></label>
+      <small class="field-help"><%= t(".county_help") %></small>
+      <%= text_field_tag "shelter[parish]", @shelter.parish, autocomplete: "off" %>
+    </div>
+    <div class="form-field form-field-narrow" data-country-fields-target="usOnly">
+      <label for="shelter_state"><%= t(".state") %><% if @shelter.new_record? %> <span class="required"><%= t(".required_us") %></span><% end %></label>
+      <small class="field-help"><%= t(".state_help") %></small>
+      <%= text_field_tag "shelter[state]", @shelter.state, size: 2, maxlength: 2, autocomplete: "address-level1" %>
+      <%# Working across the US with no one state: no pin (bug bash 261018-011). %>
+      <%= hidden_field_tag "shelter[nationwide_choice]", "0", id: nil %>
+      <label class="checkbox-row"><%= check_box_tag "shelter[nationwide_choice]", "1", @shelter.nationwide? %><span><%= t(".nationwide") %></span></label>
+    </div>
+    <div class="form-field form-field-narrow">
+      <label for="shelter_zip"><%= t(".zip") %></label>
+      <%= text_field_tag "shelter[zip]", @shelter.zip, size: 10, maxlength: 12, autocomplete: "postal-code" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_country"><%= t(".country") %><% if @shelter.new_record? %> <span class="required"><%= t(".required") %></span><% end %></label>
+      <%= select_tag "shelter[country]", options_for_select(Country.options, @shelter.country), include_blank: @shelter.country.blank?, required: @shelter.new_record?, autocomplete: "country",
+                     data: { country_fields_target: "country", action: "country-fields#toggle" } %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_region"><%= t(".region") %></label>
+      <%= text_field_tag "shelter[region]", @shelter.region, autocomplete: "off" %>
+    </div>
+  </div>
+  <%# Checks the typed address and offers standard forms with a map position (AddressCheck). %>
+  <%= render "shared/leaflet_assets" %>
+  <div class="form-field address-check" data-controller="address-check" data-address-check-url-value="<%= check_address_shelters_path %>"
+       data-address-check-strings-value="<%= %w[checking failed no_match use_this used dragged drag_pin precision_address precision_address_approx precision_town precision_region precision_exact].index_with { |key| t(".check_#{key}") }.to_json %>">
+    <div><button type="button" class="btn btn-secondary" data-address-check-target="button" data-action="address-check#check"><%= icon "map-pin" %> <%= t(".find_on_map") %></button></div>
+    <small class="field-help"><%= t(".find_on_map_help") %></small>
+    <div data-address-check-target="results" aria-live="polite"></div>
+    <div class="address-check-map" data-address-check-target="map" role="region" aria-label="<%= t(".map_position") %>" hidden></div>
+    <%= hidden_field_tag "shelter[position_source]", "", id: "shelter_position_source" %>
+    <%= hidden_field_tag "shelter[position_precision]", "", id: "shelter_position_precision" %>
+  </div>
+  <%# Optional shortcut, kept below the fields so people fill in the place themselves first. %>
+  <div class="form-field">
+    <label for="suggested_location"><%= t(".fill_location") %></label>
+    <small class="field-help"><%= t(".fill_location_help") %></small>
+    <%= autoselect_location %>
+  </div>
+  <details class="form-advanced" <%= "open" if @shelter.errors.include?(:latitude) || @shelter.errors.include?(:longitude) %>>
+    <summary><%= t(".map_position") %></summary>
+    <p class="field-help">
+      <% if @shelter.latitude.present? %>
+        <%= t(".placed_on_map", source: (%w[census nominatim address_text manual].include?(@shelter.geocode_source) ? t(".source_#{@shelter.geocode_source}") : t(".source_imported")),
+              precision: (@shelter.approximate_location? ? t(".precision_#{@shelter.geocode_precision}") : "")) %>
+      <% else %>
+        <%= t(".not_on_map") %>
+      <% end %>
+      <%= t(".relocate_note") %>
+    </p>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="shelter_latitude"><%= t(".latitude") %></label>
+        <%= text_field_tag "shelter[latitude]", @shelter.latitude, inputmode: "decimal", placeholder: "30.3965", autocomplete: "off" %>
+      </div>
+      <div class="form-field">
+        <label for="shelter_longitude"><%= t(".longitude") %></label>
+        <%= text_field_tag "shelter[longitude]", @shelter.longitude, inputmode: "decimal", placeholder: "-89.1361", autocomplete: "off" %>
+      </div>
+    </div>
+  </details>
+</fieldset>
+
+<fieldset class="form-section" id="section-hours">
+  <legend><%= t(".hours_capacity") %></legend>
+  <div class="form-field">
+    <label for="shelter_hours"><%= t(".hours") %></label>
+    <small class="field-help"><%= t(".hours_help") %></small>
+    <%= shelter_suggested_field "hours", placeholder: t(".hours_placeholder") %>
+  </div>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="shelter_capacity"><%= t(".capacity") %></label>
+      <%= text_field_tag "shelter[capacity]", @shelter.capacity, size: 6, maxlength: 6, inputmode: "numeric", autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_current_population"><%= t(".current_population") %></label>
+      <small class="field-help"><%= t(".current_population_help") %></small>
+      <%= text_field_tag "shelter[current_population]", @shelter.current_population, size: 6, maxlength: 6, inputmode: "numeric", autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_workers"><%= t(".workers") %></label>
+      <%= text_field_tag "shelter[workers]", @shelter.workers, size: 6, maxlength: 6, inputmode: "numeric", autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_dc"><%= t(".dc") %></label>
+      <%= select :shelter, :dc, [ [ t(".option_unknown"), nil ], [ t(".option_yes"), true ], [ t(".option_no"), false ] ] %>
+    </div>
+  </div>
+</fieldset>
+
+<fieldset class="form-section" id="section-contact">
+  <legend><%= t(".public_contact") %></legend>
+  <p class="field-help"><%= t(".public_contact_help") %></p>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="shelter_main_phone"><%= t(".main_phone") %></label>
+      <%= text_field_tag "shelter[main_phone]", @shelter.main_phone, maxlength: 255, type: "tel", autocomplete: "tel" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_website"><%= t(".website") %></label>
+      <%= text_field_tag "shelter[website]", @shelter.website, maxlength: 255, inputmode: "url", placeholder: "https://", autocomplete: "off" %>
+    </div>
+  </div>
+  <div class="form-field">
+    <label for="shelter_public_email"><%= t(".public_email") %></label>
+    <small class="field-help"><%= t(".public_email_help") %></small>
+    <%= text_field_tag "shelter[public_email]", @shelter.public_email, maxlength: 255, type: "email", autocomplete: "off" %>
+  </div>
+  <div class="form-field">
+    <label for="shelter_make_payable_to"><%= t(".payable_to") %></label>
+    <%= text_field_tag "shelter[make_payable_to]", @shelter.make_payable_to, maxlength: 255, autocomplete: "off" %>
+  </div>
+  <div class="form-field">
+    <label for="shelter_mission"><%= t(".mission") %></label>
+    <%= text_area_tag "shelter[mission]", @shelter.mission, rows: 4 %>
+  </div>
+</fieldset>
+
+<fieldset class="form-section" id="section-private">
+  <legend><%= t(".private_contacts") %></legend>
+  <p class="field-help"><%= t(".private_contacts_help") %></p>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="shelter_mgt_contact"><%= t(".mgt_contact") %></label>
+      <%= text_field_tag "shelter[mgt_contact]", @shelter.mgt_contact(current_user), maxlength: 255, autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_mgt_phone"><%= t(".mgt_phone") %></label>
+      <%= text_field_tag "shelter[mgt_phone]", @shelter.mgt_phone(current_user), maxlength: 255, type: "tel", autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_supply_contact"><%= t(".supply_contact") %></label>
+      <%= text_field_tag "shelter[supply_contact]", @shelter.supply_contact(current_user), maxlength: 255, autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_supply_phone"><%= t(".supply_phone") %></label>
+      <%= text_field_tag "shelter[supply_phone]", @shelter.supply_phone(current_user), maxlength: 255, type: "tel", autocomplete: "off" %>
+    </div>
+  </div>
+  <div class="form-field">
+    <label for="shelter_email"><%= t(".email_address") %></label>
+    <%= text_field_tag "shelter[email]", @shelter.email(current_user), maxlength: 255, type: "email", autocomplete: "off" %>
+  </div>
+  <div class="form-field">
+    <label for="shelter_other_contacts"><%= t(".other_contacts") %></label>
+    <%= text_area_tag "shelter[other_contacts]", @shelter.other_contacts(current_user), rows: 4 %>
+  </div>
+</fieldset>
+
+<fieldset class="form-section" id="section-services">
+  <legend><%= t(".client_services") %></legend>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="shelter_eligibility"><%= t(".eligibility") %></label>
+      <%= text_field_tag "shelter[eligibility]", @shelter.eligibility, maxlength: 255, autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_areas_served"><%= t(".areas_served") %></label>
+      <small class="field-help"><%= t(".areas_served_help") %></small>
+      <%= text_field_tag "shelter[areas_served]", @shelter.areas_served, maxlength: 255, autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_is_fee_required"><%= t(".fee_required") %></label>
+      <%= select_tag "shelter[is_fee_required]", options_for_select([ [ t(".option_yes"), "Yes" ], [ t(".option_no"), "No" ], [ t(".option_unknown"), "Unknown" ], [ t(".option_na"), "N/A" ] ], @shelter.is_fee_required) %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_temp_perm"><%= t(".temp_perm") %></label>
+      <%# Unknown (blank) unless someone chooses; the page then says nothing about it (bug bash 261020-003).
+          "Don't Know" stays only on records that already have it. %>
+      <%= select_tag "shelter[temp_perm]", options_for_select([ [ t(".option_unknown"), "" ], [ t(".option_temporary"), "Temporary" ], [ t(".option_permanent"), "Permanent" ],
+                                                                 ([ t(".option_dont_know"), "Don't Know" ] if @shelter.temp_perm == "Don't Know") ].compact, @shelter.temp_perm.to_s) %>
+    </div>
+  </div>
+  <h3 class="form-subheading"><%= t(".client_contact_heading") %></h3>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="shelter_client_contact_name"><%= t(".contact_name") %></label>
+      <%= text_field_tag "shelter[client_contact_name]", @shelter.client_contact_name, maxlength: 255, autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_client_contact_phone"><%= t(".phone_number") %></label>
+      <%= text_field_tag "shelter[client_contact_phone]", @shelter.client_contact_phone, maxlength: 255, type: "tel", autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_client_contact_email"><%= t(".email") %></label>
+      <%= text_field_tag "shelter[client_contact_email]", @shelter.client_contact_email, maxlength: 255, type: "email", autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="shelter_client_contact_address"><%= t(".address") %></label>
+      <%= text_field_tag "shelter[client_contact_address]", @shelter.client_contact_address, maxlength: 255, autocomplete: "off" %>
+    </div>
+  </div>
+</fieldset>
+
+<fieldset class="form-section" id="section-resources">
+  <legend><%= t(".resources") %></legend>
+  <p class="field-help"><%= t(".resources_help") %></p>
+  <div class="form-field resource-picker">
+    <label for="selectresource"><%= t(".add_resource") %></label>
+    <div class="list-search-row">
+      <select id="selectresource"><%= options_for_select Resource.all_names %></select>
+      <button type="button" class="btn btn-secondary" data-action="resource-picker#add" data-controller="resource-picker"><%= t(".add") %></button>
+    </div>
+  </div>
+  <div class="form-field">
+    <label for="shelter_txt_resources"><%= t(".resources") %></label>
+    <%= text_area_tag "shelter[txt_resources]", @shelter.txt_resources, rows: 6 %>
+  </div>
+</fieldset>
+
+<fieldset class="form-section" id="section-notes">
+  <legend><%= t(".notes_sources") %></legend>
+  <div class="form-field">
+    <label for="shelter_info_source"><%= t(".info_source") %> <span class="field-request"><%= t(".please_document") %></span></label>
+    <%= info_source_explanation %>
+    <%= text_area_tag "shelter[info_source]", @shelter.info_source, rows: 4 %>
+  </div>
+  <div class="form-field">
+    <label for="shelter_notes"><%= t(".notes") %></label>
+    <small id="facility-notes-help" class="field-help"><%= t(".notes_help") %></small>
+    <%= text_area_tag "shelter[notes]", @shelter.notes, rows: 6, aria: { describedby: "facility-notes-help" } %>
+  </div>
+  <% if current_user && current_user.priv_write %>
+    <div class="form-field internal-notes">
+      <label for="shelter_cat_notes"><%= t(".internal_notes") %> <span class="field-help"><%= t(".staff_only") %></span></label>
+      <%= text_area_tag "shelter[cat_notes]", @shelter.cat_notes, rows: 5 %>
+    </div>
+  <% end %>
+</fieldset>

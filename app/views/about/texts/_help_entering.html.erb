@@ -1,0 +1,42 @@
+<%# Built-in text of Help › Entering facilities; admins can replace it (bug bash 261019-004). %>
+<p><%= t("about.help.entering_intro") %></p>
+
+<h3><%= t("about.help.before_heading") %></h3>
+<p><%= t("about.help.before_intro_html") %></p>
+<ul>
+  <li><%= t("about.help.before_facilities_html", link: link_to(t("about.help.facilities"), controller: "facilities", action: "list")) %></li>
+  <li><%= t("about.help.before_conditions_html", link: link_to(t("about.help.availabilities_and_needs"), controller: "conditions", action: "listall")) %></li>
+</ul>
+<p><%= t("about.help.before_categories_html", link: link_to(t("about.help.services"), controller: "categories", action: "show", id: 15)) %></p>
+
+<ol class="steps">
+  <li>
+    <h3><%= t("about.help.step_check_heading_html") %></h3>
+    <p><%= t("about.help.step_check_html", link: link_to(t("about.help.facilities"), controller: "facilities", action: "list")) %></p>
+    <p><%= t("about.help.step_check_existing_html", email_link: link_to(t("about.help.email_us"), "mailto:#{admin_email}")) %></p>
+  </li>
+  <li>
+    <h3><%= t("about.help.step_create_heading") %></h3>
+    <p><%= t("about.help.step_create_html", link: link_to(t("about.help.new_facility"), controller: "shelters", action: "new")) %></p>
+  </li>
+  <li>
+    <h3><%= t("about.help.step_offers_heading") %></h3>
+    <p><%= t("about.help.step_offers_html") %></p>
+  </li>
+  <li>
+    <h3><%= t("about.help.step_needs_heading") %></h3>
+    <p><%= t("about.help.step_needs_html") %></p>
+  </li>
+  <li>
+    <h3><%= t("about.help.step_quantities_heading") %></h3>
+    <p><%= t("about.help.step_quantities_html") %></p>
+  </li>
+</ol>
+<p><%= t("about.help.done_html", services_link: link_to(t("about.help.services"), controller: "categories", action: "show", id: 15),
+                       gloves_link: link_to(t("about.help.latex_gloves"), controller: "items", action: "show", id: 5),
+                       items_link: link_to(t("about.help.categories_items"), controller: "items", action: "list")) %></p>
+
+<div class="callout">
+  <h3><%= t("about.help.thanks_heading") %></h3>
+  <p><%= t("about.help.thanks_html") %></p>
+</div>

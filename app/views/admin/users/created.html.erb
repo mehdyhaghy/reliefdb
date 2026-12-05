@@ -1,0 +1,26 @@
+<% @title = t(".title", count: @created.size) %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.users.edit.back"), admin_users_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.users.edit.eyebrow") %></p><h1><%= t(".title", count: @created.size) %></h1>
+  <p class="page-description"><%= t(".description") %></p></div>
+  <% if @csv %>
+    <div class="page-actions">
+      <%= link_to "data:text/csv;charset=utf-8,#{ERB::Util.url_encode(@csv)}", download: @csv_name, class: "btn btn-primary" do %><%= icon "download" %> <%= t(".download") %><% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="table-scroll">
+  <table class="admin-table card-table created-accounts">
+    <thead><tr><th scope="col"><%= t("admin.users.index.login") %></th><th scope="col"><%= t("admin.users.index.name") %></th><th scope="col"><%= t(".password") %></th></tr></thead>
+    <tbody>
+      <% @created.each do |row| %>
+        <tr>
+          <td><strong><%= row[:login] %></strong></td>
+          <td data-label="<%= t("admin.users.index.name") %>"><%= row[:name] %></td>
+          <td data-label="<%= t(".password") %>"><code class="password-text"><%= row[:password] %></code></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="muted"><%= t(".sign_in", url: login_user_index_url) %></p>

@@ -1,0 +1,12 @@
+{
+  "name": "reliefdb-dev-tools",
+  "private": true,
+  "description": "Development-only linters; the app itself has no JavaScript build step.",
+  "scripts": {
+    "lint": "biome lint"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "playwright": "1.65.1"
+  }
+}

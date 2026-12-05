@@ -1,0 +1,40 @@
+<%# Rows for the quantity editor. kind: :need or :surplus %>
+<% field = kind == :need ? "qty_needed" : "surplus_individual" %>
+<div class="table-scroll">
+<table class="quickedit-table">
+  <thead>
+    <tr>
+      <th scope="col"><label class="visually-hidden" for="select-all-<%= kind %>"><%= t(".select_all") %></label>
+        <input type="checkbox" id="select-all-<%= kind %>" data-action="quick-edit#toggleAll" data-group="<%= kind %>" aria-label="<%= kind == :need ? t(".remove_all_needs") : t(".remove_all_available") %>"></th>
+      <th scope="col"><%= t(".item") %></th>
+      <% if kind == :need %><th scope="col"><%= t(".urgency") %></th><% end %>
+      <th scope="col"><%= kind == :need ? t(".quantity_needed") : t(".quantity_available") %></th>
+      <th scope="col"><%= t(".pallets") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% conditions.each do |condition| %>
+      <% per_pallet = condition.item.qty_per_pallet.to_i %>
+      <% quantity = condition.public_send(field) %>
+      <tr>
+        <td><%= check_box_tag "conditions[#{condition.id}][delete]", 1, false, class: "remove-#{kind}", aria: { label: t(".remove_item", item: condition.item.name) } %></td>
+        <td class="tdleft"><%= condition.item.name %><% if condition.notes.present? %> <span class="muted small" title="<%= condition.notes %>"><%= t(".has_notes") %></span><% end %></td>
+        <% if kind == :need %>
+          <td><select aria-label="<%= t(".urgency_for", item: condition.item.name) %>" name="conditions[<%= condition.id %>][urgency]"><%= options_for_select(Need::Urgency.levels.map { |id, _| [ Need::Urgency.label(id), id ] }, condition[:urgency]) %></select></td>
+        <% end %>
+        <td><%= text_field_tag "conditions[#{condition.id}][#{field}]", quantity, size: 6, maxlength: 6, inputmode: "numeric", autocomplete: "off",
+              data: { quick_edit_target: "qty", column: "qty-#{kind}", per_pallet: per_pallet, pallet_field: "pallets_#{condition.id}_#{field}", action: "input->quick-edit#fromQuantity keydown->quick-edit#move" },
+              aria: { label: t(kind == :need ? ".quantity_needed_for" : ".quantity_available_for", item: condition.item.name) } %></td>
+        <td>
+          <% if per_pallet.positive? %>
+            <%= text_field_tag "pallets[#{condition.id}][#{field}]", (quantity.to_f / per_pallet if quantity.present?), size: 6, maxlength: 6, inputmode: "decimal", autocomplete: "off", class: "pallet-input",
+                  data: { column: "pallet-#{kind}", per_pallet: per_pallet, qty_field: "conditions_#{condition.id}_#{field}", action: "input->quick-edit#fromPallets keydown->quick-edit#move" },
+                  aria: { label: t(".pallets_for", item: condition.item.name) } %>
+            <span class="muted small">× <%= per_pallet %></span>
+          <% else %><span class="muted small">—</span><% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>

@@ -1,0 +1,6 @@
+<%# Admins see waiting suggestions when they sign in (bug bash 261016-010); dismissing hides the
+    banner until more arrive or they sign in again. The page checks every minute, so a new one shows
+    without a reload (bug bash 261017-012). %>
+<% if current_user&.priv_admin && controller_path != "admin/suggestions" %>
+  <div data-controller="suggestions-banner" data-suggestions-banner-url-value="<%= notice_admin_suggestions_path %>"><%= render "layouts/suggestions_banner_body" %></div>
+<% end %>

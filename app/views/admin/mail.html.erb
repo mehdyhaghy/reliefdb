@@ -1,0 +1,44 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><%= t("admin.common.administration") %></p>
+    <h1><%= t(".title") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </div>
+</div>
+
+<% if @unavailable %>
+  <p class="service-note" role="status"><%= t(".unavailable") %></p>
+<% else %>
+  <div class="facility-layout mail-layout">
+    <section class="content-card" aria-labelledby="mail-list-heading">
+      <h2 id="mail-list-heading"><%= t(".recent") %> <span class="count-badge"><%= @messages.size %></span></h2>
+      <% if @messages.empty? %>
+        <p class="muted"><%= t(".empty") %></p>
+      <% else %>
+        <ul class="mail-list">
+          <% @messages.each do |message| %>
+            <li class="<%= "is-selected" if @message&.id == message.id %>">
+              <%= link_to (message.subject.presence || t(".no_subject")), admin_mail_path(id: message.id), class: "mail-subject" %>
+              <span class="mail-meta"><%= t(".to_from", to: message.to, from: message.from) %><% if message.date %> · <%= l(message.date, format: :long) %><% end %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+    <% if @message %>
+      <section class="content-card" aria-labelledby="mail-message-heading">
+        <h2 id="mail-message-heading"><%= @message.subject.presence || t(".no_subject") %></h2>
+        <dl class="detail-list compact">
+          <dt><%= t(".from") %></dt><dd><%= @message.from %></dd>
+          <dt><%= t(".to") %></dt><dd><%= @message.to %></dd>
+          <% if @message.date %><dt><%= t(".date") %></dt><dd><%= l(@message.date, format: :long) %></dd><% end %>
+        </dl>
+        <%# Show the plain-text part; HTML-only messages are reduced to text, never rendered. %>
+        <pre class="mail-body"><%= @message.text.presence || strip_tags(@message.html) %></pre>
+      </section>
+    <% elsif params[:id].present? %>
+      <p class="service-note" role="status"><%= t(".not_found") %></p>
+    <% end %>
+  </div>
+<% end %>

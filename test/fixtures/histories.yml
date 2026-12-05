@@ -1,0 +1,12 @@
+first_history:
+  id: 1
+  objtype: Shelter
+  objid: 1
+  updated_by_id: 1000001
+  timestamp: 2026-09-14 12:00:00
+another_history:
+  id: 2
+  objtype: Shelter
+  objid: 1
+  updated_by_id: 1000001
+  timestamp: 2026-09-14 12:00:00

@@ -1,0 +1,11 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1><%= t(".heading") %></h1>
+    <p class="page-description"><%= t(".description_html", help_link: link_to(t(".help_link"), controller: "about", action: "help")) %></p>
+  </header>
+  <section class="content-section">
+    <%= render "about/faq_list" %>
+  </section>
+</div>

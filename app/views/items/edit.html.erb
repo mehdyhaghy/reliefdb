@@ -1,0 +1,23 @@
+<nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to t(".all_items"), { action: "list" } %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @item.name %></h1></div></div>
+
+<div class="facility-layout">
+  <div class="facility-main">
+    <%= form_with model: @item, url: item_path(@item), method: :patch, local: true, class: "record-form content-card" do |form| %>
+      <%= render partial: "form", locals: { form: form } %>
+      <div class="form-actions-bar">
+        <%= form.submit t(".save"), class: "btn btn-primary" %>
+        <%= link_to t(".cancel"), @back || { action: "list" }, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+  <aside class="facility-side">
+    <section class="content-card" aria-labelledby="record-heading">
+      <h2 id="record-heading"><%= t(".record") %></h2>
+      <%= render "shared/record_meta", record: @item %>
+      <% if current_user&.priv_admin %>
+      <%= button_to t(".archive"), item_path(@item), method: :delete, class: "btn-delete", form: { class: "delete-record" }, data: { controller: "confirm", confirm_message_value: t(".archive_confirm"), action: "click->confirm#ask" } %>
+      <% end %>
+    </section>
+  </aside>
+</div>

@@ -1,0 +1,15 @@
+<% content_for :head do %>
+  <%# Leaflet 1.9.4 (BSD-2-Clause), self-hosted. The home map adds Supercluster 9.1.0 (ISC) for clustering. %>
+  <%= stylesheet_link_tag "vendor/leaflet" %>
+  <%= javascript_include_tag "leaflet/leaflet" %>
+  <%= javascript_include_tag "supercluster/supercluster.min" if local_assigns[:cluster] %>
+  <%# Facility type icons for map pins (map_controls.js facilityPin). %>
+  <%= json_script_tag "facility-type-icons", Shelter::FacilityType.icons.transform_values { |name| icon(name) } %>
+  <%# Facility type colors fill the pins; the ring is the status (bug bash 261017-018). %>
+  <%= json_script_tag "facility-type-colors", Shelter::FacilityType.colors %>
+  <%# Small maps inside pages: GestureHandling 1.2.2 and Leaflet.Locate 0.90.1 (both MIT), self-hosted. %>
+  <% unless local_assigns[:full_map] %>
+    <%= stylesheet_link_tag "vendor/leaflet-gesture-handling", "vendor/leaflet-locatecontrol" %>
+    <%= javascript_include_tag "leaflet-gesture-handling/leaflet-gesture-handling.min", "leaflet-locatecontrol/L.Control.Locate.min" %>
+  <% end %>
+<% end %>

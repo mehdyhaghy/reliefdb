@@ -1,0 +1,17 @@
+<section class="auth-card" aria-labelledby="signup-heading">
+  <h1 id="signup-heading"><%= t(".heading") %></h1>
+  <p><%= t(".intro") %></p>
+  <% if @user.errors.any? %>
+    <div class="error-box" role="alert"><strong><%= t(".errors_heading") %></strong><ul><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+  <% end %>
+  <%= form_with model: @user, url: signup_user_index_path, local: true do |form| %>
+    <div class="form-field"><%= form.label :firstname, t(".firstname") %><%= form.text_field :firstname, autocomplete: "given-name", required: true %></div>
+    <div class="form-field"><%= form.label :lastname, t(".lastname") %><%= form.text_field :lastname, autocomplete: "family-name", required: true %></div>
+    <div class="form-field"><%= form.label :login, t(".username") %><%= form.text_field :login, autocomplete: "username", required: true %></div>
+    <div class="form-field"><%= form.label :email, t(".email") %><%= form.email_field :email, autocomplete: "email", required: true %></div>
+    <div class="form-field"><%= form.label :password, t(".password") %><%= form.password_field :password, autocomplete: "new-password", minlength: 12, required: true, aria: { describedby: "password-help" } %><small id="password-help"><%= t(".password_help") %></small></div>
+    <div class="form-field"><%= form.label :password_confirmation, t(".password_confirmation") %><%= form.password_field :password_confirmation, autocomplete: "new-password", minlength: 12, required: true %></div>
+    <%= form.submit t(".submit") %>
+  <% end %>
+  <p class="auth-links"><%= t(".have_account") %> <%= link_to t(".login"), login_user_index_path %></p>
+</section>

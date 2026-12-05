@@ -1,0 +1,8 @@
+# Add to the production Compose file only for capacity testing.
+services:
+  web:
+    cpus: 2.0
+    environment:
+      WEB_CONCURRENCY: "2"
+      RAILS_MAX_THREADS: "5"
+      RAILS_LOG_LEVEL: warn

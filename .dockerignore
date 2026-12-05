@@ -1,0 +1,60 @@
+# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+
+# Ignore git directory.
+/.git/
+/.gitignore
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files.
+/.env*
+
+# Ignore all default key files, and the server's secrets and TLS keys (the image is built from
+# /opt/reliefdb, where they live; the app gets the master key as a Docker secret instead).
+/config/master.key
+/config/credentials/*.key
+/deploy/secrets/
+/deploy/ssl/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Ignore storage (local files written by the app).
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Ignore assets.
+/node_modules/
+/public/assets
+
+# Ignore CI service files.
+/.github
+
+# Ignore Docker-related files
+/.dockerignore
+/Dockerfile*
+
+# Local dependency caches, editor state and private working files are not application code.
+/vendor/bundle/
+.ruby-lsp/
+**/.DS_Store
+/.claude/
+/.playwright-mcp/
+/notes/
+
+# Backup archives are mounted separately at runtime.
+/deploy/backup/

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs every linter: Ruby (RuboCop), templates (erb_lint), JavaScript/CSS (Biome) and security (Brakeman).
+set -e
+cd "$(dirname "$0")/.."
+bin/rubocop
+bundle exec erb_lint --lint-all
+bun x biome lint
+bin/brakeman -q --no-pager

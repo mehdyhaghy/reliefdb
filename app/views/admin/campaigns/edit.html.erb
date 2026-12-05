@@ -1,0 +1,58 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.campaigns.back"), campaigns_back_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @campaign.name %></h1></div>
+  <div class="page-actions"><%= link_to t(".view_public"), campaign_path(@campaign), class: "btn btn-secondary" %></div></div>
+<%= render "form", campaign: @campaign %>
+
+<section class="content-card" aria-labelledby="members-heading">
+  <h2 id="members-heading"><%= t(".facilities") %> <span class="count-badge"><%= @campaign.memberships.joins(:shelter).count %></span></h2>
+  <%= form_with url: add_facility_admin_campaign_path(@campaign), method: :post, local: true, class: "list-search" do %>
+    <label for="shelter_id"><%= t(".add_label") %></label>
+    <div class="list-search-row"><input autocomplete="off" type="text" id="shelter_id" name="shelter_id" inputmode="numeric" placeholder="<%= t(".add_placeholder") %>" required>
+      <button class="btn btn-secondary" type="submit"><%= t(".add") %></button></div>
+  <% end %>
+  <ul class="ranked-list">
+    <% @memberships.each do |membership| %>
+      <li><span><%= link_to membership.shelter.name, shelter_path(membership.shelter) %> <span class="muted small">#<%= membership.shelter_id %></span></span>
+        <%= button_to t(".remove"), remove_facility_admin_campaign_path(@campaign, membership_id: membership.id), method: :delete, class: "btn btn-secondary",
+              data: { controller: "confirm", confirm_message_value: t(".remove_confirm", name: membership.shelter.name), action: "click->confirm#ask" } %></li>
+    <% end %>
+  </ul>
+  <% if @campaign.memberships.joins(:shelter).count > @memberships.size %><p class="small muted"><%= t(".showing_first", count: @memberships.size) %></p><% end %>
+</section>
+
+<% if current_user.priv_admin %>
+<%# Admins add many facilities at once: find, tick, add (bug bash 261204-003). %>
+<section class="content-card" aria-labelledby="bulk-add-heading">
+  <h2 id="bulk-add-heading"><%= t(".bulk_heading") %></h2>
+  <%= form_with url: edit_admin_campaign_path(@campaign, anchor: "bulk-add-heading"), method: :get, local: true, class: "list-search" do %>
+    <label for="bulk-find"><%= t(".bulk_find_label") %></label>
+    <div class="list-search-row"><input autocomplete="off" type="search" id="bulk-find" name="find" value="<%= @find %>" maxlength="2000" placeholder="<%= t(".bulk_find_placeholder") %>">
+      <button class="btn btn-secondary" type="submit"><%= t(".bulk_find") %></button></div>
+  <% end %>
+  <% if @candidates %>
+    <% if @candidates.empty? %>
+      <p class="muted"><%= t(".bulk_none", query: @find) %></p>
+    <% else %>
+      <%= form_with url: add_facilities_admin_campaign_path(@campaign), method: :post, local: true, data: { controller: "check-all" } do %>
+        <input type="hidden" name="find" value="<%= @find %>">
+        <p class="small muted"><%= @candidate_total > @candidates.size ? t(".bulk_found_first", count: @candidate_total, shown: @candidates.size) : t(".bulk_found", count: @candidate_total) %></p>
+        <label class="choice-label"><input type="checkbox" data-action="check-all#toggle"> <%= t(".bulk_select_all") %></label>
+        <ul class="ranked-list">
+          <% @candidates.each do |shelter| %>
+            <li><label class="choice-label"><input type="checkbox" name="shelter_ids[]" value="<%= shelter.id %>" data-check-all-target="box">
+              <%= shelter.name %> <span class="muted small">#<%= shelter.id %> · <%= [ shelter.organization, shelter.town, shelter.state, shelter.country_name ].map { |v| v.to_s.strip }.compact_blank.join(", ") %></span></label></li>
+          <% end %>
+        </ul>
+        <button class="btn btn-primary" type="submit"><%= t(".bulk_add") %></button>
+      <% end %>
+    <% end %>
+  <% end %>
+</section>
+
+<section class="content-card danger-zone">
+  <h2><%= t(".delete") %></h2>
+  <p><%= t(".delete_text") %></p>
+  <%= button_to t(".delete"), admin_campaign_path(@campaign), method: :delete, class: "btn btn-secondary",
+        data: { controller: "confirm", confirm_message_value: t(".delete_confirm", name: @campaign.name), action: "click->confirm#ask" } %>
+</section>
+<% end %>

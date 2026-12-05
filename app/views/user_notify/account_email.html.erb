@@ -1,0 +1,11 @@
+<%# Email clients ignore stylesheets and CSS variables, so styles are inline, from the email theme. %>
+<p style="margin: 0 0 16px;"><%= t("user_notify.greeting", name: @user.firstname.to_s) %></p>
+<p style="margin: 0 0 24px;"><%= t("user_notify.#{@kind}.message") %></p>
+<p style="margin: 0 0 24px;">
+  <a href="<%= @url %>" style="display: inline-block; padding: 12px 22px; border-radius: <%= @theme["radius-control"] %>; background: <%= @theme["color-primary"] %>; color: <%= @theme["color-on-primary"] %>; font-weight: 600; text-decoration: none;"><%= t("user_notify.button.#{@kind}") %></a>
+</p>
+<p style="margin: 0 0 16px; font-size: 13px; color: <%= @theme["color-ink-muted"] %>;">
+  <%= t("user_notify.link_help") %><br>
+  <a href="<%= @url %>" style="color: <%= @theme["color-primary"] %>; word-break: break-all;"><%= @url %></a>
+</p>
+<p style="margin: 0;"><%= t("user_notify.login", login: @user.login.to_s) %></p>

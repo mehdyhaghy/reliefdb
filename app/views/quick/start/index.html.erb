@@ -1,0 +1,14 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1><%= t(".heading") %></h1>
+    <p class="page-description"><%= t(".description_html", facilities: link_to(t(".facilities"), controller: "/facilities", action: "list"), conditions: link_to(t(".conditions"), controller: "/conditions", action: "listall"), map: link_to(t(".map"), map_path)) %></p>
+  </header>
+  <section class="content-section quick-start-content">
+    <%= admin_page_html(@page) %>
+  </section>
+  <% if current_user&.priv_admin %>
+    <div class="content-actions"><%= link_to t(".edit"), edit_quick_start_index_path, class: "btn btn-secondary" %></div>
+  <% end %>
+</div>

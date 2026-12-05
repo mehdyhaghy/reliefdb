@@ -1,0 +1,10 @@
+<%# Move up / Move down arrows for a list kept in order; a blank arrow keeps the column lined up. %>
+<div class="order-arrows">
+  <% [ [ up, "chevron-up", t("shared.order_arrows.up", name: name) ], [ down, "chevron-down", t("shared.order_arrows.down", name: name) ] ].each do |path, symbol, label| %>
+    <% if path %>
+      <%= button_to path, method: :post, class: "btn btn-secondary btn-small order-arrow", title: label, aria: { label: label } do %><%= icon symbol %><% end %>
+    <% else %>
+      <span class="order-arrow-blank"></span>
+    <% end %>
+  <% end %>
+</div>

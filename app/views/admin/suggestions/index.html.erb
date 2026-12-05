@@ -1,0 +1,71 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+
+<%# Organizations suggested and feedback sent from the Contact page (bug bash 261011-74, 89). %>
+<nav class="list-tools" aria-label="<%= t(".kind") %>">
+  <% OrgSuggestion::KINDS.each do |kind| %>
+    <%= link_to admin_suggestions_path(kind: kind), class: "btn #{kind == @kind ? "btn-primary" : "btn-secondary"}", aria: { current: (kind == @kind ? "page" : nil) } do %><%= t(".kinds.#{kind}") %> <span class="count-badge"><%= @new_by_kind.fetch(kind, 0) %></span><% end %>
+  <% end %>
+</nav>
+<nav class="list-tools" aria-label="<%= t(".filter") %>">
+  <% OrgSuggestion::STATUSES.each do |status| %>
+    <%= link_to admin_suggestions_path(kind: @kind, status: status), class: "btn #{status == @status ? "btn-primary" : "btn-secondary"}", aria: { current: (status == @status ? "page" : nil) } do %><%= t(".status.#{status}") %> <span class="count-badge"><%= @counts.fetch(status, 0) %></span><% end %>
+  <% end %>
+</nav>
+
+<% if @suggestions.empty? %>
+  <p class="empty-state"><%= t(".empty_#{@status}") %></p>
+<% elsif @kind == "feedback" %>
+  <div class="table-scroll">
+  <table class="admin-table card-table">
+    <thead><tr><th><%= t(".message") %></th><th><%= t(".contact") %></th><th class="nowrap"><%= t(".received") %></th><th><span class="visually-hidden"><%= t("admin.common.actions") %></span></th></tr></thead>
+    <tbody>
+      <% @suggestions.each do |message| %>
+        <tr>
+          <td data-label="<%= t(".message") %>"><%= simple_format(message.details.to_s, {}, wrapper_tag: "span") %></td>
+          <td data-label="<%= t(".contact") %>"><%= message.contact %></td>
+          <td data-label="<%= t(".received") %>" class="nowrap"><%= l(message.created_at.to_date, format: :grid) %></td>
+          <td class="nowrap">
+            <%= button_to (@status == "new" ? t(".mark_done") : t(".mark_new")), admin_suggestion_path(message), method: :patch,
+                  params: { status: (@status == "new" ? "done" : "new"), return_status: @status }, class: "btn btn-secondary btn-small", form_class: "inline-form" %>
+            <%= button_to t(".delete"), admin_suggestion_path(message), method: :delete, params: { return_status: @status }, class: "btn-delete", form_class: "inline-form",
+                  data: { controller: "confirm", confirm_message_value: t(".delete_feedback_confirm"), action: "click->confirm#ask" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+<% else %>
+  <div class="table-scroll">
+  <table class="admin-table card-table">
+    <thead><tr><th><%= t(".name") %></th><th><%= t(".place") %></th><th><%= t(".details") %></th><th><%= t(".contact") %></th><th class="nowrap"><%= t(".received") %></th><th><span class="visually-hidden"><%= t("admin.common.actions") %></span></th></tr></thead>
+    <tbody>
+      <% @suggestions.each do |suggestion| %>
+        <tr>
+          <td><strong><%= suggestion.name %></strong>
+            <% if suggestion.website.present? %><br><%= suggested_website_link(suggestion.website) %><% end %></td>
+          <td data-label="<%= t(".place") %>"><%= suggestion.place %></td>
+          <td data-label="<%= t(".details") %>"><%= simple_format(suggestion.details.to_s, {}, wrapper_tag: "span") %></td>
+          <td data-label="<%= t(".contact") %>"><%= suggestion.contact %></td>
+          <td data-label="<%= t(".received") %>" class="nowrap"><%= l(suggestion.created_at.to_date, format: :grid) %></td>
+          <td class="nowrap">
+            <%= link_to t(".new_facility"), { controller: "/shelters", action: "new", suggestion: suggestion.id }, class: "btn btn-secondary btn-small" if @status == "new" %>
+            <%= button_to (@status == "new" ? t(".mark_done") : t(".mark_new")), admin_suggestion_path(suggestion), method: :patch,
+                  params: { status: (@status == "new" ? "done" : "new"), return_status: @status }, class: "btn btn-secondary btn-small", form_class: "inline-form" %>
+            <%= button_to t(".delete"), admin_suggestion_path(suggestion), method: :delete, params: { return_status: @status }, class: "btn-delete", form_class: "inline-form",
+                  data: { controller: "confirm", confirm_message_value: t(".delete_confirm", name: suggestion.name), action: "click->confirm#ask" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+  <% if @pages > 1 %>
+    <nav class="results-navigation" aria-label="<%= t(".pages") %>">
+      <%= link_to t("admin.common.previous"), admin_suggestions_path(kind: @kind, status: @status, page: @page - 1) if @page > 1 %>
+      <%= link_to t("admin.common.next"), admin_suggestions_path(kind: @kind, status: @status, page: @page + 1) if @page < @pages %>
+    </nav>
+  <% end %>
+<% end %>

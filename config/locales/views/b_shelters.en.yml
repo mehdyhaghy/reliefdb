@@ -1,0 +1,316 @@
+en:
+  shelters:
+    nationwide: Nationwide
+    controller:
+      suggested_source: "Suggested by a member of the public on %{date} (Contact page)."
+      invalid_id: I Am Sorry, But That Is Not A Valid ID
+      title_show: "Facility: %{name}"
+      title_new: Add a facility
+      title_edit: "Edit Facility: %{name}"
+      title_quickedit: "Quick Edit: %{name}"
+      created: Facility was successfully created.
+      updated: Facility was successfully updated.
+      condition_updated: Condition was successfully updated.
+      condition_error: Error updating conditions.
+      archived: "“%{name}” archived. Admin › Archive brings it back online."
+    show:
+      all_facilities: "← All facilities"
+      archived_html: "<strong>Archived</strong> %{date}"
+      archived_by: " by %{login}"
+      archived_admins_only: ". Only admins can see this page."
+      bring_back_online: Bring back online
+      back_to_archive: Back to archive
+      last_updated_html: "Last updated %{stamp}."
+      updated_by: "Updated by %{editor}."
+      not_confirmation: This is not confirmation of current availability; call before travelling.
+      call: "Call %{phone}"
+      directions: Directions
+      website: Website
+      nearby_on_map: Nearby on map
+      edit_facility: Edit facility
+      manage_heading: "Manage this facility's needs and availability"
+      add_need: Add a need
+      add_available: Add an available item
+      update_quantities: Update quantities and urgency
+      manage_more_html: "Adding many items? Use %{needs} or %{available}."
+      several_needs: several needs at once
+      several_available: several available items at once
+      lookup_pending: Placing on the map…
+      lookup_placed: Placed on the map.
+      lookup_failed: "Not on the map: the map service didn't answer. Try again in a minute."
+      lookup_not_found: "Not on the map: this address wasn't found. Check the city, state or region, and country, or use Find on map in Edit."
+      lookup_retry: Try again
+      missing_heading: Missing information
+      missing_html: "This record is missing: <strong>%{fields}</strong>. Complete it so people can find and reach this facility."
+      available_here: Available at this site
+      nothing_available: Nothing is listed as available.
+      needed_here: Needed at this site
+      no_needs: No needs are listed.
+      condition_updated_html: "Updated %{stamp}"
+      edit_condition: Edit condition
+      all_needing: All who need this
+      all_having: All who have this
+      campaigns: Campaigns
+      no_campaigns: Not part of any campaign yet.
+      joined_html: "Joined %{stamp}"
+      leave: Leave
+      leave_confirm: "Remove this facility from %{campaign}?"
+      join_campaign: Join a campaign
+      group_campaigns: Campaigns
+      group_networks: Networks
+      join: Join
+      choose_campaign: "Choose a campaign…"
+      choose_campaign_first: "Choose a campaign first."
+      show_more: "Show more"
+      notes_updated_html: "Last updated %{date}"
+      matches_heading: Find matches
+      matches_needs: Who has what this facility needs
+      matches_available: Who needs what this facility has available
+      about_heading: About this facility
+      hours: Hours
+      mission: Mission
+      areas_served: Areas served
+      eligibility: Eligibility
+      fee: Fee for service
+      fee_details: Fee details
+      payment: Payment accepted
+      clients_must_bring: Clients must bring
+      service: Service
+      service_details: Service details
+      waiting_list: Waiting list
+      waiting_list_none: "No"
+      waiting_list_weeks: "Yes, about %{weeks} weeks"
+      waiting_list_details: Waiting list details
+      resources: Resources
+      notes: Notes
+      internal_notes: Internal notes
+      map_aria: "Map showing the location of %{name}"
+      approximate_location: Approximate location (city).
+      map_location: Map location.
+      location: Location
+      region: Region
+      county: County
+      district: District
+      contact: Contact
+      phone: Phone
+      email: Private email
+      client_contact: Client contact
+      client_address: Client address
+      client_phone: Client phone
+      client_email: Client email
+      public_email: "Email"
+      show_email: "Show email"
+      checks_payable: Checks payable to
+      private_contacts: Private contacts
+      management: Management
+      management_phone: Management phone
+      supply: Supply
+      supply_phone: Supply phone
+      other_contacts: Other contacts
+      contacts_hidden: Management and supply contacts are visible to signed-in volunteers with contact access.
+      capacity_heading: Capacity and logistics
+      capacity: Capacity
+      current_population: Current population
+      workers: Workers
+      loading_dock: Loading dock
+      forklift: Forklift
+      pallet_jack: Pallet jack
+      population_served: Population served
+      shelters_served: Shelters served
+      serving_other: Serving other shelters
+      can_serve_more: Can serve more shelters
+      not_taking_new: Not taking new shelters
+      record_heading: Record
+      created: Created
+      last_updated: Last updated
+      updated_by_label: Updated by
+      new_facility: "Add a facility"
+    form:
+      errors_heading:
+        one: "%{count} problem must be fixed before saving:"
+        other: "%{count} problems must be fixed before saving:"
+      sections_aria: Form sections
+      basics: Basics
+      location: Location
+      hours_capacity: Hours and capacity
+      public_contact: Public contact
+      private_contacts: Private contacts
+      client_services: Client services
+      resources: Resources
+      notes_sources: Notes and sources
+      required: (required)
+      required_us: (required in the US)
+      name: Name of facility
+      organization: Organization
+      organization_help: The organization that runs it. If several organizations run it, enter “Various”.
+      organization_placeholder: Choose a suggestion or enter an organization
+      facility_type: Facility type
+      facility_type_help: "A place people can visit: “Walk-in Resource”. A phone or online service: “Info/Hotline”."
+      status: Status
+      location_note: Enter only definite locations. Leave unknown fields blank and describe regional coverage or multiple locations in Notes.
+      find_on_map: Find on map
+      find_on_map_help: Checks the address and suggests a standard form with its map position. After choosing one, you can drag the pin to correct it.
+      check_checking: Looking up the address…
+      check_failed: The address could not be checked. Try again in a moment.
+      check_no_match: No match found. Check the street, city and state or region, or set the position under Map position.
+      check_use_this: Use this
+      check_used: Address and map position filled in. Save to keep them.
+      check_dragged: Pin moved. Save to keep the new position.
+      check_drag_pin: Drag to correct the position
+      check_precision_address: Street address
+      check_precision_address_approx: Street, approximate
+      check_precision_town: City only
+      check_precision_region: "State, region or country only"
+      check_precision_exact: Coordinates
+      fill_location: Or fill from an existing location
+      fill_location_help: Copies State, Region, County and City from a location already in the database.
+      street_address: Street address
+      street_address_help: Do not include the name, city, state, region or postal code. Put the street on the first line, for example “1234 Main St”, so the facility can be placed on the map.
+      city: City
+      county: "County / District"
+      county_help: "For a US county, enter “Harrison”, not “Harrison County”."
+      state: "US state"
+      state_help: "Several locations? Use the headquarters' state."
+      nationwide: Nationwide
+      zip: "ZIP / Postal code"
+      country: Country
+      region: "Region / Province"
+      map_position: Map position
+      placed_on_map: "Placed on the map %{source}%{precision}."
+      source_census: from the US Census geocoder
+      source_nominatim: from OpenStreetMap
+      source_address_text: from coordinates in the address
+      source_manual: manually by an editor
+      source_imported: from imported data
+      precision_town: " (city-level, approximate)"
+      precision_region: " (state, region or country level, approximate)"
+      not_on_map: Not on the map yet. Saving an address places it automatically when it can be found.
+      relocate_note: Changing the address re-locates the facility; enter coordinates here only to correct its position.
+      latitude: Latitude
+      longitude: Longitude
+      hours: Hours
+      hours_help: "Example: 10:30AM–1:00PM M–Th, S; 11:00AM–2:00PM Su"
+      hours_placeholder: Choose a suggestion or enter opening hours
+      capacity: Capacity
+      current_population: Current population
+      current_population_help: People at the facility, not the city.
+      workers: Workers at facility
+      dc: Serves other shelters/facilities?
+      option_unknown: Unknown
+      option_yes: "Yes"
+      option_no: "No"
+      option_na: N/A
+      option_temporary: Temporary
+      option_permanent: Permanent
+      option_dont_know: Don't Know
+      public_contact_help: Shown to everyone on the facility page.
+      main_phone: Main phone
+      website: Website
+      payable_to: Make checks payable to
+      mission: Mission
+      private_contacts_help: Visible only to signed-in volunteers with contact access.
+      mgt_contact: Management contact name
+      mgt_phone: Management phone/cell
+      supply_contact: Supply contact name
+      supply_phone: Supply phone/cell
+      public_email: "Public email"
+      public_email_help: "Shown to everyone. Use only an address the facility publishes itself; the other email below stays private."
+      email_address: Email address
+      other_contacts: Other contacts
+      eligibility: Eligibility for services
+      areas_served: Areas served
+      areas_served_help: Comma-separated list.
+      fee_required: Is there a fee for services?
+      temp_perm: Temporary or permanent service?
+      client_contact_heading: Client contact (if different from above)
+      contact_name: Contact name
+      phone_number: Phone number
+      email: Email
+      address: Address
+      resources_help: Local resources this facility has access to, such as aid received from relief organizations or which stores are open nearby. Leave blank if unsure and use Notes instead.
+      add_resource: Add a common resource
+      add: Add
+      info_source: Information source and changes
+      please_document: (please document)
+      notes: Notes
+      notes_help: Equipment, delivery arrangements, fees, waiting times or other special requirements.
+      internal_notes: Internal notes
+      staff_only: (staff only)
+    new:
+      all_facilities: "← All facilities"
+      eyebrow: Add to the directory
+      heading: Add a facility
+      guidance_heading: Before you add a facility
+      guidance_confirmed_html: "<strong>Only add places you have confirmed</strong> by talking to them or visiting. Do not assume a place is open because it used to be."
+      guidance_services_html: "If it offers services such as free meals or showers, save the facility first, then add them as <strong>available items</strong> from its page. Use the facility's real name, not “Free Meals”."
+      guidance_required_html: "Name, city and country are required, and the state for US facilities. Leave fields blank when unsure and put anything else in <strong>Notes</strong>."
+      create: Create facility
+      cancel: Cancel
+    edit:
+      back_to: "← Back to %{name}"
+      eyebrow: Edit facility
+      save: Save changes
+      cancel: Cancel
+      archive: Archive this facility
+      archive_confirm: Archive this facility? It will be hidden from the site until an admin brings it back online from Admin › Archive.
+    quickedit:
+      eyebrow: Update quantities and urgency
+      description: Change quantities, urgency, or tick items to remove them, then save. Use the ↑ and ↓ keys to move between quantity fields.
+      needs: Needs
+      no_needs: No needs listed.
+      available: Available
+      nothing_available: Nothing listed as available.
+      save: Save changes
+      cancel: Cancel
+    quickedit_rows:
+      select_all: Select all
+      remove_all_needs: Remove all needs
+      remove_all_available: Remove all available items
+      item: Item
+      urgency: Urgency
+      quantity_needed: Quantity needed
+      quantity_available: Quantity available
+      pallets: Pallets
+      remove_item: "Remove %{item}"
+      has_notes: (has notes)
+      urgency_for: "Urgency for %{item}"
+      quantity_needed_for: "Quantity needed for %{item}"
+      quantity_available_for: "Quantity available for %{item}"
+      pallets_for: "Pallets for %{item}"
+    facility_type_legend:
+      heading: Facility type colors
+      all: All types
+  resources:
+    controller:
+      created: Resource was successfully created.
+      updated: Resource was successfully updated.
+    list:
+      heading: Resources
+      new_resource: New resource
+      empty: No resources yet.
+      name: Name
+      kind: Kind
+      notes: Notes
+      actions: Actions
+      pages_aria: Results pages
+      previous: Previous
+      next: Next
+    form:
+      errors_heading:
+        one: "%{count} error prohibited this resource from being saved:"
+        other: "%{count} errors prohibited this resource from being saved:"
+      name: Name
+      kind: Kind
+      notes: Notes
+    new:
+      heading: New resource
+      create: Create
+      back: Back
+    edit:
+      heading: Editing resource
+      update: Update
+      show: Show
+      back: Back
+    show:
+      edit: Edit
+      back: Back

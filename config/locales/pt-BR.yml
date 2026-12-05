@@ -1,0 +1,18 @@
+pt-BR:
+  countries:
+    worldwide: "Mundo todo"
+  date:
+    formats:
+      grid: "%d/%m/%Y"
+      long: "%-d de %B de %Y"
+  time:
+    formats:
+      long: "%-d de %B de %Y %H:%M %Z"
+  layouts:
+    footer:
+      cookies: "Cookies"
+      suggest: "Sugerir uma organização"
+      language: Idioma
+      tagline: Conectando comunidades ao apoio local.
+  records:
+    updated_on: "Atualizado em %{date}"

@@ -1,0 +1,6 @@
+<h1><%= t(".heading") %></h1>
+<p><%= t(".for_html", email: tag.strong(@user.email)) %></p>
+<%= form_tag email_preferences_path(token: params[:token]), method: :patch do %>
+  <%= render "email_preferences/fields", user: @user %>
+  <%= submit_tag t(".save"), class: "btn btn-primary" %>
+<% end %>

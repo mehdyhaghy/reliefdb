@@ -1,0 +1,106 @@
+<div class="page-heading">
+  <div><h1 id="conditions-grid-title"><%= @condition_grid_title %></h1>
+  <p class="page-description"><span class="eyebrow"><%= t(".eyebrow") %></span> <%= t(".description") %></p></div>
+
+</div>
+<% @help = url_for controller: "/about", action: "help", id: "conditions" %>
+<% grid_model = (JSON.parse(params[:grid_filters].presence || "{}") rescue {}) %>
+<% grid_model = {} unless grid_model.is_a?(Hash) %>
+<% item_term = grid_model.dig("items.name as item_name", "filter") %>
+<% category_term = grid_model.dig("categories.name", "filter") %>
+<form class="list-search" action="<%= url_for(controller: "/conditions", action: "list") %>" method="get" role="search" data-keep-list-params>
+  <label for="item-search"><%= t(".item_search_label") %></label>
+  <div class="list-search-row">
+    <input autocomplete="off" type="search" id="item-search" name="item_search" value="<%= item_term if item_term.is_a?(String) %>" placeholder="<%= t(".item_search_placeholder") %>" maxlength="100">
+    <label for="place-search" class="visually-hidden"><%= t(".place_search_label") %></label>
+    <input autocomplete="off" type="search" id="place-search" name="q" value="<%= params[:q] %>" placeholder="<%= t(".place_search_placeholder") %>" maxlength="100">
+    <%= render "shared/close_spellings" %>
+    <button class="btn btn-primary" type="submit"><%= icon "search" %> <%= t(".item_search") %></button>
+    <%# Clear empties both searches, the item filter and the column filters; the blank values also clear the tab's remembered ones (data_grid.js). %>
+    <%= link_to t(".clear"), url_for(link_query_parameters.except("item_search", "item_ids", "page").merge(controller: "/conditions", action: "list", q: "", grid_filters: "")), id: "list-clear", class: "btn btn-secondary", hidden: [ params[:q], params[:item_ids] ].none?(&:present?) && grid_filter_chips(Condition.cols, Condition.col_names).none? %>
+  </div>
+</form>
+
+<div class="list-tools">
+<%= render "conditions/item_filter" %>
+<%= render "shared/closed_toggle" %>
+<%= render "shared/export_link", list_controller: "/conditions" %>
+</div>
+<%# What the list is narrowed to, with a way back to everything (bug bash 261011-39). %>
+<% showing = [ category_term, item_term, params[:q] ].select { |term| term.is_a?(String) && term.strip.present? }.map(&:strip) %>
+<% if showing.any? %>
+  <p class="list-filter-note" role="status"><%= t(".showing_html", filters: safe_join(showing.map { |term| tag.strong(term) }, " · ")) %> ·
+    <%= link_to t(".show_all"), { controller: "/conditions", action: "listall", q: "", grid_filters: "" } %><%= render "conditions/rename_item", item: (Item.visible_to(current_user).find_by(name: item_term) if item_term.is_a?(String)) %></p>
+<% end %>
+<%# An item's own description (kept from the old site) above its list (bug bash 261011-116). %>
+<% described = Item.visible_to(current_user).where(name: item_term).where.not(notes: [ nil, "" ]).first if item_term.is_a?(String) && grid_model.dig("items.name as item_name", "type") == "equals" %>
+<% if described %>
+  <% paragraphs = described.notes.strip.split(/\r?\n\s*\r?\n/) %>
+  <% lead = paragraphs.take_while.with_index { |_, i| i.zero? || paragraphs.first(i + 1).sum(&:size) <= 400 } %>
+  <section class="content-card item-description" aria-labelledby="item-description-heading">
+    <h2 id="item-description-heading"><%= t(".about_item", item: described.name) %></h2>
+    <div class="long-text"><%= simple_format(link_web_addresses(lead.join("\n\n"))) %></div>
+    <% if (rest = paragraphs.drop(lead.size)).any? %>
+      <details class="item-description-more"><summary><%= t(".read_more") %></summary>
+        <div class="long-text"><%= simple_format(link_web_addresses(rest.join("\n\n"))) %></div></details>
+    <% end %>
+  </section>
+<% end %>
+<% if @corrected_search %><p class="list-filter-note" role="status"><%= t(".corrected_html", typed: tag.strong(params[:q].to_s.strip.first(100)), corrected: tag.strong(@corrected_search)) %></p><% end %>
+<%= render "shelters/facility_type_legend" %>
+<div class="conditions-list-container">
+<%= render "shared/list_map", full_map_url: map_path(link_query_parameters.except("page", "linesperpage").merge(from_list: 1)) %>
+<%# Count above the list (bug bash 261011-113) with the active filters; data_grid.js updates both as filters change. %>
+<p class="grid-count" role="status" data-grid-count data-one="<%= t(".count.one", formatted: "%{count}") %>" data-other="<%= t(".count.other", formatted: "%{count}") %>"><span data-grid-count-text><%= t(".count", count: @records, formatted: number_with_delimiter(@records)) %></span>
+<%= render "shared/filter_chips", columns: Condition.cols, names: Condition.col_names %></p>
+<table class="server-results data-grid" data-server-grid="true" data-grid-key="conditions" data-list-search="true" data-total="<%= @records %>">
+<caption>
+    <div class="left">
+    <%= t(".no_results") if @records.zero? %>
+    </div>
+    <div class="center">
+    <%= case @list_type
+        when "category" then @selected_category&.name || t(".category")
+        when "item" then @selected_item&.name || t(".item")
+        else t(".availability_needs")
+        end %>
+    </div>
+</caption>
+<thead>
+    <tr>
+        <% @cond_columns.each do |colname| %>
+        <%# Category stays available (Columns menu, category links) but is hidden at first. %>
+        <th scope="col" data-filter-key="<%= colname %>" data-sortable="<%= colname != "categories.name" %>" data-hidden="<%= colname == "categories.name" %>" id="col_<%= colname %>">
+            <% @newdir = Condition.sort_order[Condition.cols.index(colname)]
+               if @current_sort.any?
+                 @newdir = "DESC" if @current_sort.include?(colname + " ASC")
+                 @newdir = "ASC" if @current_sort.include?(colname + " DESC")
+               end %>
+            <%= link_to Condition.col_names[Condition.cols.index(colname)],
+                        link_query_parameters.merge(page: 1, sort: "#{colname} #{@newdir}") %>
+            <%= icon("chevron-down", class: "sort-indicator") if @current_sort.include?(colname + " ASC") %>
+            <%= icon("chevron-up", class: "sort-indicator") if @current_sort.include?(colname + " DESC") %>
+
+        </th>
+        <% if colname == "conditions.updated_at" && current_user %>
+        <th scope="col" data-sortable="false" data-filter="false"><%= t(".updated_by") %></th>
+        <% end %>
+        <% end %>
+        <% if current_user %>
+        <th class="tblaction"><%= t(".actions") %></th>
+        <% end %>
+    </tr>
+</thead>
+<tbody>
+<%= render partial: "condition_detail", collection: @conditions %>
+</tbody>
+</table>
+<%= render "shared/mobile_pager" %>
+<noscript><%= render "shared/results_navigation" %></noscript>
+</div>
+<div id="tablefooter">
+<% if current_user %>
+<%= link_to t(".save_search"), new_search_path(link_query_parameters.except("page", "linesperpage").merge(from: "conditions")), id: "savesearch", class: "btn btn-secondary", data: { grid_save: true } %>
+<% end %>
+
+</div>

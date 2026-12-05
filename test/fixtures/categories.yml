@@ -1,0 +1,6 @@
+first_category:
+  id: 1
+  name: Supplies
+another_category:
+  id: 2
+  name: Supplies Two

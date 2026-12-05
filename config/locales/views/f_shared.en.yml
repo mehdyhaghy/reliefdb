@@ -1,0 +1,15 @@
+en:
+  exports:
+    count:
+      facility:
+        one: "%{count} facility"
+        other: "%{count} facilities"
+      entry:
+        one: "%{count} entry"
+        other: "%{count} entries"
+    first_rows: "first %{limit} of %{total} (narrow the filters for the rest)"
+    exported_on: "exported %{date}"
+  user_ui_errors:
+    prohibited:
+      one: "%{count} error prohibited this user from being saved:"
+      other: "%{count} errors prohibited this user from being saved:"

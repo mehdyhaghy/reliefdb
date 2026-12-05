@@ -1,0 +1,102 @@
+<% @title = t(".page_title", login: @user.login) %>
+<% self_edit = @user == current_user %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t(".back"), admin_users_path %></nav>
+<div class="page-heading">
+  <div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @user.login %></h1>
+  <p class="page-description"><%= [ @user.firstname, @user.lastname ].compact_blank.join(" ") %><%= " · #{@user.placeholder_email? ? t("admin.users.index.no_email") : @user.email}" if @user.email.present? %>
+    · <%= t(".last_login", date: @user.logged_in_at ? l(@user.logged_in_at.to_date, format: :grid) : t(".never")) %></p></div>
+</div>
+
+<div class="admin-user-layout">
+  <section class="content-card">
+    <%# Admins can fix a user's name and email; each change goes in the history below. %>
+    <h2><%= t(".profile") %></h2>
+    <%= form_with model: @user, url: update_profile_admin_user_path(@user), method: :patch, scope: :user, class: "record-form" do |form| %>
+      <div class="form-grid">
+        <div class="form-field"><%= form.label :firstname, t("admin.users.new.firstname") %><%= form.text_field :firstname, required: true, maxlength: 80 %></div>
+        <div class="form-field"><%= form.label :lastname, t("admin.users.new.lastname") %><%= form.text_field :lastname, required: true, maxlength: 80 %></div>
+      </div>
+      <div class="form-field"><%= form.label :email, t("admin.users.new.email") %><%= form.email_field :email, value: (@user.email unless @user.placeholder_email?), maxlength: 255, autocomplete: "off", aria: { describedby: "profile-email-hint" } %>
+        <p class="field-hint muted" id="profile-email-hint"><%= t(".email_hint") %></p></div>
+      <div class="form-actions"><%= form.submit t(".save_profile"), class: "btn btn-primary" %></div>
+    <% end %>
+    <%= record_history(@user) %>
+
+    <h2><%= t(".access") %></h2>
+    <%= form_with model: @user, url: admin_user_path(@user), method: :patch, scope: :user do |form| %>
+      <fieldset class="checkbox-group">
+        <legend><%= t(".privileges") %></legend>
+        <% Admin::UsersController::PRIVILEGES.each do |field, label| %>
+          <% locked = self_edit && field == :priv_admin %>
+          <label class="checkbox-row">
+            <%= form.hidden_field field, value: (locked ? "1" : "0"), id: nil %>
+            <%= form.check_box field, { include_hidden: false, disabled: locked }, "1", "0" %>
+            <span><%= t("admin.users.privilege_names.#{field}", default: label) %><%= t(".own_admin_locked") if locked %></span>
+          </label>
+        <% end %>
+      </fieldset>
+      <fieldset class="checkbox-group">
+        <legend><%= t(".account") %></legend>
+        <label class="checkbox-row">
+          <%= form.hidden_field :verified, value: "0", id: nil %>
+          <%= form.check_box :verified, { include_hidden: false, checked: @user.verified.to_i == 1 }, "1", "0" %>
+          <span><%= t(".verified") %></span>
+        </label>
+        <label class="checkbox-row">
+          <%= form.hidden_field :deleted, value: "0", id: nil %>
+          <%= form.check_box :deleted, { include_hidden: false, checked: @user.deleted.to_i == 1, disabled: self_edit }, "1", "0" %>
+          <span><%= t(".deactivated") %><%= t(".own_account_locked") if self_edit %></span>
+        </label>
+      </fieldset>
+      <div class="form-actions"><%= form.submit t(".save"), class: "btn btn-primary" %></div>
+    <% end %>
+
+    <h2><%= t(".password") %></h2>
+    <% if @user.email.blank? || @user.placeholder_email? %>
+      <p class="muted"><%= t(".reset_no_email") %></p>
+    <% else %>
+      <p class="muted"><%= t(".reset_help", email: @user.email) %></p>
+      <%= button_to t(".send_reset"), send_password_reset_admin_user_path(@user), method: :post, class: "btn btn-secondary",
+            data: { controller: "confirm", action: "click->confirm#ask", confirm_message_value: t(".send_reset_confirm", email: @user.email) } %>
+    <% end %>
+  </section>
+
+  <section class="content-card">
+    <h2><%= t(".facilities") %></h2>
+    <% if @facilities.empty? %>
+      <p class="muted"><%= t(".no_facilities") %></p>
+    <% else %>
+      <ul class="membership-list">
+        <% @facilities.each do |shelter| %>
+          <li>
+            <span><%= link_to shelter.name, shelter_path(shelter) %> <span class="muted"><%= [ shelter.town, shelter.state ].compact_blank.join(", ") %></span></span>
+            <%= button_to t(".remove"), remove_facility_admin_user_path(@user, shelter_id: shelter.id), method: :delete, class: "btn btn-secondary btn-small",
+                  data: { controller: "confirm", action: "click->confirm#ask", confirm_message_value: t(".remove_confirm", login: @user.login, name: shelter.name) } %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <form class="list-search" action="<%= edit_admin_user_path(@user) %>" method="get" role="search">
+      <label for="facility-query"><%= t(".add_label") %></label>
+      <div class="list-search-row">
+        <input autocomplete="off" type="search" id="facility-query" name="facility_query" value="<%= params[:facility_query] %>" placeholder="<%= t(".add_placeholder") %>" maxlength="100">
+        <button class="btn btn-secondary" type="submit"><%= icon "search" %> <%= t(".find") %></button>
+      </div>
+    </form>
+    <% if @candidates %>
+      <% if @candidates.empty? %>
+        <p class="muted"><%= t(".no_candidates", query: params[:facility_query]) %></p>
+      <% else %>
+        <ul class="membership-list">
+          <% @candidates.each do |shelter| %>
+            <li>
+              <span><%= shelter.name %> <span class="muted">#<%= shelter.id %> · <%= [ shelter.town, shelter.state ].compact_blank.join(", ") %></span></span>
+              <%= button_to t(".add"), add_facility_admin_user_path(@user, shelter_id: shelter.id), method: :post, class: "btn btn-primary btn-small" %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+  </section>
+</div>

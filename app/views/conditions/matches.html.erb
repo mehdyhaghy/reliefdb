@@ -1,0 +1,52 @@
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><%= @avail ? t(".eyebrow_avail") : t(".eyebrow_need") %></p>
+    <h1><%= @avail ? t(".heading_avail", name: @shelter.name) : t(".heading_need", name: @shelter.name) %></h1>
+  </div>
+  <div class="page-actions"><%= link_to t(".back"), shelter_path(@shelter), class: "btn btn-secondary" %></div>
+</div>
+<% if @shelter.latitude.blank? %>
+  <p class="service-note"><%= t(".no_location") %></p>
+<% else %>
+  <nav class="match-radius" aria-label="<%= t(".within") %>"><%= t(".within") %>
+    <% Shelter::MATCH_RADII.each do |miles| %>
+      <% label = miles ? radius_label(miles) : t(".any_distance") %>
+      <% if miles == @radius %><strong aria-current="true"><%= label %></strong><% else %><%= link_to label, matches_condition_path(@shelter, avail: (@avail ? 1 : 0), radius: miles || "all") %><% end %>
+    <% end %>
+  </nav>
+<% end %>
+<% if @matches.empty? %>
+  <p><%= @avail ? t(".none_avail") : t(".none_need") %></p>
+<% else %>
+  <% mapped = @matches.select { |c| c.shelter.latitude.present? && c.shelter.longitude.present? }.group_by(&:shelter) %>
+  <% if mapped.any? %>
+    <%= render "shared/leaflet_assets" %>
+    <div class="matches-map" role="region" aria-label="<%= t(".map_label") %>" data-controller="matches-map"
+         data-matches-map-points-value="<%= mapped.map { |shelter, conds| [ shelter.latitude.to_f, shelter.longitude.to_f, shelter.name, shelter_path(shelter), conds.map { |c| c.item.name }.uniq.join(", ") ] }.to_json %>"
+         data-matches-map-home-value="<%= (@shelter.latitude.present? && @shelter.longitude.present? ? [ @shelter.latitude.to_f, @shelter.longitude.to_f, @shelter.name ] : []).to_json %>"
+         data-matches-map-radius-miles-value="<%= @radius.to_i %>"></div>
+    <p class="field-help"><%= t(".legend_green") %><%= t(".legend_red", name: @shelter.name) if @shelter.latitude.present? %>. <%= t(".unmapped", count: @matches.size - mapped.values.sum(&:size)) %></p>
+  <% end %>
+  <div class="table-scroll">
+  <table class="data-grid matches-table">
+    <thead>
+      <tr><th><%= t(".item") %></th><th><%= @avail ? t(".needed_by") : t(".available_at") %></th><th><%= t(".location") %></th><th><%= t(".updated") %></th>
+        <th><%= t(".status") %></th><th><%= @avail ? t(".urgency_qty") : t(".quantity") %></th><th><%= t(".distance") %></th></tr>
+    </thead>
+    <tbody>
+      <% @matches.each do |condition| %>
+        <tr>
+          <td><%= link_to condition.item.name, condition_path(condition) %></td>
+          <td><%= link_to condition.shelter.name, shelter_path(condition.shelter) %></td>
+          <td><%= [ condition.shelter.town, condition.shelter.state ].map { |v| v.to_s.strip }.reject(&:blank?).join(", ") %></td>
+          <td><%= condition.updated_at&.strftime(t(".date_format")) %></td>
+          <td><%= condition.shelter.status.colored %></td>
+          <td><%= condition.is_a?(Need) ? [ condition.urgency.name, condition.qty_needed.presence ].compact.join(" · ") : condition.surplus_individual %></td>
+          <td><%= condition.distance ? distance_label(condition.distance.to_f) : "—" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+  <% if @matches.size >= Shelter::MATCH_LIMIT %><p class="service-note"><%= t(".closest", count: Shelter::MATCH_LIMIT) %></p><% end %>
+<% end %>

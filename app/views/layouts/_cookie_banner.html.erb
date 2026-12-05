@@ -1,0 +1,13 @@
+<%# Asks once for optional cookies, with Accept and Reject side by side (bug bash 261016-018).
+    First in the page so keyboard users reach it first; a plain form, so it works without scripts. %>
+<% unless cookie_choice_made? || controller_name == "about" && action_name == "cookie_policy" %>
+  <section class="cookie-banner" aria-label="<%= t(".label") %>">
+    <p><%= t(".text") %></p>
+    <%= form_with url: cookie_choice_path, method: :post, class: "cookie-banner-actions" do %>
+      <%= hidden_field_tag :return_to, request.fullpath, id: nil %>
+      <button type="submit" name="choice" value="accept" class="btn btn-primary btn-small"><%= t(".accept") %></button>
+      <button type="submit" name="choice" value="reject" class="btn btn-primary btn-small"><%= t(".reject") %></button>
+    <% end %>
+    <%= link_to t(".view"), cookie_policy_path %>
+  </section>
+<% end %>

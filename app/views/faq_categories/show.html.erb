@@ -1,0 +1,8 @@
+<% for column in FaqCategory.content_columns %>
+<p>
+  <b><%= FaqCategory.human_attribute_name(column.name) %>:</b> <%= h @faq_category.send(column.name) %>
+</p>
+<% end %>
+
+<%= link_to t("faq_shared.edit"), action: "edit", id: @faq_category %> |
+<%= link_to t("faq_shared.back"), action: "list" %>

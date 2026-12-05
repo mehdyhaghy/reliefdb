@@ -1,0 +1,7 @@
+<h1><%= t(".heading") %></h1>
+<table class="data-grid"><thead><tr><th><%= t(".name") %></th><th><%= t(".actions") %></th></tr></thead><tbody>
+<% @categories.each do |category| %>
+<tr><td><%= category.name %></td><td><%= link_to t(".edit"), edit_category_path(category) %></td></tr>
+<% end %>
+</tbody></table>
+<%= link_to t(".new_category"), new_category_path, class: "btn" %>

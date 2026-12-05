@@ -1,0 +1,44 @@
+<tr class="facility-type-row" style="background-color: <%= Shelter::FacilityType.colors[condition_detail.facility_type.to_i] || "#FFFFFF" %>">
+<% @cond_columns.each do |col| %>
+<td data-label="<%= Condition.col_names[Condition.cols.index(col)] %>">
+  <%= case col.split[0]
+      when "shelters.name"
+        link_to(condition_detail.shelter_name, { controller: "shelters", action: "show", id: condition_detail.shelter_id })
+      when "items.name"
+        # Every facility listing this item; the short address can be posted (bug bash 261116-04, 05).
+        link_to(condition_detail.item_name, list_conditions_path(item: condition_detail.item_id, avail_need: params[:avail_need].presence_in(%w[Need Surplus])))
+      when "categories.name"
+        condition_detail.item.visible_categories(current_user).map(&:name).sort.join(", ")
+      when "shelters.main_phone"
+        phone = condition_detail.shelter.access("main_phone", current_user)
+        phone.present? ? link_to(phone, "tel:#{phone.to_s.gsub(/[^+0-9]/, '')}") : t(".not_provided")
+      when "shelters.website"
+        website_link(condition_detail.shelter.website)
+      when "conditions.urgency"
+        no_empty_cell(condition_detail.urgency)
+      when "shelters.status"
+        no_empty_cell(condition_detail.status.to_s.empty? ? nil : Shelter.status(condition_detail.status))
+      when "conditions.qty_needed"
+        no_empty_cell(condition_detail.need_qty)
+      when "conditions.surplus_individual"
+        no_empty_cell(condition_detail.avail_qty)
+      when "conditions.updated_at"
+        updated_stamp(condition_detail.updated_at)
+      else
+        no_empty_cell(condition_detail.send(col.split(".")[1]))
+      end %>
+</td>
+<% if col == "conditions.updated_at" && current_user %>
+<td data-label="<%= t(".updated_by") %>"><%= editor_name(condition_detail.updated_by_user) %></td>
+<% end %>
+<% end %>
+
+<% if current_user %>
+<td align="left"><div class="row-actions">
+<%= link_to(render("shared/view_icon"), { controller: "conditions", action: "show", id: condition_detail.id }, { title: t(".show_details"), class: "action-link icon-action", aria: { label: t(".show_details") } }) %>
+<% if can_manage_shelter?(condition_detail.shelter_id) %>
+<%= link_to(render("shared/edit_icon"), { controller: "conditions", action: "edit", id: condition_detail.id }, { title: t(".edit_condition"), class: "action-link icon-action", aria: { label: t(".edit_condition") } }) %>
+<% end %>
+</div></td>
+<% end %>
+</tr>

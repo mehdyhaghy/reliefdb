@@ -1,0 +1,70 @@
+bob:
+  id: 1000001
+  login: bob
+  firstname: Bob
+  lastname: Test
+  email: bob@test.com
+  verified: 1
+  deleted: 0
+  salt: fixture-salt
+  salted_password: <%= User.salted_password("fixture-salt", User.hashed("atest")) %>
+  priv_read: true
+  priv_write: true
+  priv_admin: true
+  priv_new_shelters: true
+existingbob:
+  id: 1000002
+  login: existingbob
+  firstname: Bob
+  lastname: Test
+  email: existingbob@test.com
+  verified: 1
+  deleted: 0
+  salt: fixture-salt
+  salted_password: <%= User.salted_password("fixture-salt", User.hashed("atest")) %>
+  priv_read: true
+  priv_write: true
+  priv_admin: true
+  priv_new_shelters: true
+longbob:
+  id: 1000003
+  login: longbob
+  firstname: Bob
+  lastname: Test
+  email: longbob@test.com
+  verified: 1
+  deleted: 0
+  salt: fixture-salt
+  salted_password: <%= User.salted_password("fixture-salt", User.hashed("alongtest")) %>
+  priv_read: true
+  priv_write: true
+  priv_admin: true
+  priv_new_shelters: true
+deletebob1:
+  id: 1000004
+  login: deletebob1
+  firstname: Bob
+  lastname: Test
+  email: deletebob1@test.com
+  verified: 1
+  deleted: 0
+  salt: fixture-salt
+  salted_password: <%= User.salted_password("fixture-salt", User.hashed("alongtest")) %>
+  priv_read: true
+  priv_write: true
+  priv_admin: true
+  priv_new_shelters: true
+deletebob2:
+  id: 1000005
+  login: deletebob2
+  firstname: Bob
+  lastname: Test
+  email: deletebob2@test.com
+  verified: 1
+  deleted: 0
+  salt: fixture-salt
+  salted_password: <%= User.salted_password("fixture-salt", User.hashed("alongtest")) %>
+  priv_read: true
+  priv_write: true
+  priv_admin: true
+  priv_new_shelters: true

@@ -1,0 +1,338 @@
+es:
+  conditions:
+    rename_item: "Editar el artículo para todos"
+    see_item_for_all: "Ver el artículo en todos"
+    condition_detail:
+      not_provided: No indicado
+      updated_by: Actualizado por
+      show_details: Ver detalles
+      edit_condition: Editar registro
+    form:
+      fix_errors: "Corrija estos errores:"
+      choose_items: Elija artículos existentes *
+      filter_items: Filtrar artículos
+      filter_items_placeholder: Filtrar artículos…
+      filter_help: "Escriba parte de un nombre; cuando quede uno, Enter lo marca."
+      ticked: "Marcado: %{name}"
+      network_hint: "“%{name}” ahora es una red, no un artículo: agregue el centro a ella con Unirse a una campaña en su página."
+      network_hint_link: "Ir a Unirse a una campaña"
+      new_items: Artículos que no están en la lista (uno por línea)
+      choose_item: Elija un artículo existente *
+      select_item: Seleccione un artículo...
+      search_items_placeholder: Escriba para buscar artículos…
+      no_items_match: Ningún artículo coincide.
+      items_found: "Coincidencias: %{count}"
+      items_more: "Se muestran %{shown} de %{count}. Siga escribiendo."
+      quantity_needed: Cantidad necesaria
+      quantity_available: Cantidad disponible
+      urgency: Urgencia
+      info_source: Fuente de información *
+      info_source_placeholder: Indique la fuente, los cambios, los contactos...
+      notes: Notas
+      notes_placeholder: Empaque, disponibilidad local u otros detalles...
+    item_filter:
+      items: "Artículos: %{summary}"
+      find_item: Buscar un artículo
+      find_item_placeholder: Buscar un artículo…
+      hint: Elija uno o más artículos y luego Aplicar. Enter aplica su selección; si la búsqueda deja un solo artículo, Enter lo elige.
+      no_match: Ningún artículo coincide.
+      apply: Aplicar
+      clear: Borrar
+      selected_items: Artículos seleccionados
+      remove: Quitar %{name}
+      clear_all: Borrar todo
+    edit:
+      edit_need: Editar necesidad
+      edit_surplus: Editar disponible
+      save: Guardar cambios
+      cancel: Cancelar
+      delete: Eliminar artículo de este centro
+      delete_confirm: "¿Eliminar este artículo de este centro? El centro se mantiene."
+    matches:
+      eyebrow_avail: Quién necesita lo que este centro tiene
+      eyebrow_need: Quién tiene lo que este centro necesita
+      heading_avail: Coincidencias de disponibles para %{name}
+      heading_need: Coincidencias de necesidades para %{name}
+      back: Volver al centro
+      no_location: Este centro no tiene ubicación en el mapa, así que las coincidencias no se ordenan por distancia.
+      within: "A menos de:"
+      any_distance: Cualquier distancia
+      none_avail: No se encontraron necesidades coincidentes en otros centros.
+      none_need: No se encontraron artículos disponibles coincidentes en otros centros.
+      map_label: Mapa de los centros coincidentes
+      legend_green: "Verde: centros coincidentes"
+      legend_red: " · rojo: %{name}"
+      unmapped:
+        one: "%{count} coincidencia sin ubicación en el mapa aparece solo en la lista de abajo."
+        other: "%{count} coincidencias sin ubicación en el mapa aparecen solo en la lista de abajo."
+      item: Artículo
+      needed_by: Necesario en
+      available_at: Disponible en
+      location: Ubicación
+      status: Estado
+      urgency_qty: Urgencia / cant.
+      quantity: Cantidad
+      distance: Distancia
+      updated: Actualizado
+      miles:
+        one: "%{count} mi"
+        other: "%{count} mi"
+      km:
+        one: "%{count} km"
+        other: "%{count} km"
+      date_format: "%-d/%-m/%Y"
+      closest:
+        one: Se muestra la %{count} coincidencia más cercana.
+        other: Se muestran las %{count} coincidencias más cercanas.
+    new:
+      needs_several: Agregar varias necesidades nuevas
+      need_one: Agregar una necesidad
+      avail_several: Nuevos disponibles (varios artículos)
+      avail_one: Nuevo disponible
+      create_need: Crear necesidad
+      create_avail: Crear disponible
+      cancel: Cancelar
+    newlist:
+      corrected_html: "Sin resultados para %{typed}. Mostrando %{corrected}."
+      eyebrow: Coordinación de recursos
+      count:
+        one: "%{formatted} registro"
+        other: "%{formatted} registros"
+      description: Conecte suministros y servicios disponibles con las necesidades locales. Vea abajo la lista de disponibilidades y necesidades publicadas. Haga clic en el nombre de una columna para ordenar; arrastre las columnas para moverlas. Desplácese a la derecha dentro de la lista para ver más columnas, como Situación y Última actualización.
+      showing_html: "Mostrando: %{filters}"
+      about_item: "Acerca de %{item}"
+      read_more: "Leer más"
+      show_all: Mostrar todos los artículos
+      place_search_label: Lugar o centro
+      place_search_placeholder: "Ciudad, región, país o centro"
+      item_search_label: Buscar un artículo
+      item_search_placeholder: Artículo, por ejemplo agua
+      item_search: Buscar
+      clear: Borrar
+      no_results: No se encontraron resultados
+      category: Categoría
+      item: Artículo
+      availability_needs: Disponibles/Necesidades
+      updated_by: Actualizado por
+      actions: Acciones
+      save_search: Guardar esta búsqueda
+    show:
+      need: Necesidad
+      available: Disponible
+      needed_by_html: Necesario en %{facility}
+      available_at_html: Disponible en %{facility}
+      all_facilities: Todos los centros con este artículo
+      edit: Editar
+      details: Detalles
+      urgency: Urgencia
+      quantity_needed: Cantidad necesaria
+      can_buy_local: Se puede comprar localmente
+      quantity_available: Cantidad disponible
+      packaged_as: Empaque
+      notes: Notas
+      record: Registro
+      find_matches: Buscar coincidencias para este centro
+      all_conditions: Todos los disponibles y necesidades
+  conditions_controller:
+    search_missing: La solicitud no es válida o esa búsqueda se eliminó.
+    grid_title: Disponibles/Necesidades
+    grid_title_with_category: "%{title} - %{category}"
+    category_labels:
+      meals: Comidas
+      services: Servicios
+      housing: Vivienda
+      medical: Atención médica
+      shelter_supplies: Suministros para refugios
+      clothing: Ropa
+      volunteers: Voluntarios
+    invalid_id: Lo sentimos, ese identificador no es válido.
+    show_title:
+      need: "Necesidad: %{name}"
+      surplus: "Disponible: %{name}"
+    new_title:
+      need: Nueva necesidad
+      surplus: Nuevo disponible
+    edit_title:
+      need: "Editar necesidad: %{name}"
+      surplus: "Editar disponible: %{name}"
+    matches_title:
+      need: Coincidencias de necesidades para %{name}
+      surplus: Coincidencias de disponibles para %{name}
+    created: El registro se creó correctamente.
+    partly_created: Se crearon algunos registros, pero hubo errores. Revise los resultados.
+    updated: El registro se actualizó correctamente.
+    export:
+      sign_in: Inicie sesión para descargar listas.
+      updated_by: Actualizado por
+      not_provided: No indicado
+      sheet_name: Disponibles y necesidades
+      link: Enlace
+  condition_item_filter:
+    all: Todos
+    selected:
+      one: "%{count} seleccionado"
+      other: "%{count} seleccionados"
+  items:
+    form:
+      errors:
+        one: "Debe corregir %{count} problema antes de guardar:"
+        other: "Debe corregir %{count} problemas antes de guardar:"
+      name: Nombre
+      notes: Notas
+      notes_placeholder: Empaque, cantidades por tarima u otros detalles…
+      categories: Categorías
+      filter_categories: Filtrar categorías
+      filter_categories_placeholder: Filtrar categorías…
+    tree_items:
+      edit_label: Editar %{name}
+      edit_item: Editar artículo
+      empty: Todavía no hay artículos en esta categoría.
+    tree:
+      label: Categorías y sus artículos
+      find_category: Buscar una categoría
+      search_placeholder: Buscar categorías…
+      total:
+        one: "%{count} categoría"
+        other: "%{count} categorías"
+      collapse_all: Contraer todo
+      items: artículos
+      edit_label: Editar %{name}
+      edit_category: Editar categoría
+      loading: Cargando artículos…
+      browse: Ver %{name}
+      no_results: Ninguna categoría coincide.
+    edit:
+      all_items: "← Todos los artículos"
+      eyebrow: Editar artículo
+      save: Guardar cambios
+      cancel: Cancelar
+      record: Registro
+      archive: Archivar este artículo
+      archive_confirm: "¿Archivar este artículo? El artículo y sus necesidades y disponibles se ocultarán del sitio hasta que un administrador lo vuelva a publicar desde Administración › Archivo."
+    list:
+      heading: Categorías/Artículos
+      intro: Artículos registrados en esta base de datos.
+      search_label: Buscar un artículo
+      search_placeholder: Buscar un artículo
+      by_category: Ver artículos por categoría
+      alphabetical: Ver artículos en orden alfabético
+      new_item: Nuevo artículo
+      new_category: Nueva categoría
+      item_name: Nombre del artículo
+      category: Categoría
+      actions: Acciones
+      edit: Editar
+      edit_item: Editar artículo
+    new:
+      heading: Nuevo artículo
+      create: Crear
+      back: Volver
+  items_controller:
+    list_title: Artículos
+    new_title: Nuevo artículo
+    edit_title: "Editar artículo: %{name}"
+    created: El artículo se creó correctamente.
+    updated: El artículo se actualizó correctamente.
+    archived: "“%{name}” se archivó. Puede volver a publicarlo desde Administración › Archivo."
+  categories:
+    form:
+      errors:
+        one: "Debe corregir %{count} problema antes de guardar:"
+        other: "Debe corregir %{count} problemas antes de guardar:"
+      name: Nombre
+      notes: Notas
+      items: Artículos de esta categoría
+      items_help: Los artículos en negrita no están en ninguna otra categoría; los artículos en rojo no tienen ninguna categoría.
+      filter_items: Filtrar artículos
+      filter_items_placeholder: Filtrar artículos…
+    admin:
+      heading: Administrar categorías
+      name: Nombre
+      actions: Acciones
+      edit: Editar
+      new_category: Nueva categoría
+    edit:
+      all_categories: "← Todas las categorías"
+      eyebrow: Editar categoría
+      save: Guardar cambios
+      cancel: Cancelar
+      record: Registro
+    list:
+      heading: Categorías
+      category_name: Nombre de la categoría
+      edit_category: Editar categoría
+      new_category: Nueva categoría
+    new:
+      heading: Nueva categoría
+      create: Crear
+      back: Volver
+  categories_controller:
+    list_title: Categorías
+    new_title: Nueva categoría
+    edit_title: "Editar categoría: %{name}"
+    created: La categoría se creó correctamente.
+    updated: La categoría se actualizó correctamente.
+  searches:
+    detail:
+      date_format: "%a, %d/%m/%Y %H:%M"
+      open_results: Abrir resultados
+    list:
+      heading: Búsquedas guardadas
+      empty: Todavía no hay búsquedas guardadas. Use “Guardar esta búsqueda” en una página de resultados para guardar sus filtros.
+      name: Nombre
+      last_updated: Última actualización
+      link: Enlace
+    new:
+      heading: Guardar búsqueda
+      limit: Puede guardar hasta %{max} búsquedas
+      save_new: Guardar una búsqueda nueva
+      search_name: Nombre de la búsqueda
+      rename_help: Al reemplazar, un nombre aquí cambia el nombre de la búsqueda; déjelo vacío para conservarlo.
+      full_html: "Ya guardó el máximo de %{max} búsquedas.<br />\n        Debe reemplazar o eliminar una búsqueda existente<br />\n        antes de agregar otra."
+      replace: Reemplazar la búsqueda seleccionada
+      delete: Eliminar la búsqueda seleccionada
+      saved_search: Búsqueda guardada
+      back: Volver sin guardar
+      submit: Enviar
+  searches_controller:
+    option_date_format: " (Última actualización: %a, %d/%m/%Y %H:%M)"
+    choose_action: Elija “Guardar una búsqueda nueva” o “Reemplazar la búsqueda seleccionada”.
+    select_to_delete: Seleccione la búsqueda que desea eliminar.
+    name_required: Escriba un nombre para esta búsqueda.
+    select_to_replace: Seleccione la búsqueda que desea reemplazar.
+    saved: Búsqueda guardada. Quien abra su enlace ve la misma lista.
+    save_failed: No se pudo guardar
+    log_in: Inicie sesión para guardar y reutilizar búsquedas.
+  quick:
+    start:
+      edit:
+        edit_legend: Edite la página a continuación
+        page_content: Contenido de la página
+        editor_help: "Use la barra de herramientas para títulos, negrita, listas y enlaces. Los cambios aparecen en la página de inicio rápido al guardar."
+        save: Guardar
+        cancel: Cancelar
+      update:
+        blank: La página no puede quedar vacía.
+      index:
+        title: Inicio rápido
+        eyebrow: Inicio rápido
+        heading: Desastres que estamos siguiendo
+        description_html: Empiece aquí para ver las labores de ayuda actuales, guías y recursos. También puede buscar %{facilities}, consultar %{conditions} o usar el %{map}.
+        facilities: Centros
+        conditions: Disponibles/Necesidades
+        map: mapa
+        edit: Editar esta página
+    volunteer:
+      categories:
+        heading: "Seleccione el tipo de voluntariado en el que le gustaría participar:"
+        all_html: O %{link}.
+        all_link: haga clic aquí para ver todas las oportunidades de voluntariado
+      list:
+        heading: "Organizaciones que necesitan voluntarios del tipo: %{type}"
+        all: Todos
+        back: Haga clic aquí para volver y elegir otro tipo de voluntariado.
+        hint: Haga clic en el nombre de un centro para ver más detalles.
+        facility: Centro/Organización
+        city: Ciudad
+        state: Estado
+        main_phone: Teléfono principal

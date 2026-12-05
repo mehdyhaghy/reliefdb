@@ -1,0 +1,15 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t("about.help.eyebrow") %></p>
+    <h1><%= t(".title") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </header>
+  <section class="content-section">
+    <%= editable_text "guide_facilities" %>
+  </section>
+  <div class="content-actions">
+    <%= link_to t(".back"), { controller: "facilities", action: "list" }, class: "btn btn-primary" %>
+    <%= link_to t("about.help.more_help"), { controller: "about", action: "help" }, class: "btn btn-secondary" %>
+  </div>
+</div>

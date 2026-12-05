@@ -1,0 +1,24 @@
+<% if @faq_entry.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= t(".errors_heading", count: @faq_entry.errors.count) %></h2>
+    <ul>
+      <% @faq_entry.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<!--[form:faq_entry]-->
+<p><label for="faq_entry_faq_category_id"><%= t(".category") %></label><br>
+<%= form.select :faq_category_id, options_from_collection_for_select(FaqCategory.order("upper(name)"), :id, :name, @faq_entry.faq_category_id), { prompt: t(".category_prompt") } %>
+
+<p><label for="faq_entry_title"><%= t(".title") %></label><br>
+<%= form.text_field :title, size: 80 %></p>
+
+<p><label for="faq_entry_text"><%= t(".text") %></label><br>
+<%= form.text_area :text, rows: 40, cols: 80 %></p>
+
+<p><label><%= form.check_box :highlighted %> <%= t(".highlighted") %></label><br>
+<small class="field-help"><%= t(".highlighted_help") %></small></p>
+<!--[eoform:faq_entry]-->

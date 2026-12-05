@@ -1,0 +1,16 @@
+<%# Site-wide announcement set by admins; visitors can dismiss each message. %>
+<% settings = site_settings %>
+<% if settings.banner_active? %>
+  <% severity = SiteSetting::SEVERITIES.include?(settings.banner_severity) ? settings.banner_severity : "info" %>
+  <div class="announcement announcement-<%= severity %>" role="<%= severity == "urgent" ? "alert" : "status" %>"
+       data-controller="announcement" data-announcement-version-value="<%= settings.banner_version %>">
+    <div class="announcement-inner">
+      <span class="announcement-label"><%= t(".label.#{severity}") %></span>
+      <span class="announcement-message"><%= settings.banner_message %></span>
+      <% if settings.banner_link_url.present? %>
+        <%= link_to settings.banner_link_text.presence || t(".more_information"), settings.banner_link_url, class: "announcement-link", rel: "noopener" %>
+      <% end %>
+      <button type="button" class="announcement-dismiss" data-action="announcement#dismiss" aria-label="<%= t(".dismiss") %>">×</button>
+    </div>
+  </div>
+<% end %>

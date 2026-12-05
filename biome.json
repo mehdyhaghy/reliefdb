@@ -1,0 +1,20 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"files": {
+		"includes": [
+			"app/javascript/**/*.js",
+			"app/assets/stylesheets/**/*.css",
+			"!app/assets/stylesheets/vendor"
+		]
+	},
+	"formatter": { "enabled": false },
+	"assist": { "enabled": false },
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"style": { "noDescendingSpecificity": "off" },
+			"complexity": { "noImportantStyles": "off" }
+		}
+	}
+}

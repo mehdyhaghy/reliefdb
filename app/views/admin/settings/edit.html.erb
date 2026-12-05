@@ -1,0 +1,176 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading">
+  <div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div>
+</div>
+
+<%= form_with model: @setting, url: admin_settings_path, method: :patch, scope: :site_setting, class: "facility-form settings-form" do |form| %>
+  <% if @setting.errors.any? %>
+    <div class="form-errors" role="alert">
+      <h2><%= t(".errors", count: @setting.errors.count) %></h2>
+      <ul><% @setting.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <fieldset class="form-section" id="section-announcement">
+    <legend><%= t(".banner.legend") %></legend>
+    <p class="field-help"><%= t(".banner.help") %></p>
+    <div class="form-field">
+      <label class="checkbox-label"><%= form.check_box :banner_enabled %> <%= t(".banner.enabled") %></label>
+    </div>
+    <div class="form-field">
+      <%= form.label :banner_message, t(".banner.message") %>
+      <small class="field-help"><%= t(".banner.message_help") %></small>
+      <%= form.text_area :banner_message, rows: 2, maxlength: 280 %>
+    </div>
+    <div class="form-grid">
+      <div class="form-field">
+        <%= form.label :banner_severity, t(".banner.severity") %>
+        <%= form.select :banner_severity, [ [ t(".banner.severity_info"), "info" ], [ t(".banner.severity_warning"), "warning" ], [ t(".banner.severity_urgent"), "urgent" ] ] %>
+      </div>
+      <div class="form-field">
+        <%= form.label :banner_link_text, t(".banner.link_text") %>
+        <%= form.text_field :banner_link_text, maxlength: 60, placeholder: t(".banner.link_text_placeholder") %>
+      </div>
+      <div class="form-field">
+        <%= form.label :banner_link_url, t(".banner.link_url") %>
+        <%= form.url_field :banner_link_url, placeholder: "https://" %>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-field">
+        <%= form.label :banner_starts_at, t(".banner.starts_at") %>
+        <%= form.datetime_local_field :banner_starts_at %>
+      </div>
+      <div class="form-field">
+        <%= form.label :banner_ends_at, t(".banner.ends_at") %>
+        <%= form.datetime_local_field :banner_ends_at %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-branding">
+    <legend><%= t(".branding.legend") %></legend>
+    <div class="form-grid">
+      <div class="form-field">
+        <%= form.label :site_name, t(".branding.site_name") %>
+        <%= form.text_field :site_name, required: true, maxlength: 60 %>
+      </div>
+      <div class="form-field">
+        <%= form.label :site_tagline, t(".branding.site_tagline") %>
+        <%= form.text_field :site_tagline, maxlength: 80 %>
+      </div>
+      <div class="form-field">
+        <%= form.label :site_tagline_es, t(".branding.site_tagline_es") %>
+        <%= form.text_field :site_tagline_es, maxlength: 80, lang: "es-419" %>
+      </div>
+      <div class="form-field">
+        <%= form.label :site_tagline_fr, t(".branding.site_tagline_fr") %>
+        <%= form.text_field :site_tagline_fr, maxlength: 80, lang: "fr" %>
+      </div>
+      <div class="form-field">
+        <%= form.label :site_tagline_pt, t(".branding.site_tagline_pt") %>
+        <%= form.text_field :site_tagline_pt, maxlength: 80, lang: "pt-BR" %>
+      </div>
+      <div class="form-field">
+        <%= form.label :site_title, t(".branding.site_title") %>
+        <small class="field-help"><%= t(".branding.site_title_help") %></small>
+        <%= form.text_field :site_title, required: true, maxlength: 60 %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-theme" data-controller="theme-preview">
+    <legend><%= t(".theme.legend") %></legend>
+    <p class="field-help"><%= t(".theme.help") %></p>
+    <% [ [ :theme, t(".theme.website"), "page" ], [ :email_theme, t(".theme.email"), "email" ] ].each do |field, label, target| %>
+      <fieldset class="checkbox-group theme-group">
+        <legend><%= label %></legend>
+        <div class="theme-choices">
+          <% SiteTheme.all.each_value do |theme| %>
+            <label class="theme-choice">
+              <%= form.radio_button field, theme.key, data: { action: "theme-preview##{target}" } %>
+              <span class="theme-swatches" aria-hidden="true"><% theme.swatches.each do |color| %><span style="background-color: <%= color %>"></span><% end %></span>
+              <span class="theme-choice-text"><strong><%= theme.name %></strong> <small><%= theme.description %></small></span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+    <% end %>
+    <p><%= link_to t(".theme.preview_email"), email_preview_admin_settings_path(theme: @setting.email_theme), target: "_blank", rel: "noopener", data: { theme_preview_target: "emailLink" } %></p>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-quick-links">
+    <legend><%= t(".quick_links.legend") %></legend>
+    <div class="form-field">
+      <%= form.label :quick_links, t(".quick_links.label") %>
+      <small class="field-help"><%= t(".quick_links.help") %></small>
+      <%= form.text_area :quick_links, rows: 8 %>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-stats">
+    <legend><%= t(".stats.legend") %></legend>
+    <div class="form-field">
+      <%= form.label :staff_ips, t(".stats.staff_ips") %>
+      <small class="field-help"><%= t(".stats.staff_ips_help", ip: request.remote_ip) %></small>
+      <%= form.text_area :staff_ips, rows: 3, autocomplete: "off" %>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-email">
+    <legend><%= t(".email.legend") %></legend>
+    <div class="form-field">
+      <%= form.label :email_daily_limit, t(".email.daily_limit") %>
+      <small class="field-help"><%= t(".email.daily_limit_help") %></small>
+      <%= form.number_field :email_daily_limit, min: 0, max: 1000, step: 1, required: true %>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-agents">
+    <legend><%= t(".agents.legend") %></legend>
+    <p class="field-help"><%= t(".agents.help", url: "#{site_url.chomp("/")}/mcp") %></p>
+    <div class="form-field">
+      <label class="checkbox-label"><%= form.check_box :mcp_enabled %> <%= t(".agents.mcp_enabled") %></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-contact">
+    <legend><%= t(".contact.legend") %></legend>
+    <div class="form-grid">
+      <div class="form-field"><%= form.label :contact_general_name, t(".contact.general_name") %><%= form.text_field :contact_general_name, maxlength: 120 %></div>
+      <div class="form-field"><%= form.label :contact_general_email, t(".contact.general_email") %><%= form.email_field :contact_general_email %></div>
+      <div class="form-field"><%= form.label :contact_general_phone, t(".contact.general_phone") %><%= form.telephone_field :contact_general_phone, maxlength: 40 %></div>
+      <div class="form-field"><%= form.label :contact_support_name, t(".contact.support_name") %><%= form.text_field :contact_support_name, maxlength: 120 %></div>
+      <div class="form-field"><%= form.label :contact_support_email, t(".contact.support_email") %><%= form.email_field :contact_support_email %></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-about">
+    <legend><%= t(".about.legend") %></legend>
+    <p class="field-help"><%= t(".about.help") %></p>
+    <div class="form-grid">
+      <div class="form-field"><%= form.label :about_contact_name, t(".about.name") %><%= form.text_field :about_contact_name, maxlength: 120 %></div>
+      <div class="form-field"><%= form.label :about_contact_phone, t(".about.phone") %><%= form.telephone_field :about_contact_phone, maxlength: 40 %></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section" id="section-donate">
+    <legend><%= t(".donate.legend") %></legend>
+    <div class="form-grid">
+      <div class="form-field"><%= form.label :donate_payee, t(".donate.payee") %><%= form.text_field :donate_payee, maxlength: 120 %></div>
+      <div class="form-field"><%= form.label :donate_email, t(".donate.email") %><%= form.email_field :donate_email %></div>
+      <div class="form-field"><%= form.label :donate_url, t(".donate.url") %><%= form.url_field :donate_url, placeholder: "https://" %></div>
+    </div>
+    <div class="form-field">
+      <%= form.label :donate_address, t(".donate.address") %>
+      <small class="field-help"><%= t(".donate.address_help") %></small>
+      <%= form.text_area :donate_address, rows: 4 %>
+    </div>
+  </fieldset>
+
+  <div class="form-actions-bar">
+    <%= form.submit t(".save"), class: "btn btn-primary" %>
+    <%= link_to t("admin.common.cancel"), list_admin_index_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

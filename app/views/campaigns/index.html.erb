@@ -1,0 +1,59 @@
+<% if @type %><nav class="breadcrumb" aria-label="<%= t("campaigns.show.breadcrumb") %>"><%= link_to t("campaigns.show.all"), campaigns_path %></nav><% end %>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @type ? t(".#{@type}") : t(".heading") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div>
+  <% if Item.coordinator?(current_user) %><div class="page-actions"><%= link_to new_admin_campaign_path, class: "btn btn-primary" do %><%= icon "plus" %> <%= t(".new") %><% end %></div><% end %></div>
+
+<%# Search by name or description (bug bash 261020-004); keeps the Natural Disasters or On-going choice. %>
+<form class="list-search" action="<%= campaigns_path %>" method="get" role="search">
+  <label for="campaign-search"><%= t(".search_label") %></label>
+  <div class="list-search-row">
+    <input type="search" id="campaign-search" name="q" value="<%= @query %>" maxlength="100" autocomplete="off">
+    <% if @type %><input type="hidden" name="type" value="<%= @type %>"><% end %>
+    <% if @sort %><input type="hidden" name="sort" value="updated"><% end %>
+    <button class="btn btn-primary" type="submit"><%= icon "search" %> <%= t(".search") %></button>
+    <% if @query.present? %><%= link_to t(".clear"), campaigns_path(type: @type, sort: @sort), class: "btn btn-secondary" %><% end %>
+  </div>
+</form>
+
+<%# Usual order or last updated, newest first (bug bash 261123-002). %>
+<p class="stats-presets network-sort"><span class="muted small"><%= t("campaigns.networks.sort") %></span>
+  <% { nil => t(".sort_usual"), "updated" => t("campaigns.networks.sort_updated") }.each do |sort, label| %>
+    <%= link_to label, campaigns_path(type: @type, q: @query.presence, sort: sort), class: "stats-preset#{" is-current" if @sort == sort}", "aria-current": (@sort == sort ? "true" : nil) %>
+  <% end %>
+</p>
+
+<% if [ @disasters, @past_disasters, @ongoing ].all?(&:empty?) && (@query.present? || !@type) %><p class="muted"><%= @query.present? ? t(".no_match", query: @query) : t(".empty") %></p><% else %>
+  <div class="campaign-columns<%= " single" if @type %>">
+    <% [ [ "disasters", @disasters ], [ "ongoing", @ongoing ] ].each do |key, campaigns| %>
+      <% next if @type && @type != key %>
+      <% past = key == "disasters" ? @past_disasters : [] %>
+      <section aria-labelledby="campaigns-<%= key %>" class="campaign-section-<%= key %>">
+        <%# Each heading opens a list of only that kind (bug bash 261015-07). %>
+        <% unless @type %><h2 id="campaigns-<%= key %>"><%= link_to t(".#{key}"), campaigns_path(type: key, sort: @sort) %></h2><% end %>
+        <% if campaigns.empty? %><p class="muted"><%= past.any? ? t(".no_current_#{key}") : t(".none") %></p><% else %>
+          <% shown = @type || @query.present? ? campaigns.size : CampaignsController::RECENT %>
+          <ul class="campaign-grid"><% campaigns.first(shown).each do |campaign| %><%= render "campaigns/card", campaign: campaign, count: @counts[campaign.id] %><% end %></ul>
+          <% older = campaigns.drop(shown) %>
+          <% if older.any? %>
+            <details class="content-card past-campaigns">
+              <summary><h3><%= t(".more") %> <span class="count-badge"><%= older.size %></span></h3></summary>
+              <ul class="campaign-grid"><% older.each do |campaign| %><%= render "campaigns/card", campaign: campaign, count: @counts[campaign.id] %><% end %></ul>
+            </details>
+          <% end %>
+        <% end %>
+        <%# Past (archived) disasters after the current ones, folded in the full view. %>
+        <% if past.any? %>
+          <% if @type %>
+            <h2 id="campaigns-past-<%= key %>"><%= t(".past_#{key}") %> <span class="count-badge"><%= past.size %></span></h2>
+            <ul class="campaign-grid"><% past.each do |campaign| %><%= render "campaigns/card", campaign: campaign, count: @counts[campaign.id] %><% end %></ul>
+          <% else %>
+            <details class="content-card past-campaigns past-<%= key %>"<%= " open" if campaigns.empty? || @query.present? %>>
+              <summary><h3 id="campaigns-past-<%= key %>"><%= t(".past_#{key}") %> <span class="count-badge"><%= past.size %></span></h3></summary>
+              <ul class="campaign-grid"><% past.each do |campaign| %><%= render "campaigns/card", campaign: campaign, count: @counts[campaign.id] %><% end %></ul>
+            </details>
+          <% end %>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+<% end %>

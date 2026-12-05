@@ -1,0 +1,17 @@
+<%# Small map of the listed facilities, like the matches map (bug bash 261011-19). "Larger map" opens the full map with the
+    list's current filters (data_grid.js updates the link when they change). %>
+<%= render "shared/leaflet_assets", cluster: true %>
+<div class="list-map-box">
+  <div class="matches-map list-map" role="region" aria-label="<%= t("shared.list_map.label") %>" data-controller="list-map"
+       data-list-map-points-url-value="<%= map_facilities_path %>" data-list-map-details-url-value="<%= map_details_path %>"
+       data-list-map-show-url-value="<%= shelters_path %>" data-list-map-empty-value="<%= t("shared.list_map.empty") %>"
+       data-list-map-mapped-value="<%= { one: t("shared.list_map.mapped.one"), other: t("shared.list_map.mapped.other") }.to_json %>"
+       data-list-map-unmapped-value="<%= { one: t("shared.list_map.unmapped.one"), other: t("shared.list_map.unmapped.other") }.to_json %>"></div>
+  <%# One line under the map (bug bash 261017-002): how many listed facilities are on the map and how many
+      have no position (261016-025, -030), the key to the pin colors, and "Larger map". %>
+  <div class="list-map-footer">
+    <p class="small list-map-summary" id="list-map-summary" aria-live="polite"></p>
+    <%= render "shared/map_status_key" %>
+    <%= link_to full_map_url, class: "small list-map-larger", data: { grid_map: true } do %><%= icon "map" %> <%= t("shared.list_map.larger") %><% end %>
+  </div>
+</div>

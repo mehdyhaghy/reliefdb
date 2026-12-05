@@ -1,0 +1,11 @@
+<% multiple = params[:multiple].present? %>
+<div class="page-heading"><div><h1><%= @condition.is_a?(Need) ? (multiple ? t(".needs_several") : t(".need_one")) : (multiple ? t(".avail_several") : t(".avail_one")) %></h1><p><%= @condition.shelter.name %></p></div></div>
+<%= form_with url: { action: "create" }, html: { name: "quickform" }, local: true do %>
+  <%= render partial: "form", locals: { multiple: multiple } %>
+  <%= hidden_field_tag :multiple, 1 if multiple %>
+  <%# With several at once, stays in view at the bottom so the long item list needs no scrolling to save (bug bash 261020-001). %>
+  <div class="<%= multiple ? "form-actions-bar" : "form-actions" %>">
+    <%= submit_tag @condition.is_a?(Need) ? t(".create_need") : t(".create_avail"), class: "btn btn-primary" %>
+    <%= link_to t(".cancel"), shelter_path(@condition.shelter), class: "btn btn-secondary" %>
+  </div>
+<% end %>

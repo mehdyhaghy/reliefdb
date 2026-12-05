@@ -1,0 +1,86 @@
+<% @title = t(".title") %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading">
+  <div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div>
+  <div class="page-actions">
+    <%= link_to t(".new_user"), new_admin_user_path, class: "btn btn-primary" %>
+    <%= link_to t(".new_batch"), new_batch_admin_users_path, class: "btn btn-secondary" %>
+    <%= link_to export_admin_users_path(request.query_parameters.except("page")), class: "btn btn-secondary", rel: "nofollow" do %><%= icon "download" %> <%= t(".export") %><% end %>
+  </div>
+</div>
+
+<form class="list-search" action="<%= admin_users_path %>" method="get" role="search">
+  <label for="user-q"><%= t(".search_label") %></label>
+  <div class="list-search-row">
+    <% if params[:sort].present? %><input type="hidden" name="sort" value="<%= @sort %>"><input type="hidden" name="dir" value="<%= @dir %>"><% end %>
+    <input autocomplete="off" type="search" id="user-q" name="q" value="<%= params[:q] %>" placeholder="<%= t(".search_placeholder") %>" maxlength="100">
+    <select name="status" aria-label="<%= t(".status_label") %>">
+      <option value=""><%= t(".all_accounts") %></option>
+      <% Admin::UsersController::FILTERS.each do |value, label| %>
+        <option value="<%= value %>" <%= "selected" if params[:status] == value %>><%= t("admin.users.filters.#{value}", default: label) %></option>
+      <% end %>
+    </select>
+    <button class="btn btn-primary" type="submit"><%= icon "search" %> <%= t("admin.common.search") %></button>
+    <%= link_to t("admin.common.clear"), admin_users_path, class: "btn btn-secondary" if params[:q].present? || params[:status].present? %>
+  </div>
+</form>
+
+<p class="map-status" role="status"><%= t(".count", count: @total) %><%= t(".page_suffix", page: @page, pages: @pages) if @pages > 1 %></p>
+<% if @deactivatable.to_i.positive? %>
+  <%= button_to t(".deactivate_matching", count: @deactivatable), deactivate_matching_admin_users_path, params: { q: params[:q], status: params[:status], sort: params[:sort], dir: params[:dir] }.compact_blank,
+        class: "btn-delete", form_class: "bulk-actions",
+        data: { controller: "confirm", action: "click->confirm#ask", confirm_message_value: t(".deactivate_confirm", count: @deactivatable, query: params[:q].to_s.strip) } %>
+<% end %>
+
+<% if @users.empty? %>
+  <p><%= t(".empty") %></p>
+<% else %>
+  <div class="table-scroll">
+    <table class="admin-table users-table card-table">
+      <thead>
+        <tr>
+          <%= render "shared/sort_header", key: "login", label: t(".login"), sorts: Admin::UsersController::SORTS %>
+          <%= render "shared/sort_header", key: "name", label: t(".name"), sorts: Admin::UsersController::SORTS %>
+          <%= render "shared/sort_header", key: "email", label: t(".email"), sorts: Admin::UsersController::SORTS %>
+          <th scope="col"><%= t(".account") %></th>
+          <th scope="col"><%= t(".privileges") %></th>
+          <%= render "shared/sort_header", key: "facilities", label: t(".facilities"), sorts: Admin::UsersController::SORTS %>
+          <%= render "shared/sort_header", key: "last_login", label: t(".last_login"), sorts: Admin::UsersController::SORTS %>
+          <%= render "shared/sort_header", key: "created", label: t(".created"), sorts: Admin::UsersController::SORTS %>
+          <th scope="col"><span class="visually-hidden"><%= t("admin.common.actions") %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td><strong><%= user.login %></strong></td>
+            <td data-label="<%= t(".name") %>"><%= [ user.firstname, user.lastname ].compact_blank.join(" ") %></td>
+            <td data-label="<%= t(".email") %>"><% if user.placeholder_email? %><span class="muted"><%= t(".no_email") %></span><% else %><%= user.email %><% end %></td>
+            <td data-label="<%= t(".account") %>">
+              <% if user.deleted.to_i == 1 %><span class="badge badge-danger"><%= t("admin.users.filters.deleted") %></span>
+              <% elsif user.verified.to_i == 1 %><span class="badge badge-ok"><%= t("admin.users.filters.verified") %></span>
+              <% else %><span class="badge"><%= t("admin.users.filters.unverified") %></span><% end %>
+            </td>
+            <td data-label="<%= t(".privileges") %>"><div class="badge-list">
+              <% Admin::UsersController::PRIVILEGES.each do |field, label| %>
+                <% if user.public_send(field) %><span class="badge<%= " badge-strong" if field == :priv_admin %>"><%= t("admin.users.privilege_names.#{field}", default: label) %></span><% end %>
+              <% end %>
+            </div></td>
+            <td data-label="<%= t(".facilities") %>"><%= @facility_counts.fetch(user.id, 0) %></td>
+            <td data-label="<%= t(".last_login") %>"><%= user.logged_in_at ? l(user.logged_in_at.to_date, format: :grid) : t(".never") %></td>
+            <td data-label="<%= t(".created") %>"><%= l(user.created_at.to_date, format: :grid) if user.created_at %></td>
+            <td><%= link_to t("admin.common.edit"), edit_admin_user_path(user), class: "btn btn-secondary btn-small", aria: { label: t("admin.common.edit_named", name: user.login) } %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <% if @pages > 1 %>
+    <nav class="pager" aria-label="<%= t(".pages_label") %>">
+      <%= link_to t("admin.common.previous"), admin_users_path(link_query_parameters.merge(page: @page - 1)), class: "btn btn-secondary" if @page > 1 %>
+      <span><%= t("admin.common.page_of", page: @page, pages: @pages) %></span>
+      <%= link_to t("admin.common.next"), admin_users_path(link_query_parameters.merge(page: @page + 1)), class: "btn btn-secondary" if @page < @pages %>
+    </nav>
+  <% end %>
+<% end %>

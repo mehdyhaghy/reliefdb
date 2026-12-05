@@ -1,0 +1,22 @@
+<% content_for :head do %>
+  <%# Lexxy 1.0.1 editor styles (MIT), vendored from the lexxy gem. %>
+  <%= stylesheet_link_tag "vendor/lexxy/lexxy-editor", "vendor/lexxy/lexxy-content" %>
+<% end %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t(".back"), PageText::PAGES.fetch(@key) %></nav>
+<%= form_tag page_text_path(@key), method: :patch, class: "record-form" do %>
+  <fieldset>
+    <legend><%= t(".legend", section: t(".sections.#{@key}")) %></legend>
+    <p class="field-help"><%= t(".help", language: t(".languages.#{I18n.locale}")) %></p>
+    <div class="rich-editor" data-controller="rich-editor">
+      <lexxy-editor id="page_text_body" name="page_text_body" value="<%= @body %>" class="lexxy-content" attachments="false" aria-label="<%= t(".legend", section: t(".sections.#{@key}")) %>"></lexxy-editor>
+    </div>
+    <noscript><%= text_area_tag "page_text_body", @body, rows: 16, autocomplete: "off" %></noscript>
+    <div class="form-actions">
+      <%= submit_tag t(".save"), class: "btn btn-primary" %>
+      <%= link_to t(".cancel"), PageText::PAGES.fetch(@key), class: "btn btn-secondary" %>
+    </div>
+  </fieldset>
+<% end %>
+<% if @saved %>
+  <%= button_to t(".restore"), page_text_path(@key), method: :delete, class: "btn btn-secondary", data: { controller: "confirm", confirm_message_value: t(".restore_confirm"), action: "click->confirm#ask" } %>
+<% end %>

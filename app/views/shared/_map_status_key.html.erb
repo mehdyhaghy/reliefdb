@@ -1,0 +1,9 @@
+<%# Key to the map pins (bug bash 261017-002, 261017-018): the pin's ring is the facility's status, its fill
+    and icon the facility type (Admin › Facility colors and icons). Colors match STATUS_COLORS in the map scripts. %>
+<ul class="map-status-key" aria-label="<%= t("shared.map_status_key.label") %>">
+  <% Shelter::Status::PIN_COLORS.each do |status, color| %>
+    <% next if status == Shelter::CLOSED && !current_user %>
+    <li><span class="map-status-dot" style="border-color: <%= color %>"></span><%= Shelter::Status.label(status) %></li>
+  <% end %>
+  <li><span class="map-status-dot is-approximate" style="border-color: <%= Shelter::Status::PIN_COLORS[1] %>"></span><%= t("shared.map_status_key.approximate") %></li>
+</ul>

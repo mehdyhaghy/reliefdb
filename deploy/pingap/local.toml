@@ -1,0 +1,23 @@
+[upstreams.rails]
+addrs = ["web:3000"]
+discovery = "dns"
+update_frequency = "10s"
+
+[locations.rails]
+path = "/"
+upstream = "rails"
+enable_reverse_proxy_headers = true
+# Use the preserved Host/:authority (including port) for Rails origin checks.
+# Overwrite any client-supplied X-Forwarded-Host instead of forwarding it.
+proxy_set_headers = ["x-forwarded-host:"]
+plugins = ["compression"]
+
+[plugins.compression]
+category = "compression"
+gzip_level = 6
+br_level = 4
+
+[servers.http]
+addr = "0.0.0.0:80"
+locations = ["rails"]
+access_log = "short"

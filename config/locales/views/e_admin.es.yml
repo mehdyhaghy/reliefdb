@@ -1,0 +1,862 @@
+es:
+  time:
+    formats:
+      admin_utc: "%-d %b %Y %H:%M UTC"
+      admin_stamp: "%-d %b %Y %H:%M"
+  admin:
+    announcements:
+      who:
+        title: "Quiénes lo recibirán"
+        summary: "Personas que lo recibirán: %{count}"
+        first: "Se muestran los primeros %{count}."
+        empty: "Nadie coincide con estas opciones."
+        name: "Nombre"
+        login: "Usuario"
+        email: "Correo"
+        places: "Lugares de los centros"
+        signed_in: "Último inicio de sesión"
+        never: "Nunca"
+      back: "← Anuncios"
+      index:
+        title: "Anuncios"
+        new: "Nuevo anuncio"
+        limit_html: "Hasta %{limit} correos al día, quedan %{left} hoy. Cámbialo en %{settings}."
+        settings: "Configuración del sitio"
+        empty: "Aún no hay anuncios."
+        subject: "Asunto"
+        status: "Estado"
+        sent: "Enviados"
+        sent_of: "%{sent} de %{total}"
+        by: "Por"
+        date: "Fecha"
+      new:
+        title: "Nuevo anuncio"
+      edit:
+        title: "Editar anuncio"
+      form:
+        places: "Dónde"
+        places_help: "Dónde están los centros que administran las personas. Al elegir un lugar quedan fuera quienes no administran ningún centro."
+        places_filter: "Buscar un país o estado"
+        campaign: "Campaña o red"
+        campaign_help: "Personas que administran un centro que participa."
+        any_campaign: "Cualquier campaña"
+        show_who: "Ver quiénes"
+        message: "Mensaje"
+        subject: "Asunto"
+        body: "Mensaje"
+        body_help: "Escribe en cualquier idioma. Se añade un pie en inglés con un enlace para darse de baja."
+        audience: "Quién lo recibe"
+        audience_help: "Solo cuentas verificadas que no desactivaron los anuncios."
+        role: "Personas"
+        signed_in: "Inició sesión"
+        within_days: "En los últimos %{count} días"
+        any_time: "Cuando sea"
+        count_html: "Personas que lo recibirán: %{count}"
+        save: "Guardar"
+      roles:
+        all: "Todos"
+        admins: "Administradores"
+        editors: "Editores"
+      statuses:
+        draft: "Borrador"
+        scheduled: "Programado"
+        sending: "Enviando"
+        sent: "Enviado"
+        canceled: "Cancelado"
+      show:
+        scheduled_for_html: "Programado para %{time}."
+        unschedule: "Quitar programación"
+        send_later: "O enviar más tarde (%{zone})"
+        schedule: "Programar"
+        reschedule: "Cambiar hora"
+        schedule_confirm: "¿Programar este anuncio?"
+        schedule_help: "Las personas se eligen cuando empieza el envío, así que quien desactive los anuncios antes queda fuera."
+        edit: "Editar"
+        preview_email: "Ver el correo"
+        send_test: "Enviarme una prueba"
+        send_test_title: "Enviar una copia marcada [Test] a %{email}"
+        audience: "Quién lo recibe"
+        will_reach_html: "Personas que lo recibirán: %{count}"
+        send_now: "Enviar ahora"
+        send_confirm: "¿Enviar este anuncio a %{count} personas ahora?"
+        delete: "Eliminar borrador"
+        delete_confirm: "¿Eliminar este borrador?"
+        sending_help: "Los correos salen poco a poco dentro del límite diario. Un anuncio grande puede tardar más de un día."
+        cancel: "Detener envío"
+        cancel_confirm: "¿Detener el envío? Quienes aún no lo recibieron no lo recibirán."
+        sent_by: "Iniciado por %{name} el %{date}."
+        preview: "Mensaje"
+        progress:
+          pending: "%{count} en espera"
+          sent: "%{count} enviados"
+          failed: "%{count} fallidos"
+          skipped: "%{count} omitidos: desactivados o cuenta cerrada"
+          canceled: "%{count} sin enviar: detenido"
+    common:
+      administration: Administración
+      back_to_admin: "← Administración"
+      breadcrumb: Ruta de navegación
+      actions: Acciones
+      edit: Editar
+      edit_named: Editar %{name}
+      cancel: Cancelar
+      search: Buscar
+      clear: Borrar
+      no_name: "(sin nombre)"
+      type_status: Tipo / estado
+      previous: Anterior
+      next: Siguiente
+      previous_arrow: "← Anterior"
+      next_arrow: "Siguiente →"
+      page_of: Página %{page} de %{pages}
+    flash:
+      announcement_already_started: "Este anuncio ya empezó a enviarse, así que no se hizo nada más."
+      announcement_scheduled: "Programado para %{time}."
+      announcement_unscheduled: "Ya no está programado. Vuelve a ser un borrador."
+      announcement_bad_time: "Elige una hora al menos unos minutos después de ahora y dentro de un año."
+      announcement_saved: "Anuncio guardado."
+      announcement_deleted: "Anuncio eliminado."
+      announcement_test_sent: "Prueba enviada a %{email}."
+      announcement_test_failed: "No se pudo enviar el correo de prueba. Revisa la configuración de correo."
+      announcement_sending: "Envío iniciado. Los correos salen poco a poco dentro del límite de hoy."
+      announcement_canceled: "Detenido. No saldrán más correos de este anuncio."
+      announcement_locked: "Este anuncio ya se envió y no se puede cambiar."
+      suggestion_done: "%{name} marcada como hecha."
+      suggestion_new: "%{name} vuelve a nuevas."
+      suggestion_deleted: "Sugerencia de %{name} eliminada."
+      feedback_done: "Comentario marcado como hecho."
+      feedback_new: "El comentario vuelve a nuevos."
+      feedback_deleted: "Comentario eliminado."
+      backup_rate_limited: Demasiadas solicitudes de copia de seguridad. Inténtelo de nuevo en unos minutos.
+      backup_unknown_kind: Tipo de copia de seguridad desconocido.
+      backup_already_queued:
+        database: Ya hay una copia de seguridad de la base de datos en cola o en curso.
+        app: Ya hay una copia de seguridad de la carpeta de la aplicación en cola o en curso.
+      backup_queued:
+        database: Copia de seguridad de la base de datos en cola. Suele comenzar en menos de un minuto; actualice la página para ver el progreso.
+        app: Copia de seguridad de la carpeta de la aplicación en cola. Suele comenzar en menos de un minuto; actualice la página para ver el progreso.
+      colors_saved: Colores e iconos de los centros guardados.
+      colors_reset: Colores e iconos de los centros restablecidos a los valores predeterminados.
+      colors_invalid: "Los colores deben tener el formato #RRGGBB. No se guardó nada."
+      archive_online: "“%{name}” se volvió a publicar."
+      archive_deleted: "“%{name}” se eliminó definitivamente."
+      archive_trashed: "“%{name}” se movió a la papelera. Se elimina el %{date}."
+      archive_restored: "“%{name}” volvió al archivo."
+      campaign_created: Campaña creada.
+      campaign_saved: Campaña guardada.
+      campaign_deleted: Se eliminó %{name}.
+      campaign_facility_added: Se agregó %{name}.
+      campaign_facility_missing: No hay ningún centro con ese ID.
+      campaign_facility_removed: Se quitó %{name}.
+      campaign_facilities_none: "No se agregó ningún centro."
+      campaign_facilities_added:
+        one: "Se agregó %{count} centro."
+        other: "Se agregaron %{count} centros."
+      settings_saved: Configuración del sitio guardada.
+      user_self_lockout: No puede quitarse su propio acceso de administrador ni eliminar su propia cuenta.
+      user_saved: Cambios guardados para %{login}.
+      user_reset_sent: "Se envió un enlace para restablecer la contraseña a %{login} en %{email}."
+      user_reset_no_email: "%{login} no tiene correo electrónico; no se envió el enlace."
+      user_facility_not_found: No se encontró el centro.
+      user_facility_exists: "%{login} ya administra %{name}."
+      user_facility_added: "%{login} ahora puede administrar %{name}."
+      user_facility_removed: Se quitó a %{login} de %{name}.
+      user_facility_unassigned: Ese centro no estaba asignado.
+      user_created: Se creó %{login}.
+      users_deactivated:
+        one: Se desactivó %{count} cuenta.
+        other: Se desactivaron %{count} cuentas.
+    list:
+      announcements:
+        heading: "Anuncios"
+        text: "Enviar noticias de los administradores a los usuarios por correo."
+        link: "Anuncios"
+      title: Administración
+      stats:
+        heading: "Estadísticas de visitas"
+        text: "Visitantes, páginas vistas, fuentes, países y dispositivos para cualquier periodo."
+        link: "Ver estadísticas"
+      activity:
+        heading: Actividad
+        text: Cambios recientes, editores activos, centros desactualizados y lo que busca la gente.
+        link: Ver actividad
+      campaigns:
+        heading: Campañas
+        text: Agregue campañas de desastres y causas, defina su estado y elija los centros participantes.
+        link: Administrar campañas
+      users:
+        heading: Usuarios
+        text: Otorgue permisos, verifique o desactive cuentas y asigne centros.
+        link: Administrar usuarios
+      settings:
+        heading: Configuración del sitio
+        text: Anuncio, imagen del sitio, datos de contacto y de donación, y accesos rápidos del encabezado.
+        link: Editar la configuración del sitio
+      categories:
+        heading: Categorías
+        text: Administre las categorías de artículos y servicios.
+        link: Administrar categorías
+      colors:
+        heading: Colores e iconos de los centros
+        text: Elija el color de fila y el icono del mapa para cada tipo de centro.
+        link: Editar colores e iconos
+      data_quality:
+        heading: Calidad de los datos
+        text: Encuentre centros y categorías con texto basura, ubicaciones faltantes o registros desactualizados.
+        link: Revisar la calidad de los datos
+      quick_start:
+        heading: Página de Inicio rápido
+        text: Edite la lista de desastres y guías que se muestra en Inicio rápido.
+        link: Editar Inicio rápido
+      faq:
+        heading: Preguntas frecuentes
+        text: Agregue, edite y ordene las preguntas de las páginas de Ayuda y Preguntas frecuentes.
+        link: Administrar preguntas
+        sections_link: Secciones de preguntas frecuentes
+      resources:
+        heading: Recursos
+        text: Recursos comunes que los editores pueden agregar a un centro (ayuda recibida, tiendas abiertas y similares).
+        link: Administrar recursos
+      suggestions:
+        heading: "Sugerencias y comentarios"
+        text: "Organizaciones que sugieren los visitantes y comentarios que envían desde la página de contacto."
+        link: "Abrir sugerencias"
+      archive:
+        heading: Archivo
+        text: Los centros y artículos archivados no se muestran en el sitio. Vuelva a publicarlos o muévalos a la papelera.
+        link: Abrir el archivo
+      export:
+        heading: Exportación de centros
+        text: Todos los centros, incluidos los cerrados y privados, con contactos, campañas, ofertas y necesidades, en un libro de Excel.
+        link: Descargar XLSX
+      backups:
+        heading: Copias de seguridad
+        text: Descargue copias de seguridad o inicie ahora una copia de la base de datos o de la carpeta de la aplicación.
+        link: Ver copias de seguridad
+      mail:
+        heading: Correo enviado
+        text: Lea los correos que envió el sitio (capturados por el servidor de correo de prueba).
+        link: Ver correo enviado
+    admin_email:
+      subject: "Asunto:"
+      body: Cuerpo del correo
+    backups:
+      title: Copias de seguridad
+      description: Descargue una copia guardada de la base de datos o de la carpeta de la aplicación.
+      kinds:
+        database: Base de datos
+        app: Carpeta de la aplicación
+      schedule:
+        database: Todas las noches a las 02:00 UTC
+        app: Los domingos a las 03:00 UTC
+        retention_heading: Conservación
+        retention: 30 días, conservando como mínimo las 3 copias más recientes de cada tipo.
+      scheduler_never: El programador de copias de seguridad aún no ha informado. Las copias aparecerán aquí después de la primera ejecución correcta.
+      scheduler_late: "El programador de copias de seguridad no ha informado recientemente. Último registro: %{time}."
+      failed:
+        database: La última copia de seguridad de la base de datos falló. Las descargas existentes siguen disponibles; el programador volverá a intentarlo.
+        app: La última copia de seguridad de la carpeta de la aplicación falló. Las descargas existentes siguen disponibles; el programador volverá a intentarlo.
+      now:
+        heading: Hacer una copia ahora
+        text: Inicie una copia de seguridad de inmediato en lugar de esperar al horario programado. Suele comenzar en menos de un minuto. Actualice esta página para ver el progreso.
+        button:
+          database: Copiar la base de datos ahora
+          app: Copiar la carpeta de la aplicación ahora
+      requests:
+        caption: Solicitudes recientes de copia de seguridad
+        requested: Solicitada
+        by: Por
+        status: Estado
+        result: Resultado
+        failed: Falló (%{error})
+      statuses:
+        queued: En cola
+        running: En curso
+        done: Completada
+        failed: Falló
+      recent:
+        heading: Copias de seguridad recientes
+        empty: Todavía no hay copias de seguridad completadas.
+      columns:
+        backup: Copia
+        created: Creada (UTC)
+        size: Tamaño
+        download: Descarga
+      download: Descargar
+      download_label: Descargar %{name}
+    data_quality_filters:
+      state: Estado
+      state_placeholder: p. ej., MS
+      county: Condado/parroquia
+      county_placeholder: p. ej., Harrison
+      status: Situación
+      status_open: Abiertos y otros
+      status_closed: Solo cerrados
+      status_all: Todos
+      apply: Aplicar filtros
+      clear: Borrar
+    data_quality:
+      title: Calidad de los datos
+      description: Centros y categorías que probablemente necesitan limpieza. Abra una revisión para ver todas las coincidencias, filtrarlas o descargarlas como hoja de cálculo.
+      check: Revisión
+      records: Registros
+      review: Revisar
+      csv_title: Descargar %{check} como hoja de cálculo
+      show_categories: Mostrar categorías
+    data_quality_check:
+      back: "← Calidad de los datos"
+      download_csv: Descargar CSV
+      open_grid: Abrir en la tabla de centros
+      match:
+        one: "%{number} centro coincide."
+        other: "%{number} centros coinciden."
+      empty: No hay nada que revisar con estos filtros.
+      facility: Centro
+      missing: Falta
+      location: Ubicación
+      updated: Actualizado
+      pages_label: Páginas de resultados
+    facility_colors:
+      title: Colores e iconos de los centros
+      description: Las filas de las listas de centros y de disponibilidad se colorean según el tipo de centro, y cada tipo tiene un icono en los mapas y en la leyenda de colores.
+      type: Tipo de centro
+      color: Color
+      icon: Icono
+      icon_for: "Icono de %{type}"
+      default: Predeterminado
+      preview: Vista previa
+      none: ninguno
+      save: Guardar
+      reset: Restablecer todos los valores predeterminados
+      reset_confirm: "¿Restablecer el color y el icono predeterminados de todos los tipos de centro?"
+    mail:
+      title: Correo enviado
+      description: Mensajes capturados por el servidor de correo de prueba (Mailpit). No se entregan a buzones reales.
+      unavailable: El servidor de correo de prueba no está disponible en este momento. Inténtelo más tarde.
+      recent: Mensajes recientes
+      empty: Todavía no hay mensajes.
+      no_subject: "(sin asunto)"
+      to_from: Para %{to} · De %{from}
+      from: De
+      to: Para
+      date: Fecha
+      not_found: No se encontró ese mensaje.
+    campaigns:
+      back: "← Campañas"
+      index:
+        title: Campañas
+        new: Nueva campaña
+        campaign: Campaña
+        status: Estado
+        facilities: Centros
+        started: Inicio
+        pages_label: Páginas de campañas
+        activity: Última actividad
+        search_label: Buscar campañas
+        search_placeholder: Nombre de la campaña
+        status_label: Filtrar por estado
+        all: Todas
+        empty: Ninguna campaña coincide.
+      new:
+        title: Nueva campaña
+      edit:
+        eyebrow: Editar campaña
+        view_public: Ver página pública
+        facilities: Centros
+        add_label: Agregar un centro por ID
+        add_placeholder: ID del centro, p. ej., 355
+        add: Agregar
+        remove: Quitar
+        remove_confirm: "¿Quitar %{name} de esta campaña?"
+        showing_first:
+          one: Se muestra el primero (%{count}); vea la página pública para ver todos.
+          other: Se muestran los primeros %{count}; vea la página pública para ver todos.
+        delete: Eliminar campaña
+        delete_text: Elimina la campaña y su lista de centros. Los centros en sí no cambian.
+        delete_confirm: "¿Eliminar %{name}?"
+        bulk_heading: "Agregar varios centros"
+        bulk_find_label: "Busca centros por nombre, organización, ciudad o país, o pega IDs de centros"
+        bulk_find_placeholder: "p. ej., banco de alimentos kenya, o 355, 410, 512"
+        bulk_find: "Buscar"
+        bulk_none: "Ningún centro fuera de esta campaña coincide con “%{query}”."
+        bulk_found:
+          one: "Se encontró %{count} centro."
+          other: "Se encontraron %{count} centros."
+        bulk_found_first:
+          one: "Se encontraron %{count}; se muestran los primeros %{shown}. Acota la búsqueda para ver el resto."
+          other: "Se encontraron %{count}; se muestran los primeros %{shown}. Acota la búsqueda para ver el resto."
+        bulk_select_all: "Seleccionar todo"
+        bulk_add: "Agregar seleccionados"
+      form:
+        errors:
+          one: "Debe corregir %{count} problema:"
+          other: "Debe corregir %{count} problemas:"
+        name: Nombre
+        description: Descripción
+        status: Estado
+        started_on: Fecha de inicio
+        ended_on: Fecha de finalización
+        network: Red
+        network_help: Una red de organizaciones (cooperativas, grupos de ayuda mutua) en lugar de un desastre o una causa; aparece en Redes.
+        network_status_help: "Las redes siempre están en curso."
+        editors_only: Solo editores
+        editors_only_help: Oculta al público; solo la ven los editores y administradores. Para comunidades que podrían ser atacadas.
+        create: Crear campaña
+        save: Guardar campaña
+        similar:
+          one: "Ya existe una campaña con un nombre parecido:"
+          other: "Ya existen campañas con nombres parecidos:"
+        similar_help: Si es la misma, ábrala y agregue allí sus centros.
+        create_anyway: Crear de todos modos
+    suggestions:
+      index:
+        title: "Sugerencias y comentarios"
+        description: "Organizaciones que sugirieron los visitantes y comentarios que enviaron desde la página de contacto. Agregue como centros las organizaciones que correspondan y márquelas como hechas."
+        kind: "Tipo"
+        message: "Mensaje"
+        delete_feedback_confirm: "¿Eliminar este comentario?"
+        kinds:
+          organization: "Organizaciones"
+          feedback: "Comentarios"
+        filter: Mostrar
+        status:
+          new: Nuevas
+          done: Hechas
+        empty_new: No hay sugerencias nuevas.
+        empty_done: Todavía no hay ninguna marcada como hecha.
+        name: Organización
+        place: Lugar
+        details: Detalles
+        contact: Contacto
+        received: Recibida
+        new_facility: Agregar como centro
+        mark_done: Marcar como hecha
+        mark_new: Volver a nuevas
+        delete: Eliminar
+        delete_confirm: "¿Eliminar la sugerencia de %{name}?"
+        pages: Páginas
+    archive:
+      index:
+        title: Archivo
+        description: Los centros y artículos archivados no aparecen en el sitio, junto con sus necesidades y disponibilidad. Los administradores pueden verlos con "Mostrar archivados". Vuelva a publicar uno o elimínelo para moverlo a la papelera.
+        tabs: Archivo o papelera
+        tab:
+          archive: Archivo
+          trash: Papelera
+        trash_note: Todo lo que está en la papelera se elimina definitivamente %{days} días después de moverlo allí.
+        trash_no_facilities: No hay centros en la papelera.
+        trash_no_facilities_match: Ningún centro de la papelera coincide con esta búsqueda.
+        trash_no_items: No hay artículos en la papelera.
+        trash_no_items_match: Ningún artículo de la papelera coincide con esta búsqueda.
+        trashed: En la papelera
+        deletes_on: Se elimina el
+        delete: Eliminar
+        restore: Restaurar
+        delete_now: Eliminar ahora
+        search_label: Buscar en el archivo
+        search_placeholder: Nombre o ID
+        facilities: Centros
+        items: Artículos
+        no_facilities: No hay centros archivados.
+        no_facilities_match: Ningún centro archivado coincide con esta búsqueda.
+        no_items: No hay artículos archivados.
+        no_items_match: Ningún artículo archivado coincide con esta búsqueda.
+        facility: Centro
+        item: Artículo
+        country: País
+        state: Estado
+        city: Ciudad
+        needs_avail: Necesidades/disp.
+        last_updated: Última actualización
+        archived: Archivado
+        bring_online: Volver a publicar
+        confirm_delete_facility: "¿Eliminar definitivamente este centro con sus necesidades y disponibilidad? Esta acción no se puede deshacer."
+        confirm_delete_item: "¿Eliminar definitivamente este artículo con sus necesidades y disponibilidad? Esta acción no se puede deshacer."
+        facility_pages: Páginas de centros archivados
+        item_pages: Páginas de artículos archivados
+    users:
+      export:
+        sheet_name: "Usuarios"
+        title: "Usuarios"
+        subtitle: "%{count} cuentas · %{date}"
+        "yes": "Sí"
+        "no": "No"
+        login: "Usuario"
+        first_name: "Nombre"
+        last_name: "Apellido"
+        email: "Correo"
+        verified: "Verificado"
+        deactivated: "Desactivado"
+        privileges: "Permisos"
+        facilities: "Centros"
+        last_login: "Último acceso"
+        created: "Creado"
+      privilege_names:
+        priv_read: Lectura
+        priv_write: Escritura
+        priv_new_shelters: Nuevos centros
+        priv_read_sensitive: Contactos confidenciales
+        priv_admin: Administrador
+      filters:
+        verified: Verificada
+        unverified: Sin verificar
+        deleted: Eliminada
+      index:
+        title: Usuarios
+        description: Otorgue permisos, verifique o desactive cuentas y asigne los centros que administra cada persona.
+        search_label: Buscar usuarios
+        search_placeholder: Usuario, nombre o correo
+        status_label: Estado de la cuenta
+        all_accounts: Todas las cuentas
+        count:
+          one: "%{count} usuario"
+          other: "%{count} usuarios"
+        page_suffix: " · página %{page} de %{pages}"
+        empty: Ningún usuario coincide con esta búsqueda.
+        login: Usuario
+        name: Nombre
+        email: Correo
+        account: Cuenta
+        privileges: Permisos
+        facilities: Centros
+        last_login: Último acceso
+        created: Creada
+        never: Nunca
+        no_email: Sin correo
+        pages_label: Páginas de usuarios
+        new_user: Nuevo usuario
+        new_batch: Agregar evaluadores
+        export: "Descargar XLSX"
+        deactivate_matching:
+          one: Desactivar %{count} cuenta coincidente
+          other: Desactivar %{count} cuentas coincidentes
+        deactivate_confirm:
+          one: "¿Desactivar %{count} cuenta que coincide con “%{query}”? Se omiten los administradores y su propia cuenta."
+          other: "¿Desactivar %{count} cuentas que coinciden con “%{query}”? Se omiten los administradores y su propia cuenta."
+      new:
+        title: Nuevo usuario
+        description: La cuenta puede iniciar sesión de inmediato. No se envía ningún correo.
+        errors:
+          one: "Debe corregir %{count} problema:"
+          other: "Debe corregir %{count} problemas:"
+        login: Usuario
+        login_hint: De 3 a 40 letras, números o guiones bajos.
+        email: Correo
+        email_hint: Opcional.
+        firstname: Nombre
+        lastname: Apellido
+        password: Contraseña
+        password_hint: Al menos 12 caracteres. Déjela en blanco para generar una.
+        create: Crear usuario
+      new_batch:
+        title: Agregar evaluadores
+        description: Crea cuentas numeradas que pueden iniciar sesión de inmediato. No se envía ningún correo.
+        invalid: Use un prefijo de letras, números o guiones bajos y una cantidad de 1 a %{max}.
+        prefix: Prefijo del usuario
+        prefix_hint: tester crea tester01, tester02 y así sucesivamente. Se omiten los usuarios ya existentes.
+        count: Cantidad
+        name: Nombre
+        name_hint: Opcional. Por defecto, el prefijo.
+        note: Lectura y Nuevos centros permiten agregar centros y editar solo los propios.
+        create: Crear cuentas
+      created:
+        title:
+          one: Cuenta creada
+          other: "%{count} cuentas creadas"
+        description: Copie estas contraseñas ahora. No se volverán a mostrar.
+        password: Contraseña
+        download: Descargar CSV
+        sign_in: "Inicie sesión en %{url}"
+      edit:
+        page_title: Editar usuario %{login}
+        back: "← Usuarios"
+        eyebrow: Administración · Usuarios
+        last_login: Último acceso %{date}
+        never: nunca
+        profile: "Nombre y correo"
+        email_hint: "Déjelo en blanco si no tiene correo. Los cambios quedan en el historial de abajo."
+        save_profile: "Guardar nombre y correo"
+        profile_errors:
+          name: "El nombre y el apellido son obligatorios, de hasta 80 caracteres cada uno."
+          email_invalid: "Esa dirección de correo no es válida."
+          email_taken: "Otra cuenta ya usa ese correo."
+        password: Contraseña
+        reset_help: "Los administradores no pueden ver ni fijar contraseñas. Envíe un enlace para que el usuario elija la suya; se enviará a %{email}."
+        reset_no_email: "Este usuario no tiene correo electrónico, así que no se puede enviar el enlace."
+        send_reset: Enviar enlace para restablecer la contraseña
+        send_reset_confirm: "¿Enviar un enlace para restablecer la contraseña a %{email}?"
+        access: Acceso
+        privileges: Permisos
+        own_admin_locked: " (no puede quitarse su propio acceso de administrador)"
+        account: Cuenta
+        verified: Correo verificado (puede iniciar sesión)
+        deactivated: Desactivada
+        own_account_locked: " (no puede desactivar su propia cuenta)"
+        save: Guardar cambios
+        facilities: Centros que administra este usuario
+        no_facilities: No tiene centros asignados.
+        remove: Quitar
+        remove_confirm: "¿Quitar a %{login} de %{name}?"
+        add_label: Agregar un centro
+        add_placeholder: Nombre o ID del centro
+        find: Buscar
+        no_candidates: Ningún centro sin asignar coincide con “%{query}”.
+        add: Agregar
+    stats:
+      index:
+        include_staff: "Incluir visitas del equipo"
+        title: "Estadísticas de visitas"
+        description: "Quién visita el sitio público, según el registro del servidor web, leído cada pocos minutos. Se excluyen bots y solicitudes en segundo plano."
+        presets_label: "Periodo"
+        presets:
+          today: "Hoy"
+          yesterday: "Ayer"
+          7d: "Últimos 7 días"
+          28d: "Últimos 28 días"
+          90d: "Últimos 90 días"
+          this_month: "Este mes"
+          last_month: "Mes pasado"
+          12m: "Últimos 12 meses"
+        from: "Desde"
+        to: "Hasta"
+        apply: "Aplicar"
+        period: "%{from} – %{to}, comparado con %{previous_from} – %{previous_to}"
+        active_now:
+          one: "%{count} visitante en los últimos 30 minutos"
+          other: "%{count} visitantes en los últimos 30 minutos"
+        last_view: "última página vista %{time}"
+        tiles:
+          visitors: "Visitantes"
+          visits: "Visitas"
+          pageviews: "Páginas vistas"
+          pages_per_visit: "Páginas por visita"
+          avg_duration: "Duración de la visita"
+          bounce_rate: "Tasa de rebote"
+        vs_previous: "Cambio respecto al periodo anterior"
+        seconds:
+          one: "%{count} s"
+          other: "%{count} s"
+        minutes: "%{minutes} min %{seconds} s"
+        chart_daily: "Visitantes y páginas vistas por día"
+        chart_hourly: "Visitantes y páginas vistas por hora"
+        chart_label: "Gráfico de visitantes y páginas vistas"
+        point: "%{when}: %{visitors} visitantes, %{views} páginas vistas"
+        pages:
+          heading: "Páginas principales"
+          page: "Página"
+        entry_pages:
+          heading: "Páginas de entrada"
+          column: "Página"
+        referrers:
+          heading: "Fuentes"
+          column: "Sitio"
+        countries:
+          heading: "Países"
+          column: "País"
+        languages:
+          heading: "Idiomas"
+          column: "Idioma"
+        devices:
+          heading: "Dispositivos"
+          column: "Dispositivo"
+        browsers:
+          heading: "Navegadores"
+          column: "Navegador"
+        operating_systems:
+          heading: "Sistemas operativos"
+          column: "Sistema"
+        direct: "Directo o desconocido"
+        unknown: "Desconocido"
+        empty_range: "No hay visitas en este periodo."
+        not_connected: "Todavía no hay datos de visitas. Aparecen unos minutos después de conectar el registro del servidor web."
+        notes: "Un visitante es un navegador en un día, así que quien vuelve otro día cuenta de nuevo. El equipo son administradores y editores, marcados al iniciar sesión en ese navegador. Una visita termina tras 30 minutos sin ver páginas. La duración va de la primera a la última página vista y promedia las visitas de dos o más páginas; una visita de una sola página no se puede medir y cuenta como rebote. No se guardan direcciones."
+    activity:
+      index:
+        title: Actividad
+        description: Cómo se mantiene actualizado el directorio y qué busca la gente.
+        stale_note: Los centros desactualizados son registros abiertos sin actualizaciones en 90 días.
+        review_data_quality: Revisar la calidad de los datos
+        per_day:
+          heading: Actualizaciones de centros, últimos 30 días
+          label: Actualizaciones de centros por día
+          day: "%{date}: %{number} actualizaciones"
+          peak: máximo %{number} por día
+        recent:
+          heading: Cambios recientes
+          empty: Todavía no hay cambios registrados.
+          unknown_editor: Editor desconocido
+          types:
+            Shelter: Centro
+            Need: Necesidad
+            Surplus: Artículo disponible
+            Item: Artículo
+            Category: Categoría
+        editors:
+          heading: Principales editores, 30 días
+          empty: No hubo ediciones en los últimos 30 días.
+          deleted_account: Cuenta eliminada
+        searches:
+          heading: Búsquedas más frecuentes, 30 días
+          empty: Todavía no hay búsquedas registradas.
+          privacy: Solo se guardan las palabras buscadas y su número, no quién buscó.
+          sources:
+            facilities: centros
+            map: mapa
+            map_place: lugar en el mapa
+            api_facilities: centros (agente)
+            api_availability: disponibilidad (agente)
+            mcp_facilities: MCP centros
+            mcp_availability: MCP disponibilidad
+        agents:
+          heading: Solicitudes de agentes, 30 días
+          empty: Aún no hay solicitudes de agentes.
+          channels:
+            api: API
+            mcp: MCP
+          detail: "%{errors} errores · %{ms} ms en promedio"
+          rate_limited: rechazadas por exceso de solicitudes
+          clients: Clientes
+          privacy: Solo se guardan conteos por día, herramienta y nombre del cliente; ninguna dirección.
+    settings:
+      edit:
+        email:
+          legend: "Correos de anuncios"
+          daily_limit: "Correos por día"
+          daily_limit_help: "Máximo de correos de anuncios enviados en un día. El plan gratuito de Mailjet permite 200 al día para todo, incluido el restablecimiento de contraseñas. 0 pausa el envío."
+        title: Configuración del sitio
+        description: Imagen del sitio, datos de contacto y de donación, accesos rápidos del encabezado y el anuncio para todo el sitio.
+        errors:
+          one: "Debe corregir %{count} problema antes de guardar:"
+          other: "Debe corregir %{count} problemas antes de guardar:"
+        save: Guardar configuración
+        banner:
+          legend: Anuncio
+          help: Se muestra debajo del encabezado en todas las páginas mientras esté activado y dentro del período opcional. Los visitantes pueden cerrarlo; si cambia el mensaje, se vuelve a mostrar.
+          enabled: Mostrar el anuncio
+          message: Mensaje
+          message_help: Texto sin formato, hasta 280 caracteres.
+          severity: Importancia
+          severity_info: Aviso (azul)
+          severity_warning: Importante (ámbar)
+          severity_urgent: Urgente (rojo)
+          link_text: Texto del enlace
+          link_text_placeholder: Más información
+          link_url: Dirección del enlace
+          starts_at: Inicio (UTC, opcional)
+          ends_at: Fin (UTC, opcional)
+        branding:
+          legend: Imagen del sitio
+          site_name: Nombre del encabezado
+          site_tagline: Lema del encabezado
+          site_tagline_es: Lema del encabezado en español
+          site_tagline_fr: Lema del encabezado en francés
+          site_tagline_pt: Lema del encabezado en portugués de Brasil
+          site_title: Título del sitio
+          site_title_help: Se usa en el título de las pestañas del navegador y en el pie de página.
+        stats:
+          legend: Estadísticas de visitas
+          staff_ips: Direcciones del equipo
+          staff_ips_help: "Las visitas desde estas direcciones IP cuentan como del equipo, igual que administradores y editores con sesión, así que las estadísticas pueden dejarlas fuera. Una por línea; también sirve un rango como 203.0.113.0/24. Su dirección ahora: %{ip}"
+        theme:
+          legend: "Tema"
+          help: "Colores, tipos de letra y esquinas del sitio web y de los correos de cuenta. Al elegir un tema del sitio web se ve en esta página; guarde para aplicarlo a todos."
+          website: "Tema del sitio web"
+          email: "Tema de los correos"
+          preview_email: "Ver correo de ejemplo"
+        agents:
+          legend: Acceso de agentes (MCP)
+          help: "Los asistentes de IA y otros agentes pueden buscar en el directorio con el servidor MCP en %{url}. Las llamadas tienen límites por dirección y en total; Actividad muestra cómo se usa."
+          mcp_enabled: Servidor MCP público activado
+        quick_links:
+          legend: Enlaces de “Buscar apoyo”
+          label: Enlaces
+          help: Uno por línea con el formato “Etiqueta | término de búsqueda de categoría”, por ejemplo “Comidas | Meals”. Cada enlace muestra los artículos disponibles en las categorías que contienen el término; “type:” y un tipo de centro, por ejemplo “Salud | type:Medical Facility”, muestra los centros de ese tipo. Hasta 12.
+        about:
+          legend: "Página Acerca de"
+          help: "El nombre y el teléfono al final de la página Acerca de. Déjalos en blanco para ocultarlos."
+          name: "Nombre"
+          phone: "Teléfono"
+        contact:
+          legend: Página de contacto
+          general_name: "Consultas generales: nombre"
+          general_email: "Consultas generales: correo"
+          general_phone: "Consultas generales: teléfono"
+          support_name: "Soporte técnico: nombre"
+          support_email: "Soporte técnico: correo"
+        donate:
+          legend: Página de donaciones
+          payee: Emitir cheques a nombre de
+          email: Correo para donaciones
+          url: Página de donación en línea (opcional)
+          address: Dirección postal para cheques
+          address_help: Una línea por cada línea de la dirección. Déjela en blanco para ocultar los datos de cheques.
+  activity_report:
+    tiles:
+      facilities: Centros
+      open_facilities: Centros abiertos
+      updated_7_days: Centros actualizados (7 días)
+      updated_30_days: Centros actualizados (30 días)
+      stale_open: Abiertos pero sin actualizar en 90 días
+      conditions_changed_7_days: Necesidades/disponibilidad modificadas (7 días)
+      new_accounts_30_days: Cuentas nuevas (30 días)
+      active_editors_30_days: Editores activos (30 días)
+  data_quality_report:
+    checks:
+      needs_attention:
+        title: Requieren atención
+        description: Centros a los que les faltan %{threshold} o más datos importantes, empezando por los peores.
+      missing_address:
+        title: Falta la dirección
+        description: Un lugar que la gente puede visitar no tiene dirección, así que no se puede encontrar ni ubicar con precisión en el mapa.
+        missing: dirección
+      missing_town_or_state:
+        title: Falta la ciudad, el estado o el país
+        description: La ciudad o el país están en blanco, o un lugar visitable de EE. UU. no tiene estado, así que el centro no aparece en las búsquedas por ubicación.
+        missing: ciudad, estado o país
+      missing_zip:
+        title: Falta el código postal
+        description: Un centro visitable de EE. UU. no tiene código postal.
+        missing: código postal
+      bad_us_zip:
+        title: "Código postal de EE. UU. sin 5 dígitos"
+        description: "El código postal de un centro en EE. UU. no tiene 5 dígitos ni el formato ZIP+4 (12345-6789), así que puede estar mal escrito."
+        missing: "código postal"
+      no_contact:
+        title: Sin forma de contacto
+        description: No hay teléfono, correo, sitio web ni contacto para clientes que se pueda usar.
+        missing: datos de contacto
+      junk_phone:
+        title: Teléfono sin un número utilizable
+        description: El teléfono principal está completado pero tiene menos de 7 dígitos o contiene un enlace o un correo (por ejemplo, "SCROLL DOWN" o un sitio web).
+        missing: teléfono utilizable
+      unknown_type:
+        title: Tipo de centro desconocido
+        description: El tipo es "Desconocido", así que el centro no se puede filtrar por tipo.
+        missing: tipo de centro
+      unknown_status:
+        title: Estado desconocido
+        description: El estado es "Desconocido", así que los visitantes no saben si está abierto.
+        missing: estado
+      no_coordinates:
+        title: Sin ubicación en el mapa
+        description: Sin coordenadas; el centro no aparece en el mapa.
+        missing: ubicación en el mapa
+      odd_name:
+        title: Nombres que empiezan con puntuación o "00"
+        description: Suelen ser notas o marcadores escritos como nombre del centro para que aparezcan primero.
+      stale:
+        title: Sin actualizar en 3 años
+        description: Los registros que no se tocan desde hace años pueden describir servicios cerrados o que cambiaron.
+      odd_category:
+        title: Nombres de categoría que empiezan con un dígito, "*" o "Z -"
+        description: Prefijos usados para forzar el orden; considere usar nombres más claros.
+  themes:
+    relief:
+      name: "Verde ayuda"
+      description: "El aspecto original: verde oscuro con un toque morado."
+    ocean:
+      name: "Océano"
+      description: "Azul con un toque naranja y títulos con serifa."
+    contrast:
+      name: "Alto contraste"
+      description: "Texto y líneas más oscuros y esquinas rectas, para baja visión y mucha luz."

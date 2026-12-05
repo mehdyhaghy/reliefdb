@@ -1,0 +1,191 @@
+x-logging: &bounded-logging
+  driver: local
+  options:
+    max-size: "20m"
+    max-file: "10"
+
+x-web-app: &web-app
+  logging: *bounded-logging
+  image: reliefdb-web:latest
+  expose:
+    - "3000"
+  environment:
+    RAILS_ENV: production
+    BACKUP_DIRECTORY: /backups
+    PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
+    SITE_HOST_ALIASES: ${SITE_HOST_ALIASES:-}
+    GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
+    GTM_CONTAINER_ID: ${GTM_CONTAINER_ID:-}
+    WEBMCP_ORIGIN_TRIAL_TOKEN: ${WEBMCP_ORIGIN_TRIAL_TOKEN:-}
+    LEGACY_SECRET_KEY_BASE: ${LEGACY_SECRET_KEY_BASE:-}
+    LEGACY_SHA1_PEPPER: ${LEGACY_SHA1_PEPPER:-change-me}
+    SMTP_ADDRESS: ${SMTP_ADDRESS:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    MAILPIT_API_URL: ${MAILPIT_API_URL:-http://mailpit:8025}
+    SMTP_USERNAME: ${SMTP_USERNAME:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+    MAIL_FROM: ${MAIL_FROM:-}
+    MAILJET_EVENTS_SECRET: ${MAILJET_EVENTS_SECRET:-}
+    RAILS_MASTER_KEY_FILE: /run/secrets/rails_master_key
+    DATABASE_URL: postgresql://relief_user:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/relief_production
+    REDIS_URL: redis://:${VALKEY_PASSWORD:?Set VALKEY_PASSWORD}@valkey:6379/0
+  volumes:
+    - app_storage:/rails/storage
+    - backup_data:/backups:ro
+    # Pingap's access log, read every few minutes for Admin › Visitor stats (VisitorLogIngest).
+    - pingap_logs:/pingap-logs:ro
+  depends_on:
+    db:
+      condition: service_healthy
+    valkey:
+      condition: service_healthy
+  secrets:
+    - rails_master_key
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://localhost:3000/up >/dev/null"]
+    interval: 30s
+    timeout: 5s
+    start_period: 60s
+    # Checks every 2 seconds while starting, so a deploy moves on as soon as the app is up.
+    start_interval: 2s
+    retries: 5
+
+services:
+  web:
+    <<: *web-app
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    # Fixed address: Pingap sends traffic to web and web_standby by IP and skips whichever
+    # fails its health check.
+    networks:
+      default:
+        ipv4_address: 172.30.0.10
+    restart: unless-stopped
+
+  # Runs only during deploys (deploy/roll_web.sh): it serves visitors on the new image while
+  # web is recreated, so nobody sees an error page. Same image and settings as web.
+  web_standby:
+    <<: *web-app
+    # The image web just built; never pulled from a registry.
+    pull_policy: never
+    profiles: ["standby"]
+    restart: "no"
+    networks:
+      default:
+        ipv4_address: 172.30.0.11
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/up >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      # Checks every 2 seconds while starting, so a deploy moves on as soon as the app is up.
+      start_interval: 2s
+      retries: 5
+
+  db:
+    logging: *bounded-logging
+    image: postgres:19.0
+    environment:
+      POSTGRES_DB: relief_production
+      POSTGRES_USER: relief_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres19_data:/var/lib/postgresql
+      - ./backup:/backup
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relief_user -d relief_production"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backups:
+    logging: *bounded-logging
+    build:
+      context: ./backups
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: relief_production
+      POSTGRES_USER: relief_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - ..:/source:ro
+      - app_storage:/app-storage:ro
+      - backup_data:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  valkey:
+    logging: *bounded-logging
+    image: valkey/valkey:9.2.1-alpine
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:?Set VALKEY_PASSWORD}
+    volumes:
+      - valkey_data:/data
+    restart: unless-stopped
+    command: ["sh", "-c", "exec valkey-server --appendonly yes --requirepass \"$$VALKEY_PASSWORD\""]
+    healthcheck:
+      test: ["CMD-SHELL", "VALKEYCLI_AUTH=\"$$VALKEY_PASSWORD\" valkey-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Test mail server: catches all outgoing mail (SMTP on the private network only).
+  # Web inbox is bound to the host loopback; open it through an SSH tunnel.
+  mailpit:
+    logging: *bounded-logging
+    image: axllent/mailpit:v1.34.1
+    expose:
+      - "1025"
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "1000"
+    volumes:
+      - mailpit_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  pingap:
+    logging: *bounded-logging
+    image: vicanso/pingap:0.17.0
+    command: ["pingap", "--conf", "/opt/pingap/production.toml", "--autoreload"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./pingap/production.toml:/opt/pingap/production.toml:ro
+      - ./ssl:/opt/pingap/tls:ro
+      # HTTPS access log, one file a day kept 30 days; read by web for Admin › Visitor stats.
+      - pingap_logs:/var/log/pingap
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+secrets:
+  rails_master_key:
+    file: ./secrets/master.key
+
+volumes:
+  mailpit_data:
+  pingap_logs:
+  postgres19_data:
+  valkey_data:
+  app_storage:
+  backup_data:

@@ -1,0 +1,44 @@
+# Development Dockerfile for ReliefDB
+FROM ruby:4.0.10-slim
+
+# Install system dependencies
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+    build-essential \
+    curl \
+    git \
+    libjemalloc2 \
+    libpq-dev \
+    pkg-config \
+    postgresql-client \
+    xz-utils && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Typst (Apache-2.0) renders PDF exports; keep in sync with Dockerfile.
+ARG TYPST_VERSION=0.15.1
+ARG TARGETARCH
+RUN case "$TARGETARCH" in \
+      arm64) arch=aarch64; sum=5aa8d74a3d906e60ea12a66ac2f37f8eef1b14cbad7182a745e393a10c23dcee ;; \
+      *) arch=x86_64; sum=a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c ;; \
+    esac && \
+    curl -fsSL -o /tmp/typst.tar.xz "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${arch}-unknown-linux-musl.tar.xz" && \
+    echo "${sum}  /tmp/typst.tar.xz" | sha256sum -c - && \
+    tar -xJf /tmp/typst.tar.xz -C /tmp && \
+    install -m 755 "/tmp/typst-${arch}-unknown-linux-musl/typst" /usr/local/bin/typst && \
+    rm -rf /tmp/typst*
+
+# Set development environment
+ENV RAILS_ENV=development \
+    BUNDLE_PATH=/usr/local/bundle
+
+# Create app directory
+WORKDIR /rails
+
+# Install gems (the source is bind-mounted by docker-compose.yml)
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+EXPOSE 3000
+
+# docker-compose.yml runs the same startup; this default supports `docker run`.
+CMD ["bash", "-c", "rm -f tmp/pids/server.pid && bundle install && bundle exec rails db:prepare && exec bundle exec rails server -b 0.0.0.0 -p 3000"]

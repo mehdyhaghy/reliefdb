@@ -1,0 +1,8 @@
+first_faq_category:
+  id: 1
+  name: General
+  position: 1
+another_faq_category:
+  id: 2
+  name: General Two
+  position: 1

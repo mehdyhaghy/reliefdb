@@ -1,0 +1,34 @@
+first_condition:
+  id: 1
+  shelter_id: 1
+  item_id: 1
+  urgency: 1
+  qty_needed: 10
+  surplus_individual: 20
+  updated_at: 2026-09-14 12:00:00
+another_condition:
+  id: 2
+  shelter_id: 1
+  item_id: 1
+  urgency: 1
+  qty_needed: 10
+  surplus_individual: 20
+  updated_at: 2026-09-14 12:00:00
+first_need:
+  id: 3
+  shelter_id: 1
+  item_id: 1
+  urgency: 1
+  qty_needed: 10
+  surplus_individual: 20
+  updated_at: 2026-09-14 12:00:00
+  type: Need
+first_surplus:
+  id: 4
+  shelter_id: 1
+  item_id: 1
+  urgency: 1
+  qty_needed: 10
+  surplus_individual: 20
+  updated_at: 2026-09-14 12:00:00
+  type: Surplus

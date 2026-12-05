@@ -1,0 +1,15 @@
+fr:
+  exports:
+    count:
+      facility:
+        one: "%{count} établissement"
+        other: "%{count} établissements"
+      entry:
+        one: "%{count} entrée"
+        other: "%{count} entrées"
+    first_rows: "%{limit} premiers sur %{total} (affinez les filtres pour voir le reste)"
+    exported_on: "exporté le %{date}"
+  user_ui_errors:
+    prohibited:
+      one: "%{count} erreur a empêché l’enregistrement de cet utilisateur :"
+      other: "%{count} erreurs ont empêché l’enregistrement de cet utilisateur :"

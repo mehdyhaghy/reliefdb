@@ -1,0 +1,862 @@
+pt-BR:
+  time:
+    formats:
+      admin_utc: "%-d %b %Y %H:%M UTC"
+      admin_stamp: "%-d %b %Y %H:%M"
+  admin:
+    announcements:
+      who:
+        title: "Quem vai receber"
+        summary: "Pessoas que vão receber: %{count}"
+        first: "Mostrando os primeiros %{count}."
+        empty: "Ninguém corresponde a estas escolhas."
+        name: "Nome"
+        login: "Login"
+        email: "E-mail"
+        places: "Lugares dos estabelecimentos"
+        signed_in: "Último acesso"
+        never: "Nunca"
+      back: "← Anúncios"
+      index:
+        title: "Anúncios"
+        new: "Novo anúncio"
+        limit_html: "Até %{limit} e-mails por dia, restam %{left} hoje. Altere em %{settings}."
+        settings: "Configurações do site"
+        empty: "Nenhum anúncio ainda."
+        subject: "Assunto"
+        status: "Status"
+        sent: "Enviados"
+        sent_of: "%{sent} de %{total}"
+        by: "Por"
+        date: "Data"
+      new:
+        title: "Novo anúncio"
+      edit:
+        title: "Editar anúncio"
+      form:
+        places: "Onde"
+        places_help: "Onde ficam os estabelecimentos que as pessoas administram. Escolher um lugar deixa de fora quem não administra nenhum."
+        places_filter: "Buscar um país ou estado"
+        campaign: "Campanha ou rede"
+        campaign_help: "Pessoas que administram um estabelecimento participante."
+        any_campaign: "Qualquer campanha"
+        show_who: "Ver quem"
+        message: "Mensagem"
+        subject: "Assunto"
+        body: "Mensagem"
+        body_help: "Escreva em qualquer idioma. Um rodapé em inglês com um link para cancelar a inscrição é adicionado."
+        audience: "Quem recebe"
+        audience_help: "Somente contas verificadas que não desativaram os anúncios."
+        role: "Pessoas"
+        signed_in: "Entrou"
+        within_days: "Nos últimos %{count} dias"
+        any_time: "A qualquer momento"
+        count_html: "Pessoas que vão receber: %{count}"
+        save: "Salvar"
+      roles:
+        all: "Todos"
+        admins: "Administradores"
+        editors: "Editores"
+      statuses:
+        draft: "Rascunho"
+        scheduled: "Agendado"
+        sending: "Enviando"
+        sent: "Enviado"
+        canceled: "Cancelado"
+      show:
+        scheduled_for_html: "Agendado para %{time}."
+        unschedule: "Cancelar agendamento"
+        send_later: "Ou enviar depois (%{zone})"
+        schedule: "Agendar"
+        reschedule: "Mudar horário"
+        schedule_confirm: "Agendar este anúncio?"
+        schedule_help: "As pessoas são escolhidas quando o envio começa, então quem desativar os anúncios antes fica de fora."
+        edit: "Editar"
+        preview_email: "Ver o e-mail"
+        send_test: "Enviar teste para mim"
+        send_test_title: "Enviar uma cópia marcada [Test] para %{email}"
+        audience: "Quem recebe"
+        will_reach_html: "Pessoas que vão receber: %{count}"
+        send_now: "Enviar agora"
+        send_confirm: "Enviar este anúncio para %{count} pessoas agora?"
+        delete: "Excluir rascunho"
+        delete_confirm: "Excluir este rascunho?"
+        sending_help: "Os e-mails saem aos poucos dentro do limite diário. Um anúncio grande pode levar mais de um dia."
+        cancel: "Parar envio"
+        cancel_confirm: "Parar o envio? Quem ainda não recebeu não vai receber."
+        sent_by: "Iniciado por %{name} em %{date}."
+        preview: "Mensagem"
+        progress:
+          pending: "%{count} aguardando"
+          sent: "%{count} enviados"
+          failed: "%{count} com falha"
+          skipped: "%{count} ignorados: desativados ou conta encerrada"
+          canceled: "%{count} não enviados: interrompido"
+    common:
+      administration: Administração
+      back_to_admin: "← Administração"
+      breadcrumb: Trilha de navegação
+      actions: Ações
+      edit: Editar
+      edit_named: Editar %{name}
+      cancel: Cancelar
+      search: Buscar
+      clear: Limpar
+      no_name: "(sem nome)"
+      type_status: Tipo / status
+      previous: Anterior
+      next: Próxima
+      previous_arrow: "← Anterior"
+      next_arrow: "Próxima →"
+      page_of: Página %{page} de %{pages}
+    flash:
+      announcement_already_started: "Este anúncio já começou a ser enviado, então nada mais foi feito."
+      announcement_scheduled: "Agendado para %{time}."
+      announcement_unscheduled: "Não está mais agendado. Voltou a ser rascunho."
+      announcement_bad_time: "Escolha um horário daqui a pelo menos alguns minutos e dentro de um ano."
+      announcement_saved: "Anúncio salvo."
+      announcement_deleted: "Anúncio excluído."
+      announcement_test_sent: "Teste enviado para %{email}."
+      announcement_test_failed: "Não foi possível enviar o e-mail de teste. Verifique as configurações de e-mail."
+      announcement_sending: "Envio iniciado. Os e-mails saem aos poucos dentro do limite de hoje."
+      announcement_canceled: "Interrompido. Nenhum outro e-mail será enviado para este anúncio."
+      announcement_locked: "Este anúncio já foi enviado e não pode ser alterado."
+      suggestion_done: "%{name} marcada como concluída."
+      suggestion_new: "%{name} voltou para novas."
+      suggestion_deleted: "Sugestão de %{name} excluída."
+      feedback_done: "Comentário marcado como concluído."
+      feedback_new: "Comentário voltou para novos."
+      feedback_deleted: "Comentário excluído."
+      backup_rate_limited: Muitos pedidos de backup. Tente de novo em alguns minutos.
+      backup_unknown_kind: Tipo de backup desconhecido.
+      backup_already_queued:
+        database: Já há um backup do banco de dados na fila ou em andamento.
+        app: Já há um backup da pasta do app na fila ou em andamento.
+      backup_queued:
+        database: Backup do banco de dados na fila. Costuma começar em até um minuto; atualize para ver o andamento.
+        app: Backup da pasta do app na fila. Costuma começar em até um minuto; atualize para ver o andamento.
+      colors_saved: Cores e ícones dos estabelecimentos salvos.
+      colors_reset: Cores e ícones dos estabelecimentos restaurados ao padrão.
+      colors_invalid: "As cores devem estar no formato #RRGGBB. Nada foi salvo."
+      archive_online: "“%{name}” está online de novo."
+      archive_deleted: "“%{name}” excluído permanentemente."
+      archive_trashed: "“%{name}” movido para a lixeira. Será excluído em %{date}."
+      archive_restored: "“%{name}” voltou para o arquivo."
+      campaign_created: Campanha criada.
+      campaign_saved: Campanha salva.
+      campaign_deleted: "%{name} excluída."
+      campaign_facility_added: "%{name} adicionado."
+      campaign_facility_missing: Nenhum estabelecimento com esse ID.
+      campaign_facility_removed: "%{name} removido."
+      campaign_facilities_none: "Nenhum estabelecimento adicionado."
+      campaign_facilities_added:
+        one: "%{count} estabelecimento adicionado."
+        other: "%{count} estabelecimentos adicionados."
+      settings_saved: Configurações do site salvas.
+      user_self_lockout: Você não pode remover seu próprio acesso de admin nem excluir sua própria conta.
+      user_saved: Alterações de %{login} salvas.
+      user_reset_sent: "Link de redefinição de senha enviado para %{login} em %{email}."
+      user_reset_no_email: "%{login} não tem e-mail, então nenhum link de redefinição foi enviado."
+      user_facility_not_found: Estabelecimento não encontrado.
+      user_facility_exists: "%{login} já gerencia %{name}."
+      user_facility_added: "%{login} agora pode gerenciar %{name}."
+      user_facility_removed: "%{name} removido de %{login}."
+      user_facility_unassigned: Esse estabelecimento não estava atribuído.
+      user_created: "%{login} criado."
+      users_deactivated:
+        one: "%{count} conta desativada."
+        other: "%{count} contas desativadas."
+    list:
+      announcements:
+        heading: "Anúncios"
+        text: "Enviar por e-mail notícias dos administradores aos usuários."
+        link: "Anúncios"
+      title: Administração
+      stats:
+        heading: "Estatísticas de visitantes"
+        text: "Visitantes, visualizações de página, origens, países e dispositivos em qualquer período."
+        link: "Ver estatísticas de visitantes"
+      activity:
+        heading: Atividade
+        text: Alterações recentes, editores ativos, estabelecimentos desatualizados e o que as pessoas buscam.
+        link: Ver atividade
+      campaigns:
+        heading: Campanhas
+        text: Adicione campanhas de desastres e causas, defina o status e escolha os estabelecimentos participantes.
+        link: Gerenciar campanhas
+      users:
+        heading: Usuários
+        text: Conceda permissões, verifique ou desative contas e atribua estabelecimentos.
+        link: Gerenciar usuários
+      settings:
+        heading: Configurações do site
+        text: Aviso no topo, marca, dados de contato e de doação, e links rápidos do cabeçalho.
+        link: Editar configurações do site
+      categories:
+        heading: Categorias
+        text: Gerencie as categorias usadas para itens e serviços.
+        link: Gerenciar categorias
+      colors:
+        heading: Cores e ícones dos estabelecimentos
+        text: Escolha a cor da linha e o ícone do mapa para cada tipo de estabelecimento.
+        link: Editar cores e ícones
+      data_quality:
+        heading: Qualidade dos dados
+        text: Encontre estabelecimentos e categorias com texto inválido, sem localização ou com registros desatualizados.
+        link: Revisar qualidade dos dados
+      quick_start:
+        heading: Página de início rápido
+        text: Edite a lista de desastres e guias mostrada no Início rápido.
+        link: Editar Início rápido
+      faq:
+        heading: Perguntas frequentes
+        text: Adicione, edite e ordene as perguntas mostradas nas páginas de Ajuda e Perguntas frequentes.
+        link: Gerenciar perguntas
+        sections_link: Seções das perguntas frequentes
+      resources:
+        heading: Recursos
+        text: Recursos comuns que editores podem adicionar a um estabelecimento (ajuda recebida, lojas abertas e afins).
+        link: Gerenciar recursos
+      suggestions:
+        heading: "Sugestões e comentários"
+        text: "Organizações sugeridas por visitantes e comentários enviados pela página de Contato."
+        link: "Abrir sugestões"
+      archive:
+        heading: Arquivo
+        text: Estabelecimentos e itens arquivados ficam ocultos no site. Coloque-os online de novo ou mova-os para a lixeira.
+        link: Abrir arquivo
+      export:
+        heading: Exportar estabelecimentos
+        text: Todos os estabelecimentos, inclusive fechados e privados, com contatos, campanhas, ofertas e necessidades, em uma planilha do Excel.
+        link: Baixar XLSX
+      backups:
+        heading: Backups
+        text: Baixe backups ou inicie agora um backup do banco de dados ou da pasta do app.
+        link: Ver backups
+      mail:
+        heading: E-mails enviados
+        text: Leia os e-mails que o site enviou (capturados pelo servidor de e-mail de teste).
+        link: Ver e-mails enviados
+    admin_email:
+      subject: "Assunto:"
+      body: Corpo do e-mail
+    backups:
+      title: Backups
+      description: Baixe uma cópia salva do banco de dados ou da pasta do app.
+      kinds:
+        database: Banco de dados
+        app: Pasta do app
+      schedule:
+        database: Todas as noites às 02:00 UTC
+        app: Aos domingos às 03:00 UTC
+        retention_heading: Retenção
+        retention: 30 dias, mantendo pelo menos os 3 backups mais recentes de cada tipo.
+      scheduler_never: O agendador de backups ainda não deu sinal. Os backups aparecerão aqui após a primeira execução bem-sucedida.
+      scheduler_late: "O agendador de backups não deu sinal recentemente. Último contato: %{time}."
+      failed:
+        database: O último backup do banco de dados falhou. Os downloads existentes continuam disponíveis; o agendador vai tentar de novo.
+        app: O último backup da pasta do app falhou. Os downloads existentes continuam disponíveis; o agendador vai tentar de novo.
+      now:
+        heading: Fazer backup agora
+        text: Inicie um backup agora em vez de esperar o agendamento. Costuma começar em até um minuto. Atualize esta página para ver o andamento.
+        button:
+          database: Fazer backup do banco de dados agora
+          app: Fazer backup da pasta do app agora
+      requests:
+        caption: Pedidos de backup recentes
+        requested: Pedido em
+        by: Por
+        status: Status
+        result: Resultado
+        failed: Falhou (%{error})
+      statuses:
+        queued: Na fila
+        running: Em andamento
+        done: Concluído
+        failed: Falhou
+      recent:
+        heading: Backups recentes
+        empty: Nenhum backup concluído ainda.
+      columns:
+        backup: Backup
+        created: Criado (UTC)
+        size: Tamanho
+        download: Download
+      download: Baixar
+      download_label: Baixar %{name}
+    data_quality_filters:
+      state: Estado
+      state_placeholder: ex. MS
+      county: Condado/Paróquia
+      county_placeholder: ex. Harrison
+      status: Status
+      status_open: Abertos e outros
+      status_closed: Só fechados
+      status_all: Todos
+      apply: Aplicar filtros
+      clear: Limpar
+    data_quality:
+      title: Qualidade dos dados
+      description: Estabelecimentos e categorias que provavelmente precisam de limpeza. Abra uma verificação para revisar cada resultado, filtrar ou baixar como planilha.
+      check: Verificação
+      records: Registros
+      review: Revisar
+      csv_title: Baixar %{check} como planilha
+      show_categories: Mostrar categorias
+    data_quality_check:
+      back: "← Qualidade dos dados"
+      download_csv: Baixar CSV
+      open_grid: Abrir na grade de estabelecimentos
+      match:
+        one: "%{number} estabelecimento encontrado."
+        other: "%{number} estabelecimentos encontrados."
+      empty: Nada para revisar com esses filtros.
+      facility: Estabelecimento
+      missing: Falta
+      location: Localização
+      updated: Atualizado
+      pages_label: Páginas de resultados
+    facility_colors:
+      title: Cores e ícones dos estabelecimentos
+      description: As linhas nas listas de estabelecimentos e disponibilidade são coloridas por tipo de estabelecimento, e cada tipo tem um ícone nos mapas e na legenda de cores.
+      type: Tipo de estabelecimento
+      color: Cor
+      icon: Ícone
+      icon_for: "Ícone de %{type}"
+      default: Padrão
+      preview: Prévia
+      none: nenhum
+      save: Salvar
+      reset: Restaurar tudo ao padrão
+      reset_confirm: Restaurar a cor e o ícone padrão de todos os tipos de estabelecimento?
+    mail:
+      title: E-mails enviados
+      description: Mensagens capturadas pelo servidor de e-mail de teste (Mailpit). Elas não são entregues a caixas de entrada reais.
+      unavailable: O servidor de e-mail de teste não está acessível agora. Tente mais tarde.
+      recent: Mensagens recentes
+      empty: Nenhuma mensagem ainda.
+      no_subject: "(sem assunto)"
+      to_from: Para %{to} · De %{from}
+      from: De
+      to: Para
+      date: Data
+      not_found: Essa mensagem não foi encontrada.
+    campaigns:
+      back: "← Campanhas"
+      index:
+        title: Campanhas
+        new: Nova campanha
+        campaign: Campanha
+        status: Status
+        facilities: Estabelecimentos
+        started: Início
+        pages_label: Páginas de campanhas
+        activity: Última atividade
+        search_label: Buscar campanhas
+        search_placeholder: Nome da campanha
+        status_label: Filtrar por status
+        all: Todas
+        empty: Nenhuma campanha encontrada.
+      new:
+        title: Nova campanha
+      edit:
+        eyebrow: Editar campanha
+        view_public: Ver página pública
+        facilities: Estabelecimentos
+        add_label: Adicionar um estabelecimento pelo ID
+        add_placeholder: ID do estabelecimento, ex. 355
+        add: Adicionar
+        remove: Remover
+        remove_confirm: Remover %{name} desta campanha?
+        showing_first:
+          one: Mostrando os primeiros %{count}; veja a página pública para todos.
+          other: Mostrando os primeiros %{count}; veja a página pública para todos.
+        delete: Excluir campanha
+        delete_text: Exclui a campanha e sua lista de estabelecimentos. Os estabelecimentos em si não são alterados.
+        delete_confirm: Excluir %{name}?
+        bulk_heading: "Adicionar vários estabelecimentos"
+        bulk_find_label: "Busque estabelecimentos por nome, organização, cidade ou país, ou cole IDs de estabelecimentos"
+        bulk_find_placeholder: "ex. banco de alimentos kenya, ou 355, 410, 512"
+        bulk_find: "Buscar"
+        bulk_none: "Nenhum estabelecimento fora desta campanha corresponde a “%{query}”."
+        bulk_found:
+          one: "%{count} estabelecimento encontrado."
+          other: "%{count} estabelecimentos encontrados."
+        bulk_found_first:
+          one: "%{count} encontrados; mostrando os primeiros %{shown}. Refine a busca para ver o restante."
+          other: "%{count} encontrados; mostrando os primeiros %{shown}. Refine a busca para ver o restante."
+        bulk_select_all: "Selecionar tudo"
+        bulk_add: "Adicionar selecionados"
+      form:
+        errors:
+          one: "%{count} problema precisa ser corrigido:"
+          other: "%{count} problemas precisam ser corrigidos:"
+        name: Nome
+        description: Descrição
+        status: Status
+        started_on: Data de início
+        ended_on: Data de término
+        network: Rede
+        network_help: Uma rede de organizações (cooperativas, grupos de ajuda mútua) em vez de um desastre ou causa; aparece em Redes.
+        network_status_help: "Redes estão sempre em andamento."
+        editors_only: Só editores
+        editors_only_help: Oculta do público; só editores e admins veem. Para comunidades que podem ser alvo de ataques.
+        create: Criar campanha
+        save: Salvar campanha
+        similar:
+          one: "Já existe uma campanha com nome parecido:"
+          other: "Já existem campanhas com nomes parecidos:"
+        similar_help: Se for a mesma, abra-a e adicione seus estabelecimentos lá.
+        create_anyway: Criar mesmo assim
+    suggestions:
+      index:
+        title: "Sugestões e comentários"
+        description: "Organizações sugeridas por visitantes e comentários enviados pela página de Contato. Adicione como estabelecimentos as organizações adequadas e depois marque-as como concluídas."
+        kind: "Tipo"
+        message: "Mensagem"
+        delete_feedback_confirm: "Excluir este comentário?"
+        kinds:
+          organization: "Organizações"
+          feedback: "Comentários"
+        filter: Mostrar
+        status:
+          new: Novas
+          done: Concluídas
+        empty_new: Nenhuma sugestão nova.
+        empty_done: Nada marcado como concluído ainda.
+        name: Organização
+        place: Local
+        details: Detalhes
+        contact: Contato
+        received: Recebida
+        new_facility: Adicionar como estabelecimento
+        mark_done: Marcar como concluída
+        mark_new: Mover para novas
+        delete: Excluir
+        delete_confirm: "Excluir a sugestão de %{name}?"
+        pages: Páginas
+    archive:
+      index:
+        title: Arquivo
+        description: Estabelecimentos e itens arquivados ficam ocultos no site, junto com suas necessidades e disponibilidade. Admins podem listá-los com "Mostrar arquivados". Coloque um online de novo ou exclua-o para movê-lo para a lixeira.
+        tabs: Arquivo ou lixeira
+        tab:
+          archive: Arquivo
+          trash: Lixeira
+        trash_note: Cada um é excluído de vez %{days} dias depois de ir para a lixeira.
+        trash_no_facilities: Nenhum estabelecimento na lixeira.
+        trash_no_facilities_match: Nenhum estabelecimento na lixeira corresponde a esta busca.
+        trash_no_items: Nenhum item na lixeira.
+        trash_no_items_match: Nenhum item na lixeira corresponde a esta busca.
+        trashed: Na lixeira desde
+        deletes_on: Excluído em
+        delete: Excluir
+        restore: Restaurar
+        delete_now: Excluir agora
+        search_label: Buscar no arquivo
+        search_placeholder: Nome ou ID
+        facilities: Estabelecimentos
+        items: Itens
+        no_facilities: Nenhum estabelecimento arquivado.
+        no_facilities_match: Nenhum estabelecimento arquivado corresponde a esta busca.
+        no_items: Nenhum item arquivado.
+        no_items_match: Nenhum item arquivado corresponde a esta busca.
+        facility: Estabelecimento
+        item: Item
+        country: País
+        state: Estado
+        city: Cidade
+        needs_avail: Necess./disp.
+        last_updated: Última atualização
+        archived: Arquivado
+        bring_online: Colocar online de novo
+        confirm_delete_facility: Excluir permanentemente este estabelecimento e suas necessidades e disponibilidade? Isso não pode ser desfeito.
+        confirm_delete_item: Excluir permanentemente este item e suas necessidades e disponibilidade? Isso não pode ser desfeito.
+        facility_pages: Páginas de estabelecimentos arquivados
+        item_pages: Páginas de itens arquivados
+    users:
+      export:
+        sheet_name: "Usuários"
+        title: "Usuários"
+        subtitle: "%{count} contas · %{date}"
+        "yes": "Sim"
+        "no": "Não"
+        login: "Login"
+        first_name: "Nome"
+        last_name: "Sobrenome"
+        email: "E-mail"
+        verified: "Verificado"
+        deactivated: "Desativado"
+        privileges: "Permissões"
+        facilities: "Estabelecimentos"
+        last_login: "Último acesso"
+        created: "Criado em"
+      privilege_names:
+        priv_read: Leitura
+        priv_write: Escrita
+        priv_new_shelters: Novos estabelecimentos
+        priv_read_sensitive: Contatos sensíveis
+        priv_admin: Admin
+      filters:
+        verified: Verificados
+        unverified: Não verificados
+        deleted: Excluídos
+      index:
+        title: Usuários
+        description: Conceda permissões, verifique ou desative contas e atribua os estabelecimentos que cada pessoa gerencia.
+        search_label: Buscar usuários
+        search_placeholder: Login, nome ou e-mail
+        status_label: Status da conta
+        all_accounts: Todas as contas
+        count:
+          one: "%{count} usuário"
+          other: "%{count} usuários"
+        page_suffix: " · página %{page} de %{pages}"
+        empty: Nenhum usuário corresponde a esta busca.
+        login: Login
+        name: Nome
+        email: E-mail
+        account: Conta
+        privileges: Permissões
+        facilities: Estabelecimentos
+        last_login: Último acesso
+        created: Criado em
+        never: Nunca
+        no_email: Sem e-mail
+        pages_label: Páginas de usuários
+        new_user: Novo usuário
+        new_batch: Adicionar testadores
+        export: "Baixar XLSX"
+        deactivate_matching:
+          one: Desativar %{count} conta encontrada
+          other: Desativar %{count} contas encontradas
+        deactivate_confirm:
+          one: Desativar %{count} conta que corresponde a “%{query}”? Admins e sua própria conta são ignorados.
+          other: Desativar %{count} contas que correspondem a “%{query}”? Admins e sua própria conta são ignorados.
+      new:
+        title: Novo usuário
+        description: A conta pode entrar na hora. Nenhum e-mail é enviado.
+        errors:
+          one: "%{count} problema precisa ser corrigido:"
+          other: "%{count} problemas precisam ser corrigidos:"
+        login: Login
+        login_hint: De 3 a 40 letras, números ou sublinhados.
+        email: E-mail
+        email_hint: Opcional.
+        firstname: Nome
+        lastname: Sobrenome
+        password: Senha
+        password_hint: Pelo menos 12 caracteres. Deixe em branco para gerar uma.
+        create: Criar usuário
+      new_batch:
+        title: Adicionar testadores
+        description: Cria contas numeradas que podem entrar na hora. Nenhum e-mail é enviado.
+        invalid: Use um prefixo de letras, números ou sublinhados e uma quantidade de 1 a %{max}.
+        prefix: Prefixo do login
+        prefix_hint: tester gera tester01, tester02 e assim por diante. Logins já usados são pulados.
+        count: Quantas
+        name: Nome
+        name_hint: Opcional. O padrão é o prefixo.
+        note: Leitura e Novos estabelecimentos permitem que testadores adicionem estabelecimentos e editem só os seus.
+        create: Criar contas
+      created:
+        title:
+          one: Conta criada
+          other: "%{count} contas criadas"
+        description: Copie estas senhas agora. Elas não serão mostradas de novo.
+        password: Senha
+        download: Baixar CSV
+        sign_in: "Entre em %{url}"
+      edit:
+        page_title: Editar usuário %{login}
+        back: "← Usuários"
+        eyebrow: Administração · Usuários
+        last_login: Último acesso %{date}
+        never: nunca
+        profile: "Nome e e-mail"
+        email_hint: "Deixe em branco para ficar sem e-mail. As alterações ficam registradas no histórico abaixo."
+        save_profile: "Salvar nome e e-mail"
+        profile_errors:
+          name: "Nome e sobrenome são obrigatórios, com até 80 caracteres cada."
+          email_invalid: "Esse e-mail não é válido."
+          email_taken: "Outra conta já usa esse e-mail."
+        password: Senha
+        reset_help: "Admins não podem ver nem definir senhas. Envie um link por e-mail para o usuário criar a própria senha; ele vai para %{email}."
+        reset_no_email: "Este usuário não tem e-mail, então não é possível enviar um link de redefinição."
+        send_reset: Enviar link de redefinição de senha
+        send_reset_confirm: "Enviar um link de redefinição de senha para %{email}?"
+        access: Acesso
+        privileges: Permissões
+        own_admin_locked: " (você não pode remover seu próprio acesso de admin)"
+        account: Conta
+        verified: E-mail verificado (pode entrar)
+        deactivated: Desativada
+        own_account_locked: " (você não pode desativar sua própria conta)"
+        save: Salvar alterações
+        facilities: Estabelecimentos que este usuário gerencia
+        no_facilities: Nenhum estabelecimento atribuído.
+        remove: Remover
+        remove_confirm: Remover %{login} de %{name}?
+        add_label: Adicionar um estabelecimento
+        add_placeholder: Nome ou ID do estabelecimento
+        find: Buscar
+        no_candidates: Nenhum estabelecimento sem atribuição corresponde a “%{query}”.
+        add: Adicionar
+    stats:
+      index:
+        include_staff: "Incluir visitas da equipe"
+        title: "Estatísticas de visitantes"
+        description: "Quem visita o site público, lido do log do servidor web a cada poucos minutos. Bots e requisições em segundo plano ficam de fora."
+        presets_label: "Período"
+        presets:
+          today: "Hoje"
+          yesterday: "Ontem"
+          7d: "Últimos 7 dias"
+          28d: "Últimos 28 dias"
+          90d: "Últimos 90 dias"
+          this_month: "Este mês"
+          last_month: "Mês passado"
+          12m: "Últimos 12 meses"
+        from: "De"
+        to: "Até"
+        apply: "Aplicar"
+        period: "%{from} – %{to}, comparado com %{previous_from} – %{previous_to}"
+        active_now:
+          one: "%{count} visitante nos últimos 30 minutos"
+          other: "%{count} visitantes nos últimos 30 minutos"
+        last_view: "última visualização %{time}"
+        tiles:
+          visitors: "Visitantes"
+          visits: "Visitas"
+          pageviews: "Visualizações"
+          pages_per_visit: "Páginas por visita"
+          avg_duration: "Duração da visita"
+          bounce_rate: "Taxa de rejeição"
+        vs_previous: "Variação em relação ao período anterior"
+        seconds:
+          one: "%{count} s"
+          other: "%{count} s"
+        minutes: "%{minutes} min %{seconds} s"
+        chart_daily: "Visitantes e visualizações por dia"
+        chart_hourly: "Visitantes e visualizações por hora"
+        chart_label: "Gráfico de visitantes e visualizações"
+        point: "%{when}: %{visitors} visitantes, %{views} visualizações"
+        pages:
+          heading: "Páginas mais vistas"
+          page: "Página"
+        entry_pages:
+          heading: "Páginas de entrada"
+          column: "Página"
+        referrers:
+          heading: "Origens"
+          column: "Site"
+        countries:
+          heading: "Países"
+          column: "País"
+        languages:
+          heading: "Idiomas"
+          column: "Idioma"
+        devices:
+          heading: "Dispositivos"
+          column: "Dispositivo"
+        browsers:
+          heading: "Navegadores"
+          column: "Navegador"
+        operating_systems:
+          heading: "Sistemas operacionais"
+          column: "Sistema"
+        direct: "Direto ou desconhecido"
+        unknown: "Desconhecido"
+        empty_range: "Nenhuma visita neste período."
+        not_connected: "Ainda não há dados de visitantes. Eles aparecem alguns minutos depois que o log do servidor web é conectado."
+        notes: "Um visitante é um navegador em um dia, então quem volta em outro dia conta de novo. Equipe são admins e editores, marcados quando entram naquele navegador. Uma visita termina após 30 minutos sem visualização de página. A duração da visita vai da primeira à última visualização e é a média das visitas com duas páginas ou mais; uma visita de uma página não pode ser cronometrada e conta como rejeição. Endereços não são armazenados."
+    activity:
+      index:
+        title: Atividade
+        description: Como o diretório está sendo mantido em dia e o que as pessoas procuram.
+        stale_note: Estabelecimentos desatualizados são registros abertos sem atualização há 90 dias.
+        review_data_quality: Revisar qualidade dos dados
+        per_day:
+          heading: Atualizações de estabelecimentos, últimos 30 dias
+          label: Atualizações de estabelecimentos por dia
+          day: "%{date}: %{number} atualizações"
+          peak: pico de %{number} por dia
+        recent:
+          heading: Alterações recentes
+          empty: Nenhuma alteração registrada ainda.
+          unknown_editor: Editor desconhecido
+          types:
+            Shelter: Estabelecimento
+            Need: Necessidade
+            Surplus: Item disponível
+            Item: Item
+            Category: Categoria
+        editors:
+          heading: Principais editores, 30 dias
+          empty: Nenhuma edição nos últimos 30 dias.
+          deleted_account: Conta excluída
+        searches:
+          heading: Principais buscas, 30 dias
+          empty: Nenhuma busca registrada ainda.
+          privacy: Só as palavras buscadas e as contagens são guardadas, não quem buscou.
+          sources:
+            facilities: estabelecimentos
+            map: mapa
+            map_place: local no mapa
+            api_facilities: estabelecimentos por agente
+            api_availability: disponibilidade por agente
+            mcp_facilities: MCP estabelecimentos
+            mcp_availability: MCP disponibilidade
+        agents:
+          heading: Solicitações de agentes, 30 dias
+          empty: Ainda não há solicitações de agentes.
+          channels:
+            api: API
+            mcp: MCP
+          detail: "%{errors} erros · %{ms} ms em média"
+          rate_limited: recusadas, solicitações demais
+          clients: Clientes
+          privacy: Só ficam contagens por dia, ferramenta e nome do cliente; nenhum endereço.
+    settings:
+      edit:
+        email:
+          legend: "E-mails de anúncios"
+          daily_limit: "E-mails por dia"
+          daily_limit_help: "Máximo de e-mails de anúncios enviados por dia. O plano gratuito do Mailjet permite 200 por dia para tudo, inclusive redefinição de senha. 0 pausa o envio."
+        title: Configurações do site
+        description: Marca, dados de contato e de doação, links rápidos do cabeçalho e o aviso em todo o site.
+        errors:
+          one: "%{count} problema precisa ser corrigido antes de salvar:"
+          other: "%{count} problemas precisam ser corrigidos antes de salvar:"
+        save: Salvar configurações
+        banner:
+          legend: Aviso no topo
+          help: Aparece abaixo do cabeçalho em todas as páginas enquanto estiver ativado e dentro do período opcional. Visitantes podem fechá-lo; mudar a mensagem faz ele aparecer de novo.
+          enabled: Mostrar o aviso
+          message: Mensagem
+          message_help: Texto simples, até 280 caracteres.
+          severity: Importância
+          severity_info: Aviso (azul)
+          severity_warning: Importante (âmbar)
+          severity_urgent: Urgente (vermelho)
+          link_text: Texto do link
+          link_text_placeholder: Mais informações
+          link_url: Endereço do link
+          starts_at: Início (UTC, opcional)
+          ends_at: Fim (UTC, opcional)
+        branding:
+          legend: Marca
+          site_name: Nome no cabeçalho
+          site_tagline: Slogan do cabeçalho
+          site_tagline_es: Slogan do cabeçalho em espanhol
+          site_tagline_fr: Slogan do cabeçalho em francês
+          site_tagline_pt: Slogan do cabeçalho em português do Brasil
+          site_title: Título do site
+          site_title_help: Usado nos títulos das abas do navegador e no rodapé.
+        stats:
+          legend: Estatísticas de visitantes
+          staff_ips: Endereços da equipe
+          staff_ips_help: "Visitas destes endereços IP contam como da equipe, como admins e editores conectados, para que as Estatísticas de visitantes possam excluí-las. Um por linha; uma faixa como 203.0.113.0/24 também funciona. Seu endereço agora: %{ip}"
+        theme:
+          legend: "Tema"
+          help: "Cores, fontes e cantos do site e dos e-mails de conta. Ao escolher um tema do site, ele aparece nesta página; salve para aplicá-lo a todos."
+          website: "Tema do site"
+          email: "Tema dos e-mails"
+          preview_email: "Ver e-mail de exemplo"
+        agents:
+          legend: Acesso de agentes (MCP)
+          help: "Assistentes de IA e outros agentes podem buscar no diretório pelo servidor MCP em %{url}. As chamadas têm limite por endereço e no total; Atividade mostra o uso."
+          mcp_enabled: Servidor MCP público ligado
+        quick_links:
+          legend: "Links de “Encontrar ajuda”"
+          label: Links
+          help: Um por linha como “Rótulo | termo de busca da categoria”, por exemplo “Refeições | Meals”. Cada link mostra itens disponíveis nas categorias que contêm o termo; “type:” e um tipo de estabelecimento, por exemplo “Médico | type:Medical Facility”, lista estabelecimentos desse tipo. Até 12.
+        about:
+          legend: "Página Sobre"
+          help: "O nome e o telefone no fim da página Sobre. Deixe os dois em branco para ocultá-los."
+          name: "Nome"
+          phone: "Telefone"
+        contact:
+          legend: Página de contato
+          general_name: "Dúvidas gerais: nome"
+          general_email: "Dúvidas gerais: e-mail"
+          general_phone: "Dúvidas gerais: telefone"
+          support_name: "Suporte técnico: nome"
+          support_email: "Suporte técnico: e-mail"
+        donate:
+          legend: Página de doações
+          payee: Cheques nominais a
+          email: E-mail para doações
+          url: Página de doação online (opcional)
+          address: Endereço para envio de cheques
+          address_help: Uma linha por linha do endereço. Deixe em branco para ocultar os dados de cheque.
+  activity_report:
+    tiles:
+      facilities: Estabelecimentos
+      open_facilities: Estabelecimentos abertos
+      updated_7_days: Estabelecimentos atualizados (7 dias)
+      updated_30_days: Estabelecimentos atualizados (30 dias)
+      stale_open: Abertos, mas sem atualização há 90 dias
+      conditions_changed_7_days: Necessidades/disponibilidade alteradas (7 dias)
+      new_accounts_30_days: Novas contas (30 dias)
+      active_editors_30_days: Editores ativos (30 dias)
+  data_quality_report:
+    checks:
+      needs_attention:
+        title: Precisa de atenção
+        description: Estabelecimentos sem %{threshold} ou mais dados essenciais, os piores primeiro.
+      missing_address:
+        title: Sem endereço
+        description: Um local que as pessoas podem visitar não tem endereço, então não pode ser encontrado nem mapeado com precisão.
+        missing: endereço
+      missing_town_or_state:
+        title: Sem cidade, estado ou país
+        description: Cidade ou país está em branco, ou um local nos EUA que as pessoas podem visitar não tem estado, então o estabelecimento não aparece nas buscas por localização.
+        missing: cidade, estado ou país
+      missing_zip:
+        title: Sem CEP
+        description: Um estabelecimento nos EUA que as pessoas podem visitar não tem CEP (ZIP code).
+        missing: CEP
+      bad_us_zip:
+        title: "CEP dos EUA sem 5 dígitos"
+        description: "O ZIP de um estabelecimento nos EUA não tem 5 dígitos nem o formato ZIP+4 (12345-6789), então pode estar digitado errado."
+        missing: "ZIP"
+      no_contact:
+        title: Sem forma de contato
+        description: Nenhum telefone, e-mail, site ou contato de cliente utilizável.
+        missing: dados de contato
+      junk_phone:
+        title: Campo de telefone sem número utilizável
+        description: O telefone principal está preenchido, mas tem menos de 7 dígitos ou contém um link ou e-mail (por exemplo "SCROLL DOWN" ou um site).
+        missing: telefone utilizável
+      unknown_type:
+        title: Tipo de estabelecimento desconhecido
+        description: O tipo é "Unknown", então o estabelecimento não pode ser filtrado por tipo.
+        missing: tipo de estabelecimento
+      unknown_status:
+        title: Status desconhecido
+        description: O status é "Unknown", então os visitantes não sabem se está aberto.
+        missing: status
+      no_coordinates:
+        title: Sem localização no mapa
+        description: Sem coordenadas; o estabelecimento não aparece no mapa.
+        missing: localização no mapa
+      odd_name:
+        title: Nomes que começam com pontuação ou "00"
+        description: Muitas vezes são notas ou marcadores escritos como nomes de estabelecimentos para ficarem no topo da lista.
+      stale:
+        title: Sem atualização há 3 anos
+        description: Registros intocados há anos podem descrever serviços fechados ou alterados.
+      odd_category:
+        title: Nomes de categoria que começam com dígito, "*" ou "Z -"
+        description: Prefixos usados para forçar a ordem; considere nomes mais claros.
+  themes:
+    relief:
+      name: "Verde ajuda"
+      description: "O visual original: verde escuro com um toque roxo."
+    ocean:
+      name: "Oceano"
+      description: "Azul com um toque laranja e títulos com serifa."
+    contrast:
+      name: "Alto contraste"
+      description: "Texto e linhas mais escuros e cantos retos, para baixa visão e muita luz."

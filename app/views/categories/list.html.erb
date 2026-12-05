@@ -1,0 +1,27 @@
+<div style="width:auto">
+<h1><%= t(".heading") %></h1>
+<table class="data-grid" style="margin: 0 auto">
+  <thead>
+  <tr>
+  <% for column in Category.list_columns %>
+    <th><%= t(".category_name") %></th>
+    <th></th>
+  <% end %>
+  </tr>
+  </thead>
+<% for category in @categories %>
+  <tr>
+    <td class="tdleft"><%= h category.name %></td>
+    <td>
+    <% if current_user && (current_user.priv_write) %>
+        <%= link_to(render("shared/edit_icon"), { action: "edit", id: category }, { aria: { label: t(".edit_category") }, title: t(".edit_category"), class: "action-link icon-action" }) %>
+    <% end %>
+    </td>
+  </tr>
+<% end %>
+</table>
+
+<br>
+
+<%= link_to t(".new_category"), action: "new" %>
+</div>

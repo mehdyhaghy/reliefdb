@@ -1,0 +1,73 @@
+<%# A visible title like the other lists; "My facilities" when showing only the user's own (UI review). %>
+<div class="page-heading list-heading"><div><h1><%= params[:show_only_my] == "1" && current_user ? t(".my_heading") : t(".heading") %></h1></div></div>
+<form class="list-search" action="<%= url_for(controller: "facilities", action: "list") %>" method="get" role="search" data-keep-list-params>
+  <%# The count sits on the intro line to save space (bug bash 261016-07); data_grid.js keeps it current. %>
+  <div class="list-search-intro-row"><label for="facility-q" class="list-search-intro"><%= t(".search_label") %></label>
+    <span class="list-intro-count" data-grid-count-mirror><%= t(".count", count: @records, formatted: number_with_delimiter(@records)) %></span>
+    <%# Points to the list under the map (bug bash 261016-012). %>
+    <a href="#list-start" class="list-intro-link"><%= t(".see_list") %></a></div>
+  <div class="list-search-row">
+    <input autocomplete="off" type="search" id="facility-q" name="q" value="<%= params[:q] %>" placeholder="<%= t(".search_placeholder") %>" maxlength="100">
+    <%= render "shared/close_spellings" %>
+    <label for="facility-campaign" class="visually-hidden"><%= t(".campaign") %></label>
+    <select id="facility-campaign" name="campaign" class="list-campaign">
+      <option value=""><%= t(".all_campaigns") %></option>
+      <%# Grouped, since networks add a few hundred names. %>
+      <% groups = Campaign.visible_to(current_user).order(:name).pluck(:name, :slug, :network).group_by(&:last) %>
+      <%= grouped_options_for_select([ [ t(".campaign_group"), groups[false].to_a.map { |name, slug| [ name, slug ] } ],
+                                       [ t(".network_group"), groups[true].to_a.map { |name, slug| [ name, slug ] } ] ].reject { |_, options| options.empty? }, params[:campaign]) %>
+    </select>
+    <button class="btn btn-primary" type="submit"><%= icon "search" %> <%= t(".search") %></button>
+    <%# Clear empties the search, campaign and column filters; the blank values also clear the tab's remembered ones (data_grid.js). %>
+    <%= link_to t(".clear"), { controller: "facilities", action: "list", q: "", grid_filters: "" }, id: "list-clear", class: "btn btn-secondary", hidden: [ params[:q], params[:campaign] ].none?(&:present?) && grid_filter_chips(Facility.cols, Facility.col_names).none? %>
+    <%= link_to t(".new_facility"), { controller: "shelters", action: "new" }, class: "btn btn-secondary" if current_user && (current_user.priv_admin || current_user.priv_write || current_user.priv_new_shelters) %>
+    <%= render "shared/closed_toggle" %>
+    <%= render "shared/archived_toggle" %>
+    <%= render "shared/export_link", list_controller: "/facilities" %>
+    <%= link_to url_for(link_query_parameters.except("page", "linesperpage").merge(controller: "/facilities", action: "list", format: :pdf)),
+          class: "btn btn-secondary", target: "_blank", rel: "nofollow", data: { grid_export: true }, title: t(".resource_book_title") do %><%= icon "file-type-pdf" %> <%= t(".resource_book") %><% end %>
+  </div>
+</form>
+<p class="service-note"><%= t(".service_note") %> <%= t(".see_campaigns_html", campaigns: link_to(t(".campaigns"), campaigns_path)) %></p>
+<% if @corrected_search %><p class="list-filter-note" role="status"><%= t(".corrected_html", typed: tag.strong(params[:q].to_s.strip.first(100)), corrected: tag.strong(@corrected_search)) %></p><% end %>
+<% @help = url_for controller: "/about", action: "help", id: "facility" %>
+<%= render "shelters/facility_type_legend" %>
+<%= render "shared/list_map", full_map_url: map_path(link_query_parameters.except("page", "linesperpage").merge(from_list: 1)) %>
+<%# Count above the list (bug bash 261011-113) with the active filters; data_grid.js updates both as filters change. %>
+<p class="grid-count" id="list-start" role="status" data-grid-count data-one="<%= t(".count.one", formatted: "%{count}") %>" data-other="<%= t(".count.other", formatted: "%{count}") %>"><span data-grid-count-text class="visually-hidden"><%= t(".count", count: @records, formatted: number_with_delimiter(@records)) %></span>
+<%= render "shared/filter_chips", columns: Facility.cols, names: Facility.col_names %></p>
+<%# data-grid-help: shown beside Columns and Reset, in the space above the list (bug bash 261016-013). %>
+<table class="server-results data-grid" data-server-grid="true" data-grid-key="facilities" data-grid-help="<%= t(".grid_help") %>" data-list-search="true" data-total="<%= @records %>">
+<caption><%= t(".caption") %></caption>
+<thead>
+    <tr>
+        <% for colname in @fac_columns %>
+        <th scope="col" data-filter-key="<%= colname %>" data-hidden="<%= colname == "shelters.organization" %>" id="col_<%= colname %>">
+            <% @newdir = Facility.sort_order[Facility.cols.index(colname)]
+              if @current_sort.any?
+              @newdir = "DESC" if @current_sort.include?(colname + " ASC")
+              @newdir = "ASC" if @current_sort.include?(colname + " DESC")
+              end %>
+            <%= link_to Facility.col_names[Facility.cols.index(colname)],
+                link_query_parameters.merge(page: 1, sort: "#{colname} #{@newdir}") %>
+            <%= icon("chevron-down", class: "sort-indicator") if @current_sort.include?(colname + " ASC") %>
+            <%= icon("chevron-up", class: "sort-indicator") if @current_sort.include?(colname + " DESC") %>
+
+        </th>
+        <% if colname == "shelters.updated_at" && current_user %>
+        <th scope="col" data-sortable="false" data-filter="false"><%= t(".updated_by") %></th>
+        <% end %>
+        <% end %>
+        <th class="tblaction"><span class="visually-hidden"><%= t(".actions") %></span></th>
+    </tr>
+</thead>
+<tbody>
+<%= render(partial: "facility_detail",
+            collection: @facilities) %>
+</tbody>
+</table>
+<%= render "shared/mobile_pager" %>
+<noscript><%= render "shared/results_navigation" %></noscript>
+<% if current_user %>
+<%= link_to t(".save_search"), new_search_path(link_query_parameters.except("page", "linesperpage").merge(from: "facilities")), id: "savesearch", class: "btn btn-secondary", data: { grid_save: true } %>
+<% end %>

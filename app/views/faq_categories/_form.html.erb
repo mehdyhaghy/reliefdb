@@ -1,0 +1,15 @@
+<% if @faq_category.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= t(".errors_heading", count: @faq_category.errors.count) %></h2>
+    <ul>
+      <% @faq_category.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<!--[form:faq_category]-->
+<p><label for="faq_category_name"><%= t(".name") %></label><br>
+<%= form.text_field :name %></p>
+<!--[eoform:faq_category]-->

@@ -1,0 +1,15 @@
+<%# Pagination for the phone card view; desktop grids paginate themselves. %>
+<% per_page = [ @linesperpage.to_i, 1 ].max %>
+<% page = [ params[:page].to_i, 1 ].max %>
+<% total_pages = [ (@records.to_i / per_page.to_f).ceil, 1 ].max %>
+<nav class="mobile-pager" aria-label="<%= t(".label") %>">
+  <%= link_to t("shared.pager.previous"), link_query_parameters.merge("page" => page - 1), class: "btn btn-secondary", rel: "prev" if page > 1 %>
+  <span class="mobile-pager-status"><%= t(".status", page: page, pages: total_pages) %> · <%= t(".results", count: @records.to_i, formatted: number_with_delimiter(@records)) %></span>
+  <%= link_to t("shared.pager.next"), link_query_parameters.merge("page" => page + 1), class: "btn btn-secondary", rel: "next" if page < total_pages %>
+  <%# Rows per page (bug bash 261016-034). %>
+  <span class="mobile-pager-sizes"><%= t(".per_page") %>
+    <% [ 20, 50, 100 ].each do |size| %>
+      <%= link_to size, link_query_parameters.except("page").merge("linesperpage" => size), class: "mobile-pager-size", aria: { current: ("true" if size == per_page) } %>
+    <% end %>
+  </span>
+</nav>

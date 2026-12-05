@@ -1,0 +1,125 @@
+# Shown only if no app container is healthy (should not happen during deploys, see
+# deploy/roll_web.sh). No product name or version, so it does not reveal the proxy.
+[basic]
+error_template = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="20"><title>Back shortly | Relief Database</title>
+<style>
+:root { color-scheme: light dark; --bg: #f4f6f4; --card: #fff; --text: #1d2b27; --muted: #52615c; --brand: #19665b; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111816; --card: #1a2421; --text: #e7efec; --muted: #a9b8b3; --brand: #5fb3a5; } }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 16px; box-sizing: border-box; }
+main { max-width: 440px; background: var(--card); border-radius: 14px; padding: 32px 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+.mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 28px; font-weight: 700; }
+h1 { font-size: 22px; margin: 16px 0 8px; } p { margin: 0 0 12px; color: var(--muted); } a { color: var(--brand); }
+</style></head>
+<body><main><span class="mark" aria-hidden="true">+</span><h1>We'll be right back</h1>
+<p>The Relief Database is briefly unavailable. This page will try again in a few seconds.</p>
+<p><a href="/">Try again now</a></p></main></body></html>
+"""
+
+[upstreams.rails]
+# web, and web_standby while a deploy runs; a backend joins after 1 good health check and
+# leaves after 2 failed ones (checks run every 2 seconds).
+addrs = ["172.30.0.10:3000", "172.30.0.11:3000"]
+connection_timeout = "2s"
+health_check = "http://rails/up?check_frequency=2s&success=1&failure=2&connection_timeout=1s&read_timeout=2s"
+
+[locations.rails]
+path = "/"
+upstream = "rails"
+enable_reverse_proxy_headers = true
+# Use the preserved Host/:authority (including port) for Rails origin checks.
+# Overwrite any client-supplied X-Forwarded-Host instead of forwarding it.
+proxy_set_headers = ["x-forwarded-host:"]
+plugins = ["ipRate", "ipInflight", "compression"]
+
+# Digest-stamped files a page load pulls in, served without the limits above so they
+# do not use up a visitor's budget.
+[locations.assets]
+path = "/assets"
+upstream = "rails"
+enable_reverse_proxy_headers = true
+proxy_set_headers = ["x-forwarded-host:"]
+plugins = ["compression"]
+
+# Public MCP endpoint (McpController): small JSON bodies, fewer calls per address than pages, and a
+# cap on calls in progress for everyone together. Rails adds per-minute, per-day and site-wide limits.
+[locations.mcp]
+path = "=/mcp"
+upstream = "rails"
+enable_reverse_proxy_headers = true
+proxy_set_headers = ["x-forwarded-host:"]
+client_max_body_size = "32KB"
+max_processing = 20
+plugins = ["mcpRate", "mcpInflight", "compression"]
+
+[locations.redirect]
+path = "/"
+plugins = ["force_https"]
+
+[plugins.force_https]
+category = "redirect"
+http_to_https = true
+status = 308
+
+# Generous per-IP limits that stop runaway bots and scrapers, not busy volunteers or an
+# office of them sharing one address. Rails keeps its own tighter limits on costly actions.
+[plugins.ipRate]
+category = "limit"
+type = "rate"
+tag = "ip"
+max = 600
+interval = "60s"
+message = "Too many requests. Wait a minute and try again."
+
+[plugins.ipInflight]
+category = "limit"
+type = "inflight"
+tag = "ip"
+max = 40
+message = "Too many requests at once. Wait a moment and try again."
+
+[plugins.mcpRate]
+category = "limit"
+type = "rate"
+tag = "ip"
+max = 60
+interval = "60s"
+message = "Too many requests. Wait a minute and try again."
+
+[plugins.mcpInflight]
+category = "limit"
+type = "inflight"
+tag = "ip"
+max = 4
+message = "Too many requests at once. Wait a moment and try again."
+
+[plugins.compression]
+category = "compression"
+gzip_level = 6
+br_level = 4
+
+[certificates.rails]
+tls_cert = "/opt/pingap/tls/cert.pem"
+tls_key = "/opt/pingap/tls/key.pem"
+is_default = true
+
+[servers.http]
+addr = "0.0.0.0:80"
+locations = ["redirect"]
+access_log = "short"
+
+[servers.https]
+addr = "0.0.0.0:443"
+locations = ["rails", "assets", "mcp"]
+global_certificates = true
+enabled_h2 = true
+tls_min_version = "tlsv1.2"
+# JA4 TLS fingerprint of each client (identifies its TLS software whatever its User-Agent says).
+ja4 = true
+# One JSON object a line, a file a day (access.log.YYYY-MM-DD, UTC) kept 30 days. The web app
+# reads it for Admin › Visitor stats (VisitorLogIngest, which expects these keys): the
+# Sec-Fetch-Dest and X-Requested-With headers and the response type tell page loads from the
+# requests a page makes.
+# JA4 identifies the client's TLS software whatever its User-Agent says.
+access_log = '/var/log/pingap/access.log?rolling=daily&keep=30d {"time":{when_utc_iso},"ip":{client_ip},"host":{host},"method":{method},"uri":{uri},"status":{status},"size":{size},"latency":{latency},"ja4":{:ja4},"user_agent":{user_agent},"referer":{referer},"dest":{>sec-fetch-dest},"requested_with":{>x-requested-with},"purpose":{>sec-purpose},"lang":{>accept-language},"type":{<content-type}}'

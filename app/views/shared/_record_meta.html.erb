@@ -1,0 +1,6 @@
+<%# Created / last updated / updated by for a record. %>
+<dl class="detail-list compact record-meta">
+  <dt><%= t(".created") %></dt><dd><%= updated_stamp(record.created_at) %></dd>
+  <dt><%= t(".updated") %></dt><dd><%= updated_stamp(record.updated_at) %></dd>
+  <% if (editor = editor_name(record.updated_by_user)).present? %><dt><%= t(".updated_by") %></dt><dd><%= editor %></dd><% end %>
+</dl>

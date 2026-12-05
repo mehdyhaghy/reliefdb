@@ -1,0 +1,9 @@
+<%# Previous/next links for a paged admin list. Locals: page, pages, label, and param (defaults to :page). %>
+<% param = local_assigns.fetch(:param, :page) %>
+<% if pages > 1 %>
+  <nav class="pager" aria-label="<%= label %>">
+    <%= link_to t(".previous"), link_query_parameters.merge(param => page - 1), class: "btn btn-secondary" if page > 1 %>
+    <span class="muted small"><%= t(".status", page: page, pages: pages) %></span>
+    <%= link_to t(".next"), link_query_parameters.merge(param => page + 1), class: "btn btn-secondary" if page < pages %>
+  </nav>
+<% end %>

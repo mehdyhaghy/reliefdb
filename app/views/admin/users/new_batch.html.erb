@@ -1,0 +1,32 @@
+<% @title = t(".title") %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.users.edit.back"), admin_users_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.users.edit.eyebrow") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+
+<% if @batch_error %>
+  <div class="form-errors" role="alert"><p><%= @batch_error %></p></div>
+<% end %>
+<%= form_with url: create_batch_admin_users_path, method: :post, class: "record-form" do |form| %>
+  <div class="form-grid">
+    <div class="form-field"><%= form.label :prefix, t(".prefix") %><%= form.text_field :prefix, value: @batch[:prefix], required: true, maxlength: 36, pattern: "[A-Za-z0-9_]{1,36}", autocomplete: "off", aria: { describedby: "prefix-hint" } %>
+      <p class="field-hint muted" id="prefix-hint"><%= t(".prefix_hint") %></p></div>
+    <div class="form-field"><%= form.label :count, t(".count") %><%= form.number_field :count, value: @batch[:count], required: true, min: 1, max: Admin::UsersController::BATCH_MAX %></div>
+    <div class="form-field"><%= form.label :name, t(".name") %><%= form.text_field :name, value: @batch[:name], maxlength: 80, aria: { describedby: "name-hint" } %>
+      <p class="field-hint muted" id="name-hint"><%= t(".name_hint") %></p></div>
+  </div>
+  <fieldset class="checkbox-group">
+    <legend><%= t("admin.users.edit.privileges") %></legend>
+    <% Admin::UsersController::PRIVILEGES.each do |field, label| %>
+      <label class="checkbox-row choice-label">
+        <%= hidden_field_tag "privileges[#{field}]", "0", id: nil %>
+        <%= check_box_tag "privileges[#{field}]", "1", @batch[:privileges].include?(field), id: "privileges_#{field}" %>
+        <span><%= t("admin.users.privilege_names.#{field}", default: label) %></span>
+      </label>
+    <% end %>
+  </fieldset>
+  <p class="muted"><%= t(".note") %></p>
+  <div class="form-actions">
+    <%= form.submit t(".create"), class: "btn btn-primary" %>
+    <%= link_to t("admin.common.cancel"), admin_users_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

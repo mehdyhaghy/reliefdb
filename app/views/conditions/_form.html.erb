@@ -1,0 +1,118 @@
+<% field_scope = defined?(form) && form ? form.object_name : "condition" %>
+<%# Internal-use-only items are for admins; an entry's current item always stays listed. %>
+<% form_items = (Item.visible_to(current_user).preload(:categories).to_a | [ @condition.item ].compact).sort_by { |item| item.name.to_s.upcase } %>
+<div class="condition-fields">
+<!-- Error Messages -->
+<% if @condition.errors.any? %>
+  <div class="error-box">
+    <strong><%= t(".fix_errors") %></strong>
+    <ul>
+      <% @condition.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<!-- Simple Form Fields -->
+<div class="form-fields">
+  <!-- Item Selection -->
+  <% if local_assigns[:multiple] %>
+    <%# "Several at once": one record per checked item; new names go to New/Unassigned. %>
+    <%# Affiliations became networks (bug bash 261017-009): a search for one points to "Join campaign". %>
+    <fieldset class="choice-list" data-controller="checklist-filter"
+              data-checklist-filter-networks-value="<%= Campaign.visible_to(current_user).networks.order(:name).pluck(:name).to_json %>"
+              data-checklist-filter-hint-value="<%= t(".network_hint", name: "%{name}") %>"
+              data-checklist-filter-hint-url-value="<%= shelter_path(@condition.shelter, anchor: "campaigns-heading") if @condition.shelter %>"
+              data-checklist-filter-hint-link-value="<%= t(".network_hint_link") %>">
+      <legend><%= t(".choose_items") %></legend>
+      <label class="visually-hidden" for="item-checklist-filter"><%= t(".filter_items") %></label>
+      <input autocomplete="off" type="search" id="item-checklist-filter" placeholder="<%= t(".filter_items_placeholder") %>" data-action="input->checklist-filter#filter keydown.enter->checklist-filter#pick">
+      <p class="field-help"><%= t(".filter_help") %></p>
+      <p class="field-help" data-checklist-filter-target="status" data-template="<%= t(".ticked", name: "%{name}") %>" aria-live="polite" hidden></p>
+      <p class="field-help network-hint" data-checklist-filter-target="hint" aria-live="polite" hidden></p>
+      <div class="choice-options">
+        <% form_items.each do |item| %>
+          <label class="choice-label" data-checklist-filter-target="option"><%= check_box_tag("items[#{item.id}]", 1, false, id: "items_#{item.id}") %> <span><%= item.name %></span></label>
+        <% end %>
+      </div>
+    </fieldset>
+    <div class="field">
+      <%= label_tag :new_items, t(".new_items") %>
+      <%= text_area_tag :new_items, nil, class: "input textarea", rows: 3 %>
+    </div>
+  <% else %>
+  <%# Searchable picker over the select (item-picker); without JavaScript the select is used as is. %>
+  <% item_options = options_for_select(form_items.map { |i| [ i.name, i.id, { data: { category: i.visible_categories(current_user).map(&:name).join(", ") } } ] }, @condition.item_id) %>
+  <div class="field item-picker" data-controller="item-picker"
+       data-item-picker-placeholder-value="<%= t(".search_items_placeholder") %>"
+       data-item-picker-no-match-value="<%= t(".no_items_match") %>"
+       data-item-picker-count-value="<%= t(".items_found") %>"
+       data-item-picker-more-value="<%= t(".items_more") %>">
+    <%= label_tag "#{field_scope}_item_id", t(".choose_item") %>
+    <% if defined?(form) && form %>
+      <%= form.select :item_id, item_options, { prompt: t(".select_item") }, { class: "input", data: { item_picker_target: "select" } } %>
+    <% else %>
+      <%= select_tag "condition[item_id]", item_options, prompt: t(".select_item"), id: "condition_item_id", class: "input", data: { item_picker_target: "select" } %>
+    <% end %>
+  </div>
+  <% end %>
+
+  <!-- Quantity -->
+  <div class="field">
+    <%= label_tag "#{field_scope}_#{@condition.is_a?(Need) ? 'qty_needed' : 'surplus_individual'}", @condition.is_a?(Need) ? t(".quantity_needed") : t(".quantity_available") %>
+    <% if @condition.class == Need %>
+      <% if defined?(form) && form %>
+        <%= form.number_field :qty_needed, class: "input", placeholder: "0", min: 0 %>
+      <% else %>
+        <%= number_field_tag "condition[qty_needed]", @condition.qty_needed, class: "input", placeholder: "0", min: 0, autocomplete: "off" %>
+      <% end %>
+    <% else %>
+      <% if defined?(form) && form %>
+        <%= form.number_field :surplus_individual, class: "input", placeholder: "0", min: 0 %>
+      <% else %>
+        <%= number_field_tag "condition[surplus_individual]", @condition.surplus_individual, class: "input", placeholder: "0", min: 0, autocomplete: "off" %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% if @condition.class == Need %>
+    <!-- Urgency -->
+    <div class="field">
+      <%= label_tag "#{field_scope}_urgency", t(".urgency") %>
+      <% if defined?(form) && form %>
+        <%= form.select :urgency, Need::Urgency.levels.map { |id, _| [ Need::Urgency.label(id), id ] }, { selected: @condition[:urgency] }, { class: "input" } %>
+      <% else %>
+        <%= select :condition, :urgency, Need::Urgency.levels.map { |id, _| [ Need::Urgency.label(id), id ] }, { selected: @condition[:urgency] }, { class: "input" } %>
+      <% end %>
+    </div>
+
+<% end %>
+
+  <!-- Source -->
+  <div class="field">
+    <%= label_tag "#{field_scope}_info_source", t(".info_source") %>
+    <%= info_source_explanation %>
+    <% if defined?(form) && form %>
+      <%= form.text_area :info_source, class: "input textarea", rows: 3, placeholder: t(".info_source_placeholder") %>
+    <% else %>
+      <%= text_area_tag "condition[info_source]", @condition.info_source, class: "input textarea", rows: 3, placeholder: t(".info_source_placeholder") %>
+    <% end %>
+  </div>
+
+  <!-- Notes -->
+  <div class="field">
+    <%= label_tag "#{field_scope}_notes", t(".notes") %>
+    <% if defined?(form) && form %>
+      <%= form.text_area :notes, class: "input textarea", rows: 2, placeholder: t(".notes_placeholder") %>
+    <% else %>
+      <%= text_area_tag "condition[notes]", @condition.notes, class: "input textarea", rows: 2, placeholder: t(".notes_placeholder") %>
+    <% end %>
+  </div>
+</div>
+
+<!-- Hidden Fields -->
+<%= hidden_field_tag :shelter, params[:shelter] %>
+<%= hidden_field_tag :type, params[:type] %>
+<%= hidden_field_tag :return_to_shelter, params[:return_to_shelter] %>
+</div>

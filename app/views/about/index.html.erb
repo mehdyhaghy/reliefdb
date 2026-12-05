@@ -1,0 +1,122 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1><%= t(".title") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </header>
+
+  <p><%= t(".kinds_intro") %></p>
+  <ul>
+    <li><%= t(".kind_response") %></li>
+    <li><%= t(".kind_preparedness") %></li>
+    <li><%= t(".kind_services") %></li>
+  </ul>
+
+  <nav class="content-toc" aria-label="<%= t("about.help.toc_label") %>">
+    <h2><%= t("about.help.toc_label") %></h2>
+    <ul>
+      <li><a href="#approach"><%= t(".approach_heading") %></a></li>
+      <li><a href="#who-it-serves"><%= t(".serves_heading") %></a></li>
+      <li><a href="#using-the-site"><%= t(".using_heading") %></a></li>
+      <li><a href="#how-to-use"><%= t(".how_heading") %></a></li>
+      <li><a href="#help-us"><%= t(".help_us_heading") %></a></li>
+      <li><a href="#stay-in-touch"><%= t(".touch_heading") %></a></li>
+    </ul>
+  </nav>
+
+  <section class="content-section" id="approach">
+    <h2><%= t(".approach_heading") %></h2>
+    <p><%= t(".approach_advance_html") %></p>
+    <p><%= t(".approach_simple_html") %></p>
+    <p><%= t(".approach_complement_html") %></p>
+    <p><%= t(".approach_serve_html") %></p>
+  </section>
+
+  <section class="content-section" id="who-it-serves">
+    <h2><%= t(".serves_heading") %></h2>
+    <p><%= t(".serves_intro") %></p>
+    <div class="audience-grid">
+      <div class="content-card">
+        <h3><%= t(".local_heading") %></h3>
+        <p><%= t(".local_text") %></p>
+      </div>
+      <div class="content-card">
+        <h3><%= t(".donors_heading") %></h3>
+        <p><%= t(".donors_text") %></p>
+      </div>
+      <div class="content-card">
+        <h3><%= t(".depots_heading") %></h3>
+        <p><%= t(".depots_text") %></p>
+      </div>
+      <div class="content-card">
+        <h3><%= t(".volunteers_heading") %></h3>
+        <p><%= t(".volunteers_text_html", link: link_to(t(".volunteers_link"), { controller: "categories", action: "show", id: 14 })) %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="using-the-site">
+    <h2><%= t(".using_heading") %></h2>
+    <p><%= t(".using_anyone_html", link: link_to(t(".facilities"), controller: "facilities", action: "list")) %></p>
+    <p><%= t(".using_missing_html", link: link_to(t(".signup_link"), controller: "user", action: "signup")) %></p>
+    <p><%= t(".using_register_html") %></p>
+    <p><%= t(".using_history_html", link: link_to(site_url.sub(%r{\Ahttps?://}, ""), site_url)) %></p>
+  </section>
+
+  <section class="content-section" id="how-to-use">
+    <h2><%= t(".how_heading") %></h2>
+    <p><%= t(".how_beginner_html", guide_link: link_to(t(".beginner_guide"), shelter_path(727)), help_link: link_to(t(".help_link"), controller: "about", action: "help")) %></p>
+
+    <h3 id="local-folks"><%= t(".for_local_heading") %></h3>
+    <p><%= t(".for_local_html", facilities_link: link_to(t(".facilities"), controller: "facilities", action: "list"), map_link: link_to(t(".facility_map"), map_path),
+                                login_link: link_to(t(".log_in"), controller: "user", action: "login"), contact_link: link_to(t(".contact_us"), action: "contact")) %></p>
+    <p><%= t(".for_local_services_html", showers_link: link_to(t(".showers"), controller: "items", action: "show", id: 119),
+                                         financial_link: link_to(t(".financial_assistance"), controller: "items", action: "show", id: 118),
+                                         medical_link: link_to(t(".medical_assistance"), controller: "items", action: "show", id: 134),
+                                         categories_link: link_to(t(".categories"), controller: "items", action: "list"),
+                                         services_link: link_to(t(".services"), controller: "categories", action: "show", id: 15),
+                                         meals_link: link_to(t(".meals"), controller: "categories", action: "show", id: 18)) %></p>
+
+    <h3 id="donors"><%= t(".for_donors_heading") %></h3>
+    <p><%= t(".for_donors_html", conditions_link: link_to(t(".availability_needs"), controller: "conditions", action: "listall"),
+                                 items_link: link_to(t(".categories_items"), controller: "items", action: "list"), contact_link: link_to(t(".contact_us"), action: "contact")) %></p>
+    <p><%= t(".for_donors_signup_html", link: link_to(t(".sign_up"), controller: "user", action: "signup")) %></p>
+    <div class="callout callout-warning">
+      <p><%= t(".money_warning_html", link: link_to(t(".donate"), action: "donate")) %></p>
+    </div>
+    <ul>
+      <li><%= t(".call_first_html") %></li>
+      <li><%= t(".major_donations_html", link: link_to(t(".contact_us_capital"), action: "contact")) %></li>
+    </ul>
+
+    <h3 id="relief-workers"><%= t(".for_workers_heading") %></h3>
+    <p><%= t(".for_workers_intro") %></p>
+    <ul>
+      <li><%= t(".workers_existing_html", link: link_to(t(".write_to_us"), action: "contact")) %></li>
+      <li><%= t(".workers_new_html", link: link_to(t(".call"), action: "contact")) %></li>
+    </ul>
+  </section>
+
+  <section class="content-section" id="help-us">
+    <h2><%= t(".help_us_heading") %></h2>
+    <p><%= t(".help_us_intro") %></p>
+    <ul>
+      <li><%= t(".help_ground_html") %></li>
+      <li><%= t(".help_hotline_html") %></li>
+      <li><%= t(".help_volunteer_html", link: link_to(t(".contact_us"), action: "contact")) %></li>
+      <li><%= t(".help_voad") %></li>
+    </ul>
+  </section>
+
+  <section class="content-section" id="stay-in-touch">
+    <h2><%= t(".touch_heading") %></h2>
+    <p><%= t(".touch_text_html", link: link_to(t(".contact_us"), action: "contact")) %></p>
+    <%# The sign-off name and phone come from Admin › Settings. %>
+    <% settings = SiteSetting.current %>
+    <% if settings.about_contact_name.present? || settings.about_contact_phone.present? %>
+      <p class="signature about-credit"><%= safe_join([ settings.about_contact_name.presence, (t(".coordinator") if settings.about_contact_name.present?),
+                                                        (link_to(settings.about_contact_phone, "tel:#{settings.about_contact_phone.gsub(/[^+0-9]/, "")}") if settings.about_contact_phone.present?) ].compact, tag.br) %></p>
+    <% end %>
+  </section>
+</div>

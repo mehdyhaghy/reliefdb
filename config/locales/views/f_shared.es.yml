@@ -1,0 +1,15 @@
+es:
+  exports:
+    count:
+      facility:
+        one: "%{count} centro"
+        other: "%{count} centros"
+      entry:
+        one: "%{count} registro"
+        other: "%{count} registros"
+    first_rows: "primeros %{limit} de %{total} (filtre más para ver el resto)"
+    exported_on: "exportado el %{date}"
+  user_ui_errors:
+    prohibited:
+      one: "%{count} error impidió guardar este usuario:"
+      other: "%{count} errores impidieron guardar este usuario:"

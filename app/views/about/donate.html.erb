@@ -1,0 +1,77 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1><%= t(".heading") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </header>
+
+  <section class="content-section" id="donating-funds">
+    <h2><%= t(".funds_heading") %></h2>
+    <div class="donate-grid">
+      <% settings = site_settings %>
+      <% if settings.donate_payee.present? || settings.donate_address_lines.any? %>
+      <div class="content-card">
+        <h3><%= t(".check_heading") %></h3>
+        <% if settings.donate_payee.present? %><p><strong><%= t(".check_payee") %></strong> <%= settings.donate_payee %></p><% end %>
+        <% if settings.donate_address_lines.any? %>
+          <p><strong><%= t(".send_to") %></strong></p>
+          <address><%= safe_join(settings.donate_address_lines, tag.br) %></address>
+        <% end %>
+        <p><%= t(".check_notice_html") %></p>
+      </div>
+      <% end %>
+      <% if settings.donate_url.present? || settings.donate_email.present? %>
+      <div class="content-card">
+        <h3><%= settings.donate_url.present? ? t(".online_heading") : t(".paypal_heading") %></h3>
+        <% if settings.donate_url.present? %>
+          <p><%= t(".online_intro") %></p>
+          <p><%= link_to t(".online_button"), settings.donate_url, class: "btn btn-primary", rel: "noopener" %></p>
+        <% end %>
+        <% if settings.donate_email.present? %>
+          <p><%= t(".paypal_intro") %></p>
+          <p><%= mail_to settings.donate_email, nil, class: settings.donate_url.present? ? "btn btn-secondary" : "btn btn-primary" %></p>
+        <% end %>
+      </div>
+      <% end %>
+    </div>
+    <div class="callout callout-warning">
+      <h3><%= t(".informed_heading") %></h3>
+      <p><%= t(".not_charity_html") %></p>
+      <p><strong><%= t(".maintenance") %></strong></p>
+    </div>
+    <% if site_settings.donate_email.present? %><p><%= t(".questions_html", email: mail_to(site_settings.donate_email)) %></p><% end %>
+  </section>
+
+  <section class="content-section" id="about-the-database">
+    <h2><%= t(".about_heading") %></h2>
+    <p><%= t(".about_tool_html") %></p>
+    <p><%= t(".about_mission") %></p>
+    <div class="audience-grid">
+      <div class="content-card">
+        <h3><%= t(".what_heading") %></h3>
+        <ul>
+          <li><%= t(".what_database") %></li>
+          <li><%= t(".what_volunteers") %></li>
+          <li><%= t(".what_resources") %></li>
+          <li><%= t(".what_community") %></li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3><%= t(".impact_heading") %></h3>
+        <ul>
+          <li><%= t(".impact_katrina") %></li>
+          <li><%= t(".impact_mutual_aid") %></li>
+          <li><%= t(".impact_volunteer") %></li>
+          <li><%= t(".impact_since") %></li>
+        </ul>
+      </div>
+    </div>
+    <div class="content-actions">
+      <%= link_to t(".learn_more"), { controller: "about", action: "index" }, class: "btn btn-secondary" %>
+      <%= link_to t(".contact_us"), { controller: "about", action: "contact" }, class: "btn btn-secondary" %>
+    </div>
+  </section>
+
+  <p class="content-meta"><%= t(".copyright", year: Date.current.year) %></p>
+</div>

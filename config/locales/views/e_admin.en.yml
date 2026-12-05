@@ -1,0 +1,862 @@
+en:
+  time:
+    formats:
+      admin_utc: "%b %-d, %Y %H:%M UTC"
+      admin_stamp: "%b %-d, %Y %H:%M"
+  admin:
+    announcements:
+      who:
+        title: "Who will get it"
+        summary: "People who will get it: %{count}"
+        first: "Showing the first %{count}."
+        empty: "Nobody matches these choices."
+        name: "Name"
+        login: "Login"
+        email: "Email"
+        places: "Facility places"
+        signed_in: "Last sign-in"
+        never: "Never"
+      back: "← Announcements"
+      index:
+        title: "Announcements"
+        new: "New announcement"
+        limit_html: "Up to %{limit} emails a day, %{left} left today. Change it in %{settings}."
+        settings: "Site settings"
+        empty: "No announcements yet."
+        subject: "Subject"
+        status: "Status"
+        sent: "Sent"
+        sent_of: "%{sent} of %{total}"
+        by: "By"
+        date: "Date"
+      new:
+        title: "New announcement"
+      edit:
+        title: "Edit announcement"
+      form:
+        places: "Where"
+        places_help: "Where the facilities people manage are. Picking a place leaves out people who manage no facility."
+        places_filter: "Find a country or state"
+        campaign: "Campaign or network"
+        campaign_help: "People who manage a facility taking part."
+        any_campaign: "Any campaign"
+        show_who: "Show who"
+        message: "Message"
+        subject: "Subject"
+        body: "Message"
+        body_help: "Write in any language. An English footer with an unsubscribe link is added."
+        audience: "Who gets it"
+        audience_help: "Only verified accounts that haven't turned announcements off."
+        role: "People"
+        signed_in: "Signed in"
+        within_days: "In the last %{count} days"
+        any_time: "Any time"
+        count_html: "People who will get it: %{count}"
+        save: "Save"
+      roles:
+        all: "Everyone"
+        admins: "Admins"
+        editors: "Editors"
+      statuses:
+        draft: "Draft"
+        scheduled: "Scheduled"
+        sending: "Sending"
+        sent: "Sent"
+        canceled: "Canceled"
+      show:
+        scheduled_for_html: "Scheduled for %{time}."
+        unschedule: "Unschedule"
+        send_later: "Or send later (%{zone})"
+        schedule: "Schedule"
+        reschedule: "Change time"
+        schedule_confirm: "Schedule this announcement?"
+        schedule_help: "People are picked when sending starts, so anyone who turns announcements off before then is left out."
+        edit: "Edit"
+        preview_email: "Preview email"
+        send_test: "Send test to me"
+        send_test_title: "Send a copy marked [Test] to %{email}"
+        audience: "Who gets it"
+        will_reach_html: "People who will get it: %{count}"
+        send_now: "Send now"
+        send_confirm: "Send this announcement to %{count} people now?"
+        delete: "Delete draft"
+        delete_confirm: "Delete this draft?"
+        sending_help: "Emails go out a few at a time within the daily limit. A large announcement can take more than one day."
+        cancel: "Stop sending"
+        cancel_confirm: "Stop sending? People not yet emailed won't get it."
+        sent_by: "Started by %{name} on %{date}."
+        preview: "Message"
+        progress:
+          pending: "%{count} waiting"
+          sent: "%{count} sent"
+          failed: "%{count} failed"
+          skipped: "%{count} skipped: turned off or account closed"
+          canceled: "%{count} not sent: stopped"
+    common:
+      administration: Administration
+      back_to_admin: "← Administration"
+      breadcrumb: Breadcrumb
+      actions: Actions
+      edit: Edit
+      edit_named: Edit %{name}
+      cancel: Cancel
+      search: Search
+      clear: Clear
+      no_name: "(no name)"
+      type_status: Type / status
+      previous: Previous
+      next: Next
+      previous_arrow: "← Previous"
+      next_arrow: "Next →"
+      page_of: Page %{page} of %{pages}
+    flash:
+      announcement_already_started: "This announcement already started sending, so nothing more was done."
+      announcement_scheduled: "Scheduled for %{time}."
+      announcement_unscheduled: "No longer scheduled. It's a draft again."
+      announcement_bad_time: "Choose a time at least a few minutes from now and within a year."
+      announcement_saved: "Saved the announcement."
+      announcement_deleted: "Deleted the announcement."
+      announcement_test_sent: "Sent a test to %{email}."
+      announcement_test_failed: "The test email could not be sent. Check the mail settings."
+      announcement_sending: "Sending started. Emails go out a few at a time within today's limit."
+      announcement_canceled: "Stopped. No more emails go out for this announcement."
+      announcement_locked: "This announcement has been sent and can't be changed."
+      suggestion_done: "Marked %{name} as done."
+      suggestion_new: "Moved %{name} back to new."
+      suggestion_deleted: "Deleted the suggestion for %{name}."
+      feedback_done: "Marked the feedback as done."
+      feedback_new: "Moved the feedback back to new."
+      feedback_deleted: "Deleted the feedback."
+      backup_rate_limited: Too many backup requests. Try again in a few minutes.
+      backup_unknown_kind: Unknown backup type.
+      backup_already_queued:
+        database: A database backup is already queued or running.
+        app: A app folder backup is already queued or running.
+      backup_queued:
+        database: Database backup queued. It usually starts within a minute; refresh to see progress.
+        app: App folder backup queued. It usually starts within a minute; refresh to see progress.
+      colors_saved: Facility colors and icons saved.
+      colors_reset: Facility colors and icons reset to defaults.
+      colors_invalid: "Colors must be in #RRGGBB format. Nothing was saved."
+      archive_online: "“%{name}” is back online."
+      archive_deleted: "“%{name}” deleted permanently."
+      archive_trashed: "“%{name}” moved to trash. Deletes on %{date}."
+      archive_restored: "“%{name}” is back in the archive."
+      campaign_created: Campaign created.
+      campaign_saved: Campaign saved.
+      campaign_deleted: Deleted %{name}.
+      campaign_facility_added: Added %{name}.
+      campaign_facility_missing: No facility with that ID.
+      campaign_facility_removed: Removed %{name}.
+      campaign_facilities_none: "No facilities added."
+      campaign_facilities_added:
+        one: "Added %{count} facility."
+        other: "Added %{count} facilities."
+      settings_saved: Site settings saved.
+      user_self_lockout: You cannot remove your own admin access or delete your own account.
+      user_saved: Saved changes for %{login}.
+      user_reset_sent: "Sent a password reset link to %{login} at %{email}."
+      user_reset_no_email: "%{login} has no email address, so no reset link was sent."
+      user_facility_not_found: Facility not found.
+      user_facility_exists: "%{login} already manages %{name}."
+      user_facility_added: "%{login} can now manage %{name}."
+      user_facility_removed: Removed %{name} from %{login}.
+      user_facility_unassigned: That facility was not assigned.
+      user_created: Created %{login}.
+      users_deactivated:
+        one: Deactivated %{count} account.
+        other: Deactivated %{count} accounts.
+    list:
+      announcements:
+        heading: "Announcements"
+        text: "Email news from the admins to users."
+        link: "Announcements"
+      title: Administration
+      stats:
+        heading: "Visitor stats"
+        text: "Visitors, page views, sources, countries and devices for any date range."
+        link: "View visitor stats"
+      activity:
+        heading: Activity
+        text: Recent changes, active editors, stale facilities and what people search for.
+        link: View activity
+      campaigns:
+        heading: Campaigns
+        text: Add disaster and cause campaigns, set their status and choose the facilities taking part.
+        link: Manage campaigns
+      users:
+        heading: Users
+        text: Grant permissions, verify or deactivate accounts, and assign facilities.
+        link: Manage users
+      settings:
+        heading: Site settings
+        text: Announcement banner, branding, contact and donation details, and header quick links.
+        link: Edit site settings
+      categories:
+        heading: Categories
+        text: Manage the categories used for items and services.
+        link: Manage categories
+      colors:
+        heading: Facility colors and icons
+        text: Choose the row color and map icon for each facility type.
+        link: Edit colors and icons
+      data_quality:
+        heading: Data quality
+        text: Find facilities and categories with junk text, missing locations or stale records.
+        link: Review data quality
+      quick_start:
+        heading: Quick start page
+        text: Edit the list of disasters and guides shown on Quick Start.
+        link: Edit Quick start
+      faq:
+        heading: FAQ
+        text: Add, edit and order the questions shown on the Help and FAQ pages.
+        link: Manage questions
+        sections_link: FAQ sections
+      resources:
+        heading: Resources
+        text: Common resources editors can add to a facility (aid received, open stores and similar).
+        link: Manage resources
+      suggestions:
+        heading: "Suggestions and feedback"
+        text: "Organizations visitors suggest and feedback they send from the Contact page."
+        link: "Open suggestions"
+      archive:
+        heading: Archive
+        text: Archived facilities and items are hidden from the site. Bring them back online or move them to the trash.
+        link: Open archive
+      export:
+        heading: Facility export
+        text: Every facility, including closed and private ones, with contacts, campaigns, offers and needs, as an Excel workbook.
+        link: Download XLSX
+      backups:
+        heading: Backups
+        text: Download backups or start a database or app folder backup now.
+        link: View backups
+      mail:
+        heading: Sent mail
+        text: Read the emails the site has sent (caught by the test mail server).
+        link: View sent mail
+    admin_email:
+      subject: "Subject:"
+      body: Body of Email
+    backups:
+      title: Backups
+      description: Download a saved copy of the database or app folder.
+      kinds:
+        database: Database
+        app: App folder
+      schedule:
+        database: Nightly at 02:00 UTC
+        app: Sundays at 03:00 UTC
+        retention_heading: Retention
+        retention: 30 days, with at least the latest 3 backups of each type kept.
+      scheduler_never: The backup scheduler has not reported yet. Backups will appear here after the first successful run.
+      scheduler_late: "The backup scheduler has not reported recently. Last check-in: %{time}."
+      failed:
+        database: Database backup failed on its last attempt. Existing downloads remain available; the scheduler will retry.
+        app: App folder backup failed on its last attempt. Existing downloads remain available; the scheduler will retry.
+      now:
+        heading: Back up now
+        text: Start a backup immediately instead of waiting for the schedule. It usually starts within a minute. Refresh this page to see progress.
+        button:
+          database: Back up database now
+          app: Back up app folder now
+      requests:
+        caption: Recent backup requests
+        requested: Requested
+        by: By
+        status: Status
+        result: Result
+        failed: Failed (%{error})
+      statuses:
+        queued: Queued
+        running: Running
+        done: Done
+        failed: Failed
+      recent:
+        heading: Recent backups
+        empty: No completed backups yet.
+      columns:
+        backup: Backup
+        created: Created (UTC)
+        size: Size
+        download: Download
+      download: Download
+      download_label: Download %{name}
+    data_quality_filters:
+      state: State
+      state_placeholder: e.g. MS
+      county: County/Parish
+      county_placeholder: e.g. Harrison
+      status: Status
+      status_open: Open and other
+      status_closed: Closed only
+      status_all: All
+      apply: Apply filters
+      clear: Clear
+    data_quality:
+      title: Data quality
+      description: Facilities and categories that probably need cleanup. Open a check to review every match, filter it, or download it as a spreadsheet.
+      check: Check
+      records: Records
+      review: Review
+      csv_title: Download %{check} as a spreadsheet
+      show_categories: Show categories
+    data_quality_check:
+      back: "← Data quality"
+      download_csv: Download CSV
+      open_grid: Open in facility grid
+      match:
+        one: "%{number} facility match."
+        other: "%{number} facilities match."
+      empty: Nothing to review with these filters.
+      facility: Facility
+      missing: Missing
+      location: Location
+      updated: Updated
+      pages_label: Result pages
+    facility_colors:
+      title: Facility colors and icons
+      description: Rows in facility and availability lists are shaded by facility type, and each type has an icon on maps and in the color key.
+      type: Facility type
+      color: Color
+      icon: Icon
+      icon_for: "Icon for %{type}"
+      default: Default
+      preview: Preview
+      none: none
+      save: Save
+      reset: Reset all to defaults
+      reset_confirm: Reset every facility type to its default color and icon?
+    mail:
+      title: Sent mail
+      description: Messages caught by the test mail server (Mailpit). They are not delivered to real inboxes.
+      unavailable: The test mail server is not reachable right now. Try again later.
+      recent: Recent messages
+      empty: No messages yet.
+      no_subject: "(no subject)"
+      to_from: To %{to} · From %{from}
+      from: From
+      to: To
+      date: Date
+      not_found: That message could not be found.
+    campaigns:
+      back: "← Campaigns"
+      index:
+        title: Campaigns
+        new: New campaign
+        campaign: Campaign
+        status: Status
+        facilities: Facilities
+        started: Started
+        pages_label: Campaign pages
+        activity: Last activity
+        search_label: Search campaigns
+        search_placeholder: Campaign name
+        status_label: Filter by status
+        all: All
+        empty: No campaigns match.
+      new:
+        title: New campaign
+      edit:
+        eyebrow: Edit campaign
+        view_public: View public page
+        facilities: Facilities
+        add_label: Add a facility by ID
+        add_placeholder: Facility ID, e.g. 355
+        add: Add
+        remove: Remove
+        remove_confirm: Remove %{name} from this campaign?
+        showing_first:
+          one: Showing the first %{count}; see the public page for all.
+          other: Showing the first %{count}; see the public page for all.
+        delete: Delete campaign
+        delete_text: Deletes the campaign and its facility list. Facilities themselves are not changed.
+        delete_confirm: Delete %{name}?
+        bulk_heading: "Add many facilities"
+        bulk_find_label: "Find facilities by name, organization, city or country, or paste facility IDs"
+        bulk_find_placeholder: "e.g. food bank kenya, or 355, 410, 512"
+        bulk_find: "Find"
+        bulk_none: "No facilities outside this campaign match “%{query}”."
+        bulk_found:
+          one: "%{count} facility found."
+          other: "%{count} facilities found."
+        bulk_found_first:
+          one: "%{count} found; showing the first %{shown}. Narrow the search to see the rest."
+          other: "%{count} found; showing the first %{shown}. Narrow the search to see the rest."
+        bulk_select_all: "Select all"
+        bulk_add: "Add selected"
+      form:
+        errors:
+          one: "%{count} problem must be fixed:"
+          other: "%{count} problems must be fixed:"
+        name: Name
+        description: Description
+        status: Status
+        started_on: Start date
+        ended_on: End date
+        network: Network
+        network_help: A network of organizations (co-ops, mutual aid groups) rather than a disaster or cause; listed under Networks.
+        network_status_help: "Networks are always on-going."
+        editors_only: Editors only
+        editors_only_help: Hidden from the public; only editors and admins see it. For communities that could be targeted.
+        create: Create campaign
+        save: Save campaign
+        similar:
+          one: "A campaign with a similar name already exists:"
+          other: "Campaigns with similar names already exist:"
+        similar_help: If it's the same one, open it and add your facilities there instead.
+        create_anyway: Create anyway
+    suggestions:
+      index:
+        title: "Suggestions and feedback"
+        description: "Organizations visitors suggested and feedback they sent from the Contact page. Add the organizations that fit as facilities, then mark them done."
+        kind: "Type"
+        message: "Message"
+        delete_feedback_confirm: "Delete this feedback?"
+        kinds:
+          organization: "Organizations"
+          feedback: "Feedback"
+        filter: Show
+        status:
+          new: New
+          done: Done
+        empty_new: No new suggestions.
+        empty_done: Nothing marked done yet.
+        name: Organization
+        place: Place
+        details: Details
+        contact: Contact
+        received: Received
+        new_facility: Add as a facility
+        mark_done: Mark done
+        mark_new: Move to new
+        delete: Delete
+        delete_confirm: "Delete the suggestion for %{name}?"
+        pages: Pages
+    archive:
+      index:
+        title: Archive
+        description: Archived facilities and items are hidden from the site, along with their needs and availability. Admins can list them with "Show archived". Bring one back online, or delete it to move it to the trash.
+        tabs: Archive or trash
+        tab:
+          archive: Archive
+          trash: Trash
+        trash_note: Each one is deleted for good %{days} days after it is moved to the trash.
+        trash_no_facilities: No facilities in the trash.
+        trash_no_facilities_match: No facilities in the trash match this search.
+        trash_no_items: No items in the trash.
+        trash_no_items_match: No items in the trash match this search.
+        trashed: Trashed
+        deletes_on: Deletes on
+        delete: Delete
+        restore: Restore
+        delete_now: Delete now
+        search_label: Search the archive
+        search_placeholder: Name or ID
+        facilities: Facilities
+        items: Items
+        no_facilities: No archived facilities.
+        no_facilities_match: No archived facilities match this search.
+        no_items: No archived items.
+        no_items_match: No archived items match this search.
+        facility: Facility
+        item: Item
+        country: Country
+        state: State
+        city: City
+        needs_avail: Needs/avail.
+        last_updated: Last updated
+        archived: Archived
+        bring_online: Bring back online
+        confirm_delete_facility: Delete this facility and its needs and availability permanently? This cannot be undone.
+        confirm_delete_item: Delete this item and its needs and availability permanently? This cannot be undone.
+        facility_pages: Archived facility pages
+        item_pages: Archived item pages
+    users:
+      export:
+        sheet_name: "Users"
+        title: "Users"
+        subtitle: "%{count} accounts · %{date}"
+        "yes": "Yes"
+        "no": "No"
+        login: "Login"
+        first_name: "First name"
+        last_name: "Last name"
+        email: "Email"
+        verified: "Verified"
+        deactivated: "Deactivated"
+        privileges: "Privileges"
+        facilities: "Facilities"
+        last_login: "Last login"
+        created: "Created"
+      privilege_names:
+        priv_read: Read
+        priv_write: Write
+        priv_new_shelters: New facilities
+        priv_read_sensitive: Sensitive contacts
+        priv_admin: Admin
+      filters:
+        verified: Verified
+        unverified: Unverified
+        deleted: Deleted
+      index:
+        title: Users
+        description: Grant permissions, verify or deactivate accounts, and assign the facilities each person manages.
+        search_label: Search users
+        search_placeholder: Login, name or email
+        status_label: Account status
+        all_accounts: All accounts
+        count:
+          one: "%{count} user"
+          other: "%{count} users"
+        page_suffix: " · page %{page} of %{pages}"
+        empty: No users match this search.
+        login: Login
+        name: Name
+        email: Email
+        account: Account
+        privileges: Privileges
+        facilities: Facilities
+        last_login: Last login
+        created: Created
+        never: Never
+        no_email: No email
+        pages_label: User pages
+        new_user: New user
+        new_batch: Add testers
+        export: "Download XLSX"
+        deactivate_matching:
+          one: Deactivate %{count} matching account
+          other: Deactivate %{count} matching accounts
+        deactivate_confirm:
+          one: Deactivate %{count} account matching “%{query}”? Admins and your own account are skipped.
+          other: Deactivate %{count} accounts matching “%{query}”? Admins and your own account are skipped.
+      new:
+        title: New user
+        description: The account can sign in right away. No email is sent.
+        errors:
+          one: "%{count} problem must be fixed:"
+          other: "%{count} problems must be fixed:"
+        login: Login
+        login_hint: 3 to 40 letters, numbers or underscores.
+        email: Email
+        email_hint: Optional.
+        firstname: First name
+        lastname: Last name
+        password: Password
+        password_hint: At least 12 characters. Leave blank to generate one.
+        create: Create user
+      new_batch:
+        title: Add testers
+        description: Creates numbered accounts that can sign in right away. No email is sent.
+        invalid: Use a prefix of letters, numbers or underscores and a count from 1 to %{max}.
+        prefix: Login prefix
+        prefix_hint: tester makes tester01, tester02 and so on. Taken logins are skipped.
+        count: How many
+        name: First name
+        name_hint: Optional. Defaults to the prefix.
+        note: Read and New facilities let testers add facilities and edit only their own.
+        create: Create accounts
+      created:
+        title:
+          one: Account created
+          other: "%{count} accounts created"
+        description: Copy these passwords now. They will not be shown again.
+        password: Password
+        download: Download CSV
+        sign_in: "Sign in at %{url}"
+      edit:
+        page_title: Edit user %{login}
+        back: "← Users"
+        eyebrow: Administration · Users
+        last_login: Last login %{date}
+        never: never
+        profile: "Name and email"
+        email_hint: "Leave blank for no email. Changes are logged in the history below."
+        save_profile: "Save name and email"
+        profile_errors:
+          name: "First and last name are required, up to 80 characters each."
+          email_invalid: "That is not a valid email address."
+          email_taken: "Another account already uses that email."
+        password: Password
+        reset_help: "Admins can't see or set passwords. Email a link so the user sets their own; it goes to %{email}."
+        reset_no_email: "This user has no email address,, so a reset link can't be sent."
+        send_reset: Send password reset link
+        send_reset_confirm: "Email a password reset link to %{email}?"
+        access: Access
+        privileges: Privileges
+        own_admin_locked: " (you cannot remove your own admin access)"
+        account: Account
+        verified: Email verified (can sign in)
+        deactivated: Deactivated
+        own_account_locked: " (you cannot deactivate your own account)"
+        save: Save changes
+        facilities: Facilities this user manages
+        no_facilities: No facilities assigned.
+        remove: Remove
+        remove_confirm: Remove %{login} from %{name}?
+        add_label: Add a facility
+        add_placeholder: Facility name or ID
+        find: Find
+        no_candidates: No unassigned facilities match “%{query}”.
+        add: Add
+    stats:
+      index:
+        include_staff: "Include staff visits"
+        title: "Visitor stats"
+        description: "Who visits the public site, read from the web server log every few minutes. Bots and background requests are left out."
+        presets_label: "Date range"
+        presets:
+          today: "Today"
+          yesterday: "Yesterday"
+          7d: "Last 7 days"
+          28d: "Last 28 days"
+          90d: "Last 90 days"
+          this_month: "This month"
+          last_month: "Last month"
+          12m: "Last 12 months"
+        from: "From"
+        to: "To"
+        apply: "Apply"
+        period: "%{from} – %{to}, compared with %{previous_from} – %{previous_to}"
+        active_now:
+          one: "%{count} visitor in the last 30 minutes"
+          other: "%{count} visitors in the last 30 minutes"
+        last_view: "last page view %{time}"
+        tiles:
+          visitors: "Visitors"
+          visits: "Visits"
+          pageviews: "Page views"
+          pages_per_visit: "Pages per visit"
+          avg_duration: "Visit duration"
+          bounce_rate: "Bounce rate"
+        vs_previous: "Change from the previous period"
+        seconds:
+          one: "%{count} sec"
+          other: "%{count} sec"
+        minutes: "%{minutes} min %{seconds} sec"
+        chart_daily: "Visitors and page views per day"
+        chart_hourly: "Visitors and page views per hour"
+        chart_label: "Chart of visitors and page views"
+        point: "%{when}: %{visitors} visitors, %{views} page views"
+        pages:
+          heading: "Top pages"
+          page: "Page"
+        entry_pages:
+          heading: "Landing pages"
+          column: "Page"
+        referrers:
+          heading: "Sources"
+          column: "Site"
+        countries:
+          heading: "Countries"
+          column: "Country"
+        languages:
+          heading: "Languages"
+          column: "Language"
+        devices:
+          heading: "Devices"
+          column: "Device"
+        browsers:
+          heading: "Browsers"
+          column: "Browser"
+        operating_systems:
+          heading: "Operating systems"
+          column: "System"
+        direct: "Direct or unknown"
+        unknown: "Unknown"
+        empty_range: "No visits in this period."
+        not_connected: "No visitor data yet. It appears a few minutes after the web server log is connected."
+        notes: "A visitor is one browser on one day, so someone who comes back on another day counts again. Staff are admins and editors, marked when they sign in on that browser. A visit ends after 30 minutes without a page view. Visit duration runs from the first to the last page view and averages visits of two or more pages; a one-page visit can't be timed and counts as a bounce. Addresses are not stored."
+    activity:
+      index:
+        title: Activity
+        description: How the directory is being kept up to date, and what people look for.
+        stale_note: Stale facilities are open records with no update in 90 days.
+        review_data_quality: Review data quality
+        per_day:
+          heading: Facility updates, last 30 days
+          label: Facility updates per day
+          day: "%{date}: %{number} updates"
+          peak: peak %{number} per day
+        recent:
+          heading: Recent changes
+          empty: No changes recorded yet.
+          unknown_editor: Unknown editor
+          types:
+            Shelter: Facility
+            Need: Need
+            Surplus: Available item
+            Item: Item
+            Category: Category
+        editors:
+          heading: Top editors, 30 days
+          empty: No edits in the last 30 days.
+          deleted_account: Deleted account
+        searches:
+          heading: Top searches, 30 days
+          empty: No searches recorded yet.
+          privacy: Only search words and counts are kept, not who searched.
+          sources:
+            facilities: facilities
+            map: map
+            map_place: map place
+            api_facilities: agent facilities
+            api_availability: agent availability
+            mcp_facilities: MCP facilities
+            mcp_availability: MCP availability
+        agents:
+          heading: Agent requests, 30 days
+          empty: No agent requests yet.
+          channels:
+            api: API
+            mcp: MCP
+          detail: "%{errors} errors · %{ms} ms average"
+          rate_limited: refused, too many requests
+          clients: Clients
+          privacy: Counts per day, tool and client name only; no addresses are kept.
+    settings:
+      edit:
+        email:
+          legend: "Announcement emails"
+          daily_limit: "Emails per day"
+          daily_limit_help: "Most announcement emails sent in one day. The free Mailjet plan allows 200 a day for everything, including password resets. 0 pauses sending."
+        title: Site settings
+        description: Branding, contact and donation details, header quick links and the site-wide announcement.
+        errors:
+          one: "%{count} problem must be fixed before saving:"
+          other: "%{count} problems must be fixed before saving:"
+        save: Save settings
+        banner:
+          legend: Announcement banner
+          help: Shown under the header on every page while enabled and within the optional time window. Visitors can dismiss it; changing the message shows it again.
+          enabled: Show the announcement
+          message: Message
+          message_help: Plain text, up to 280 characters.
+          severity: Importance
+          severity_info: Notice (blue)
+          severity_warning: Important (amber)
+          severity_urgent: Urgent (red)
+          link_text: Link text
+          link_text_placeholder: More information
+          link_url: Link address
+          starts_at: Starts (UTC, optional)
+          ends_at: Ends (UTC, optional)
+        branding:
+          legend: Branding
+          site_name: Header name
+          site_tagline: Header tagline
+          site_tagline_es: Header tagline in Spanish
+          site_tagline_fr: Header tagline in French
+          site_tagline_pt: Header tagline in Brazilian Portuguese
+          site_title: Site title
+          site_title_help: Used in browser tab titles and the footer.
+        stats:
+          legend: Visitor stats
+          staff_ips: Staff addresses
+          staff_ips_help: "Visits from these IP addresses count as staff, like signed-in admins and editors, so Visitor stats can leave them out. One per line; a range like 203.0.113.0/24 works too. Your address now: %{ip}"
+        theme:
+          legend: "Theme"
+          help: "Colors, fonts and corners for the website and for account emails. Picking a website theme previews it on this page; save to apply it for everyone."
+          website: "Website theme"
+          email: "Email theme"
+          preview_email: "Preview email"
+        agents:
+          legend: Agent access (MCP)
+          help: "AI assistants and other agents can search the directory through the MCP server at %{url}. Calls are limited per address and in total; Activity shows how it is used."
+          mcp_enabled: Public MCP server on
+        quick_links:
+          legend: "“Find support” links"
+          label: Links
+          help: One per line as “Label | category search term”, for example “Meals | Meals”. Each link shows available items in categories containing the term; “type:” and a facility type, for example “Medical | type:Medical Facility”, lists facilities of that type instead. Up to 12.
+        about:
+          legend: "About page"
+          help: "The name and phone at the end of the About page. Leave both blank to hide them."
+          name: "Name"
+          phone: "Phone"
+        contact:
+          legend: Contact page
+          general_name: "General inquiries: name"
+          general_email: "General inquiries: email"
+          general_phone: "General inquiries: phone"
+          support_name: "Technical support: name"
+          support_email: "Technical support: email"
+        donate:
+          legend: Donate page
+          payee: Make checks payable to
+          email: Donations email
+          url: Online donation page (optional)
+          address: Mailing address for checks
+          address_help: One line per address line. Leave blank to hide check details.
+  activity_report:
+    tiles:
+      facilities: Facilities
+      open_facilities: Open facilities
+      updated_7_days: Facilities updated (7 days)
+      updated_30_days: Facilities updated (30 days)
+      stale_open: Open but not updated in 90 days
+      conditions_changed_7_days: Needs/availability changed (7 days)
+      new_accounts_30_days: New accounts (30 days)
+      active_editors_30_days: Active editors (30 days)
+  data_quality_report:
+    checks:
+      needs_attention:
+        title: Needs attention
+        description: Facilities missing %{threshold} or more critical details, worst first.
+      missing_address:
+        title: Missing street address
+        description: A place people can visit has no street address, so it cannot be found or mapped precisely.
+        missing: street address
+      missing_town_or_state:
+        title: Missing city, state or country
+        description: City or country is blank, or a US place people can visit has no state, so the facility does not show up in location searches.
+        missing: city, state or country
+      missing_zip:
+        title: Missing ZIP code
+        description: A US facility people can visit has no ZIP code.
+        missing: ZIP code
+      bad_us_zip:
+        title: "US ZIP code not 5 digits"
+        description: "A US facility's ZIP code isn't 5 digits or ZIP+4 (12345-6789), so it may be mistyped."
+        missing: "ZIP code"
+      no_contact:
+        title: No way to contact
+        description: No usable phone number, email, website or client contact.
+        missing: contact details
+      junk_phone:
+        title: Phone field without a usable number
+        description: Main phone is filled in but has fewer than 7 digits or contains a link or email address (for example "SCROLL DOWN" or a website).
+        missing: usable phone
+      unknown_type:
+        title: Facility type unknown
+        description: The type is "Unknown", so the facility cannot be filtered by type.
+        missing: facility type
+      unknown_status:
+        title: Status unknown
+        description: The status is "Unknown", so visitors cannot tell whether it is open.
+        missing: status
+      no_coordinates:
+        title: No map location
+        description: No coordinates; the facility does not appear on the map.
+        missing: map location
+      odd_name:
+        title: Names starting with punctuation or "00"
+        description: Often notes or placeholders written as facility names to sort them to the top.
+      stale:
+        title: Not updated in 3 years
+        description: Records untouched for years may describe closed or changed services.
+      odd_category:
+        title: Category names starting with a digit, "*" or "Z -"
+        description: Prefixes used to force sort order; consider clearer names.
+  themes:
+    relief:
+      name: "Relief green"
+      description: "The original look: deep green with a purple accent."
+    ocean:
+      name: "Ocean"
+      description: "Blue with an orange accent and serif headings."
+    contrast:
+      name: "High contrast"
+      description: "Darker text and lines and square corners, for low vision and bright light."

@@ -1,0 +1,11 @@
+<ul class="hierarchy-items">
+  <% items.each do |item| %>
+    <li class="hierarchy-item">
+      <%= link_to item_path(item), class: "hierarchy-item-link" do %>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5" /></svg><span><%= item.name %></span>
+      <% end %>
+      <% if current_user&.priv_write %><%= link_to render("shared/edit_icon"), edit_item_path(item), class: "action-link icon-action", aria: { label: t(".edit_label", name: item.name) }, title: t(".edit_item") %><% end %>
+    </li>
+  <% end %>
+  <% if items.empty? %><li class="hierarchy-empty"><%= t(".empty") %></li><% end %>
+</ul>

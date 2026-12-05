@@ -1,0 +1,76 @@
+<% content_for :head do %>
+  <%# Lexxy editor styles (MIT), vendored from the lexxy gem. %>
+  <%= stylesheet_link_tag "vendor/lexxy/lexxy-editor", "vendor/lexxy/lexxy-content" %>
+<% end %>
+<%= form_with model: [ :admin, @announcement ], class: "record-form", data: { submit_once: true } do |form| %>
+  <fieldset>
+    <legend><%= t("admin.announcements.form.message") %></legend>
+    <% if @announcement.errors.any? %>
+      <div class="form-errors" role="alert"><ul><% @announcement.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+    <% end %>
+    <div class="form-field">
+      <%= form.label :subject, t("admin.announcements.form.subject") %>
+      <%= form.text_field :subject, maxlength: 200, required: true, autocomplete: "off" %>
+    </div>
+    <div class="form-field">
+      <label for="announcement_body_html"><%= t("admin.announcements.form.body") %></label>
+      <small class="field-help"><%= t("admin.announcements.form.body_help") %></small>
+      <div class="rich-editor" data-controller="rich-editor">
+        <lexxy-editor id="announcement_body_html" name="announcement[body_html]" value="<%= @announcement.body_html %>" class="lexxy-content" attachments="false" aria-label="<%= t("admin.announcements.form.body") %>"></lexxy-editor>
+      </div>
+      <noscript><%= form.text_area :body_html, rows: 16 %></noscript>
+    </div>
+  </fieldset>
+
+  <fieldset data-controller="audience-count" data-audience-count-url-value="<%= audience_count_admin_announcements_path %>" data-audience-count-who-url-value="<%= who_admin_announcements_path %>">
+    <legend><%= t("admin.announcements.form.audience") %></legend>
+    <p class="field-help"><%= t("admin.announcements.form.audience_help") %></p>
+    <% audience = Announcement.clean_audience(@announcement.audience) %>
+    <div class="form-field">
+      <label for="announcement_audience_role"><%= t("admin.announcements.form.role") %></label>
+      <%= select_tag "announcement[audience][role]", options_for_select(Announcement::ROLES.map { |role| [ t("admin.announcements.roles.#{role}"), role ] }, audience["role"]),
+            id: "announcement_audience_role", data: { action: "audience-count#update" } %>
+    </div>
+    <div class="form-field">
+      <label for="announcement_audience_signed_in_days"><%= t("admin.announcements.form.signed_in") %></label>
+      <%= select_tag "announcement[audience][signed_in_days]", options_for_select(Announcement::SIGNED_IN_DAYS.map { |days| [ t("admin.announcements.form.within_days", count: days), days ] }, audience["signed_in_days"]),
+            include_blank: t("admin.announcements.form.any_time"), id: "announcement_audience_signed_in_days", data: { action: "audience-count#update" } %>
+    </div>
+    <% places = Announcement.place_options %>
+    <% if places.any? %>
+      <fieldset class="choice-list audience-places" data-controller="checklist-filter">
+        <legend><%= t("admin.announcements.form.places") %></legend>
+        <p class="field-help"><%= t("admin.announcements.form.places_help") %></p>
+        <label class="visually-hidden" for="audience-place-filter"><%= t("admin.announcements.form.places_filter") %></label>
+        <input autocomplete="off" type="search" id="audience-place-filter" placeholder="<%= t("admin.announcements.form.places_filter") %>"
+               data-action="input->checklist-filter#filter keydown.enter->checklist-filter#pick">
+        <%= hidden_field_tag "announcement[audience][places][]", "", id: nil %>
+        <div class="choice-options">
+          <% places.each do |place| %>
+            <label class="choice-label<%= " audience-state" if place[:state] %>" data-checklist-filter-target="option">
+              <%= check_box_tag "announcement[audience][places][]", place[:key], Array(audience["places"]).include?(place[:key]),
+                    id: "audience_place_#{place[:key].parameterize}", data: { action: "audience-count#update" } %>
+              <%= place[:label] %> <span class="muted">(<%= place[:count] %>)</span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+    <% end %>
+    <% campaigns = Announcement.campaign_options %>
+    <% if campaigns.any? %>
+      <div class="form-field">
+        <label for="announcement_audience_campaign_id"><%= t("admin.announcements.form.campaign") %></label>
+        <small class="field-help"><%= t("admin.announcements.form.campaign_help") %></small>
+        <%= select_tag "announcement[audience][campaign_id]", options_for_select(campaigns.map { |campaign, count| [ "#{campaign.name} (#{count})", campaign.id ] }, audience["campaign_id"]),
+              include_blank: t("admin.announcements.form.any_campaign"), id: "announcement_audience_campaign_id", data: { action: "audience-count#update" } %>
+      </div>
+    <% end %>
+    <p class="audience-count" role="status"><%= t("admin.announcements.form.count_html", count: tag.strong(Announcement.audience_users(audience).count, data: { audience_count_target: "count" })) %>
+      <%= link_to t("admin.announcements.form.show_who"), who_admin_announcements_path(audience: audience), target: "_blank", rel: "noopener", data: { audience_count_target: "who" } %></p>
+  </fieldset>
+
+  <div class="form-actions">
+    <%= form.submit t("admin.announcements.form.save"), class: "btn btn-primary" %>
+    <%= link_to t("admin.common.cancel"), @announcement.persisted? ? admin_announcement_path(@announcement) : admin_announcements_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

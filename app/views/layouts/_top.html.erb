@@ -1,0 +1,78 @@
+<header id="header" class="main-header<%= " signed-out" unless current_user %>">
+  <div class="header-container">
+    <div class="header-bar">
+      <%= link_to root_path, class: "site-brand", aria: { label: t(".home_label", site: site_settings.site_title) } do %>
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span><%= site_settings.site_name %><span class="brand-subtitle"><%= site_settings.localized_tagline %></span></span>
+      <% end %>
+
+      <nav class="main-nav primary-links" aria-label="<%= t(".main_navigation") %>">
+        <%= link_to t(".home"), root_path, class: "main-nav-link", aria: { current: (controller_name == "map" ? "page" : nil) } %>
+        <%= link_to t(".campaigns"), campaigns_path, class: "main-nav-link", aria: { current: (controller_path == "campaigns" && action_name != "networks" ? "page" : nil) } %>
+        <%= link_to t(".networks"), networks_path, class: "main-nav-link", aria: { current: (controller_path == "campaigns" && action_name == "networks" ? "page" : nil) } %>
+        <%= link_to t(".facilities"), { controller: "/facilities", action: "list" }, class: "main-nav-link", aria: { current: (controller_name.in?(%w[facilities shelters]) ? "page" : nil) } %>
+        <%= link_to t(".availability"), { controller: "/conditions", action: "listall" }, class: "main-nav-link", aria: { current: (controller_name == "conditions" ? "page" : nil) } %>
+        <%= link_to t(".categories"), { controller: "/items", action: "list" }, class: "main-nav-link", aria: { current: (controller_name.in?(%w[items categories]) ? "page" : nil) } %>
+        <%# Help & FAQ in the main menu once the FAQ was ready (bug bash 261020-006). %>
+        <%= link_to t(".help"), { controller: "/about", action: "help" }, class: "main-nav-link", aria: { current: (controller_name == "about" && action_name.start_with?("help") ? "page" : nil) } %>
+      </nav>
+
+      <div class="header-actions">
+        <% unless current_user %>
+          <nav class="guest-account-links" aria-label="<%= t(".guest_links") %>">
+            <%= link_to t(".login"), login_user_index_path(return_to: (request.fullpath if request.get? && controller_name != "user")), class: "btn btn-secondary" %>
+            <%= link_to t(".sign_up"), signup_user_index_path, class: "btn btn-primary" %>
+          </nav>
+        <% end %>
+        <details class="header-menu<%= " account-menu" if current_user %>">
+          <% if current_user %>
+            <summary class="avatar" style="background-color: <%= avatar_color(current_user) %>" title="<%= current_user.login %>" aria-label="<%= t(".account_menu", login: current_user.login) %>"><%= user_initials(current_user) %></summary>
+          <% else %>
+            <summary class="menu-button" aria-label="<%= t(".menu") %>"><%= icon "menu-2" %></summary>
+          <% end %>
+          <nav class="top-nav" aria-label="<%= t(".account_links") %>">
+            <% if current_user %>
+              <div class="account-summary">
+                <span class="avatar avatar-large" style="background-color: <%= avatar_color(current_user) %>" aria-hidden="true"><%= user_initials(current_user) %></span>
+                <span class="signed-in-as"><strong><%= [ current_user.firstname, current_user.lastname ].compact_blank.join(" ").presence || current_user.login %></strong>
+                  <span class="muted small"><%= current_user.email %></span></span>
+              </div>
+              <div class="user-nav">
+                <%= link_to t(".my_facilities"), { controller: "/facilities", action: "list", show_only_my: "1" }, class: "nav-link" if current_user.shelters.exists? %>
+                <%= link_to t(".my_favorites"), favorites_path, class: "nav-link" %>
+                <%= link_to t(".saved_searches"), list_searches_path, class: "nav-link" %>
+                <%= link_to t(".preferences"), edit_user_path(current_user), class: "nav-link" %>
+                <%= link_to t(".admin"), "/admin/list", class: "nav-link" if current_user.priv_admin %>
+                <%# Editors without admin reach Data quality here (bug bash 261019-003). %>
+                <%= link_to t(".data_quality"), data_quality_admin_index_path, class: "nav-link" if current_user.priv_write && !current_user.priv_admin %>
+              </div>
+            <% end %>
+            <div class="brand-links">
+              <%= link_to t(".quick_start"), { controller: "/quick/start" }, class: "nav-link" %>
+              <%= link_to t(".about"), { controller: "/about" }, class: "nav-link" %>
+              <%= link_to t(".contact"), { controller: "/about", action: "contact" }, class: "nav-link" %>
+              <%= link_to t(".donate"), { controller: "/about", action: "donate" }, class: "nav-link btn-donate" %>
+            </div>
+            <% if current_user %>
+              <%= link_to t(".log_out"), logout_user_index_path(return_to: (request.fullpath if request.get? && controller_name != "user")), class: "nav-link btn-logout" %>
+            <% end %>
+          </nav>
+        </details>
+      </div>
+    </div>
+
+    <nav class="quick-find" aria-label="<%= t(".find_support") %>">
+      <span class="quick-find-label"><%= t(".find_support_label") %></span>
+      <% site_settings.quick_link_pairs.each do |label, term| %>
+        <%# Labels set in Admin › Settings show in the visitor's language when they have a translation. %>
+        <%= link_to t(".quick_links.#{label.parameterize(separator: "_")}", default: label), quick_link_target(term), class: "quick-find-link highlighted" %>
+      <% end %>
+      <%= link_to t(".supplies"), { controller: "/items", action: "list" }, class: "quick-find-link highlighted" %>
+      <%# In the empty space at the right of this row on wider screens (bug bash 261016-010); phones use the footer link.
+          The note tells visitors they need no account (bug bash 261017-022). %>
+      <%= link_to contact_about_index_path(anchor: "suggest"), class: "btn btn-small header-suggest" do %><span class="header-suggest-label"><%= icon "plus" %> <%= t(".suggest") %></span><span class="header-suggest-note"><%= t(".suggest_note") %></span><% end %>
+    </nav>
+  </div>
+</header>
+
+<!-- Flash messages are rendered by the layout. -->

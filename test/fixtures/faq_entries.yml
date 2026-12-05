@@ -1,0 +1,12 @@
+first_faq_entry:
+  id: 1
+  title: How to help
+  text: Contact a listed facility.
+  faq_category_id: 1
+  position: 1
+another_faq_entry:
+  id: 2
+  title: How to help
+  text: Contact a listed facility.
+  faq_category_id: 1
+  position: 1

@@ -1,0 +1,21 @@
+<% if @resource.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= t(".errors_heading", count: @resource.errors.count) %></h2>
+    <ul>
+      <% @resource.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<!--[form:resource]-->
+<p><label for="resource_name"><%= t(".name") %></label><br>
+<%= form.text_field :name %></p>
+
+<p><label for="resource_kind"><%= t(".kind") %></label><br>
+<%= form.text_field :kind %></p>
+
+<p><label for="resource_notes"><%= t(".notes") %></label><br>
+<%= form.text_area :notes %></p>
+<!--[eoform:resource]-->

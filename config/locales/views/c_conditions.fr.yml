@@ -1,0 +1,338 @@
+fr:
+  conditions:
+    rename_item: "Modifier l’article pour tous"
+    see_item_for_all: "Voir l’article pour tous"
+    condition_detail:
+      not_provided: Non renseigné
+      updated_by: Mis à jour par
+      show_details: Voir les détails
+      edit_condition: Modifier l’article
+    form:
+      fix_errors: "Corrigez ces erreurs :"
+      choose_items: Choisissez des articles existants *
+      filter_items: Filtrer les articles
+      filter_items_placeholder: Filtrer les articles…
+      filter_help: "Tapez une partie d’un nom ; quand il ne reste qu’un article, Entrée le coche."
+      ticked: "Coché : %{name}"
+      network_hint: "« %{name} » est désormais un réseau, pas un article : ajoutez-y l’établissement avec Rejoindre une campagne sur sa page."
+      network_hint_link: "Aller à Rejoindre une campagne"
+      new_items: Articles absents de la liste (un par ligne)
+      choose_item: Choisissez un article existant *
+      select_item: Choisir un article…
+      search_items_placeholder: Tapez pour chercher des articles…
+      no_items_match: Aucun article ne correspond.
+      items_found: "Résultats : %{count}"
+      items_more: "%{shown} sur %{count} affichés. Continuez à taper."
+      quantity_needed: Quantité nécessaire
+      quantity_available: Quantité disponible
+      urgency: Urgence
+      info_source: Source des informations *
+      info_source_placeholder: Source, modifications, contacts…
+      notes: Notes
+      notes_placeholder: Conditionnement, disponibilité locale ou autres détails…
+    item_filter:
+      items: "Articles : %{summary}"
+      find_item: Trouver un article
+      find_item_placeholder: Trouver un article…
+      hint: Choisissez un ou plusieurs articles, puis Appliquer. Entrée applique votre choix ; si la recherche ne laisse qu’un article, Entrée le choisit.
+      no_match: Aucun article ne correspond.
+      apply: Appliquer
+      clear: Effacer
+      selected_items: Articles sélectionnés
+      remove: Retirer %{name}
+      clear_all: Tout effacer
+    edit:
+      edit_need: Modifier le besoin
+      edit_surplus: Modifier la disponibilité
+      save: Enregistrer
+      cancel: Annuler
+      delete: Supprimer l’article pour cet établissement
+      delete_confirm: Supprimer cet article pour cet établissement ? L’établissement est conservé.
+    matches:
+      eyebrow_avail: Qui a besoin de ce que cet établissement a
+      eyebrow_need: Qui a ce dont cet établissement a besoin
+      heading_avail: Correspondances de disponibilité pour %{name}
+      heading_need: Correspondances de besoin pour %{name}
+      back: Retour à l’établissement
+      no_location: Cet établissement n’a pas d’emplacement sur la carte ; les correspondances ne sont donc pas triées par distance.
+      within: "Dans un rayon de :"
+      any_distance: Toute distance
+      none_avail: Aucun besoin correspondant n’a été trouvé dans d’autres établissements.
+      none_need: Aucun article disponible correspondant n’a été trouvé dans d’autres établissements.
+      map_label: Carte des établissements correspondants
+      legend_green: "Vert : établissements correspondants"
+      legend_red: " · rouge : %{name}"
+      unmapped:
+        one: "%{count} correspondance sans emplacement sur la carte figure uniquement dans la liste ci-dessous."
+        other: "%{count} correspondances sans emplacement sur la carte figurent uniquement dans la liste ci-dessous."
+      item: Article
+      needed_by: Besoin chez
+      available_at: Disponible chez
+      location: Emplacement
+      status: Statut
+      urgency_qty: Urgence / qté
+      quantity: Quantité
+      distance: Distance
+      updated: Mis à jour
+      miles:
+        one: "%{count} mi"
+        other: "%{count} mi"
+      km:
+        one: "%{count} km"
+        other: "%{count} km"
+      date_format: "%d/%m/%Y"
+      closest:
+        one: Affichage de la correspondance la plus proche (%{count}).
+        other: Affichage des %{count} correspondances les plus proches.
+    new:
+      needs_several: Indiquer plusieurs nouveaux besoins
+      need_one: Ajouter un besoin
+      avail_several: Nouvelle disponibilité (plusieurs articles)
+      avail_one: Nouvelle disponibilité
+      create_need: Créer le besoin
+      create_avail: Créer la disponibilité
+      cancel: Annuler
+    newlist:
+      corrected_html: "Aucun résultat pour %{typed}. Affichage de %{corrected}."
+      eyebrow: Coordination des ressources
+      count:
+        one: "%{formatted} entrée"
+        other: "%{formatted} entrées"
+      description: Mettez en relation les fournitures et services disponibles avec les besoins locaux. Consultez ci-dessous la liste des disponibilités et des besoins publiés. Cliquez sur un nom de colonne pour trier ; faites glisser les colonnes pour les réorganiser. Faites défiler la liste vers la droite pour voir d’autres colonnes, comme Statut et Dernière mise à jour.
+      showing_html: "Affichage : %{filters}"
+      about_item: "À propos de %{item}"
+      read_more: "En savoir plus"
+      show_all: Afficher tous les articles
+      place_search_label: Lieu ou établissement
+      place_search_placeholder: "Ville, région, pays ou établissement"
+      item_search_label: Trouver un article
+      item_search_placeholder: Article, par exemple eau
+      item_search: Rechercher
+      clear: Effacer
+      no_results: Aucun résultat
+      category: Catégorie
+      item: Article
+      availability_needs: Disponibilités/Besoins
+      updated_by: Mis à jour par
+      actions: Actions
+      save_search: Enregistrer cette recherche
+    show:
+      need: Besoin
+      available: Disponible
+      needed_by_html: Besoin chez %{facility}
+      available_at_html: Disponible chez %{facility}
+      all_facilities: Tous les établissements avec cet article
+      edit: Modifier
+      details: Détails
+      urgency: Urgence
+      quantity_needed: Quantité nécessaire
+      can_buy_local: Achetable sur place
+      quantity_available: Quantité disponible
+      packaged_as: Conditionnement
+      notes: Notes
+      record: Fiche
+      find_matches: Trouver des correspondances pour cet établissement
+      all_conditions: Toutes les disponibilités et tous les besoins
+  conditions_controller:
+    search_missing: Votre demande n’est pas valide ou cette recherche a été supprimée.
+    grid_title: Disponibilités/Besoins
+    grid_title_with_category: "%{title} - %{category}"
+    category_labels:
+      meals: Repas
+      services: Services
+      housing: Logement
+      medical: Médical
+      shelter_supplies: Fournitures d’hébergement
+      clothing: Vêtements
+      volunteers: Bénévoles
+    invalid_id: Désolé, cet identifiant n’est pas valide.
+    show_title:
+      need: "Besoin : %{name}"
+      surplus: "Disponible : %{name}"
+    new_title:
+      need: Nouveau besoin
+      surplus: Nouvelle disponibilité
+    edit_title:
+      need: "Modifier le besoin : %{name}"
+      surplus: "Modifier la disponibilité : %{name}"
+    matches_title:
+      need: Correspondances de besoin pour %{name}
+      surplus: Correspondances de disponibilité pour %{name}
+    created: L’article a bien été créé.
+    partly_created: Certains articles ont été créés, mais des erreurs sont survenues. Vérifiez les résultats.
+    updated: L’article a bien été mis à jour.
+    export:
+      sign_in: Connectez-vous pour télécharger les listes.
+      updated_by: Mis à jour par
+      not_provided: Non renseigné
+      sheet_name: Disponibilités et besoins
+      link: Lien
+  condition_item_filter:
+    all: Tous
+    selected:
+      one: "%{count} sélectionné"
+      other: "%{count} sélectionnés"
+  items:
+    form:
+      errors:
+        one: "%{count} problème doit être corrigé avant l’enregistrement :"
+        other: "%{count} problèmes doivent être corrigés avant l’enregistrement :"
+      name: Nom
+      notes: Notes
+      notes_placeholder: Conditionnement, quantités par palette ou autres détails…
+      categories: Catégories
+      filter_categories: Filtrer les catégories
+      filter_categories_placeholder: Filtrer les catégories…
+    tree_items:
+      edit_label: Modifier %{name}
+      edit_item: Modifier l’article
+      empty: Aucun article dans cette catégorie pour l’instant.
+    tree:
+      label: Catégories et leurs articles
+      find_category: Trouver une catégorie
+      search_placeholder: Rechercher des catégories…
+      total:
+        one: "%{count} catégorie"
+        other: "%{count} catégories"
+      collapse_all: Tout replier
+      items: articles
+      edit_label: Modifier %{name}
+      edit_category: Modifier la catégorie
+      loading: Chargement des articles…
+      browse: Parcourir %{name}
+      no_results: Aucune catégorie correspondante.
+    edit:
+      all_items: "← Tous les articles"
+      eyebrow: Modifier l’article
+      save: Enregistrer
+      cancel: Annuler
+      record: Fiche
+      archive: Archiver cet article
+      archive_confirm: Archiver cet article ? Lui, ses besoins et ses disponibilités seront masqués du site jusqu’à ce qu’un administrateur le remette en ligne depuis Admin › Archives.
+    list:
+      heading: Catégories/Articles
+      intro: Articles suivis dans cette base de données.
+      search_label: Trouver un article
+      search_placeholder: Trouver un article
+      by_category: Articles par catégorie
+      alphabetical: Articles par ordre alphabétique
+      new_item: Nouvel article
+      new_category: Nouvelle catégorie
+      item_name: Nom de l’article
+      category: Catégorie
+      actions: Actions
+      edit: Modifier
+      edit_item: Modifier l’article
+    new:
+      heading: Nouvel article
+      create: Créer
+      back: Retour
+  items_controller:
+    list_title: Articles
+    new_title: Nouvel article
+    edit_title: "Modifier l’article : %{name}"
+    created: L’article a bien été créé.
+    updated: L’article a bien été mis à jour.
+    archived: "« %{name} » archivé. Admin › Archives permet de le remettre en ligne."
+  categories:
+    form:
+      errors:
+        one: "%{count} problème doit être corrigé avant l’enregistrement :"
+        other: "%{count} problèmes doivent être corrigés avant l’enregistrement :"
+      name: Nom
+      notes: Notes
+      items: Articles de cette catégorie
+      items_help: Les articles en gras ne sont dans aucune autre catégorie ; les articles en rouge n’ont aucune catégorie.
+      filter_items: Filtrer les articles
+      filter_items_placeholder: Filtrer les articles…
+    admin:
+      heading: Gérer les catégories
+      name: Nom
+      actions: Actions
+      edit: Modifier
+      new_category: Nouvelle catégorie
+    edit:
+      all_categories: "← Toutes les catégories"
+      eyebrow: Modifier la catégorie
+      save: Enregistrer
+      cancel: Annuler
+      record: Fiche
+    list:
+      heading: Catégories
+      category_name: Nom de la catégorie
+      edit_category: Modifier la catégorie
+      new_category: Nouvelle catégorie
+    new:
+      heading: Nouvelle catégorie
+      create: Créer
+      back: Retour
+  categories_controller:
+    list_title: Catégories
+    new_title: Nouvelle catégorie
+    edit_title: "Modifier la catégorie : %{name}"
+    created: La catégorie a bien été créée.
+    updated: La catégorie a bien été mise à jour.
+  searches:
+    detail:
+      date_format: "%a %d/%m/%Y %H:%M"
+      open_results: Ouvrir les résultats
+    list:
+      heading: Recherches enregistrées
+      empty: Aucune recherche enregistrée pour l’instant. Utilisez « Enregistrer cette recherche » depuis une page de résultats pour enregistrer ses filtres.
+      name: Nom
+      last_updated: Dernière mise à jour
+      link: Lien
+    new:
+      heading: Enregistrer la recherche
+      limit: Vous pouvez enregistrer jusqu’à %{max} recherches
+      save_new: Enregistrer une nouvelle recherche
+      search_name: Nom de la recherche
+      rename_help: En cas de remplacement, un nom saisi ici renomme la recherche ; laissez vide pour garder le nom.
+      full_html: "Vous avez déjà enregistré le maximum de %{max} recherches.<br />\n        Vous devez remplacer ou supprimer une recherche existante<br />\n        avant d’en ajouter une autre."
+      replace: Remplacer la recherche sélectionnée
+      delete: Supprimer la recherche sélectionnée
+      saved_search: Recherche enregistrée
+      back: Revenir sans enregistrer
+      submit: Envoyer
+  searches_controller:
+    option_date_format: " (Dernière mise à jour : %a %d/%m/%Y %H:%M)"
+    choose_action: Choisissez « Enregistrer une nouvelle recherche » ou « Remplacer la recherche sélectionnée ».
+    select_to_delete: Sélectionnez la recherche à supprimer.
+    name_required: Saisissez un nom pour cette recherche.
+    select_to_replace: Sélectionnez la recherche à remplacer.
+    saved: Recherche enregistrée. Toute personne disposant de son lien voit la même liste.
+    save_failed: Échec de l’enregistrement
+    log_in: Connectez-vous pour enregistrer et réutiliser des recherches.
+  quick:
+    start:
+      edit:
+        edit_legend: Modifiez la page ci-dessous
+        page_content: Contenu de la page
+        editor_help: "Utilisez la barre d’outils pour les titres, le gras, les listes et les liens. Les modifications apparaissent sur la page Démarrage rapide après l’enregistrement."
+        save: Enregistrer
+        cancel: Annuler
+      update:
+        blank: La page ne peut pas être vide.
+      index:
+        title: Démarrage rapide
+        eyebrow: Démarrage rapide
+        heading: Catastrophes que nous suivons
+        description_html: Commencez ici pour les opérations de secours en cours, les guides et les ressources. Vous pouvez aussi rechercher des %{facilities}, parcourir les %{conditions} ou utiliser la %{map}.
+        facilities: établissements
+        conditions: Disponibilités/Besoins
+        map: carte
+        edit: Modifier cette page
+    volunteer:
+      categories:
+        heading: "Choisissez le type de bénévolat auquel vous souhaitez participer :"
+        all_html: Ou %{link}.
+        all_link: cliquez ici pour voir toutes les missions de bénévolat
+      list:
+        heading: "Organisations qui ont besoin de bénévoles de type : %{type}"
+        all: Tous
+        back: Cliquez ici pour revenir en arrière et choisir un autre type de bénévolat.
+        hint: Cliquez sur le nom d’un établissement pour en savoir plus.
+        facility: Établissement/Organisation
+        city: Ville
+        state: État
+        main_phone: Téléphone principal

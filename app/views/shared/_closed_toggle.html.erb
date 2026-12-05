@@ -1,0 +1,6 @@
+<%# Signed-in users only: closed facilities are hidden unless asked for (bug bash 261018-012). %>
+<% if current_user %>
+  <%= link_to (show_closed? ? t("shared.closed_toggle.hide") : t("shared.closed_toggle.show")),
+        url_for(link_query_parameters.except("page").merge("show_closed" => (show_closed? ? nil : "1"))),
+        class: "btn btn-secondary", aria: { pressed: show_closed? } %>
+<% end %>

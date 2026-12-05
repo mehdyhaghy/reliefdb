@@ -1,0 +1,51 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1></div>
+  <div class="page-actions"><%= link_to t(".new"), new_admin_campaign_path, class: "btn btn-primary" %></div></div>
+
+<form class="list-search" action="<%= admin_campaigns_path %>" method="get" role="search">
+  <label for="campaign-q"><%= t(".search_label") %></label>
+  <div class="list-search-row">
+    <% if params[:sort].present? %><input type="hidden" name="sort" value="<%= @sort %>"><input type="hidden" name="dir" value="<%= @dir %>"><% end %>
+    <% if @status %><input type="hidden" name="status" value="<%= @status %>"><% end %>
+    <input autocomplete="off" type="search" id="campaign-q" name="q" value="<%= params[:q] %>" placeholder="<%= t(".search_placeholder") %>" maxlength="100">
+    <button class="btn btn-primary" type="submit"><%= icon "search" %> <%= t("admin.common.search") %></button>
+    <%= link_to t("admin.common.clear"), admin_campaigns_path, class: "btn btn-secondary" if params[:q].present? || @status %>
+  </div>
+</form>
+
+<%# Status filter with counts for the current search. %>
+<div class="stats-presets campaign-status-filter" role="group" aria-label="<%= t(".status_label") %>">
+  <% [ [ nil, t(".all"), @status_counts.values.sum ], *Campaign::STATUSES.keys.map { |status| [ status, t(status, scope: "campaign_statuses"), @status_counts[status].to_i ] } ].each do |status, label, count| %>
+    <%= link_to link_query_parameters.except("page", "status").merge("status" => status).compact, class: "stats-preset#{" is-current" if @status == status}", "aria-current": (@status == status ? "true" : nil) do %><%= label %> <span class="count-badge"><%= count %></span><% end %>
+  <% end %>
+</div>
+
+<% if @campaigns.empty? %>
+  <p class="muted"><%= t(".empty") %></p>
+<% else %>
+<div class="table-scroll">
+<table class="admin-table card-table">
+  <thead><tr>
+    <%= render "shared/sort_header", key: "name", label: t(".campaign"), sorts: Admin::CampaignsController::SORTS %>
+    <%= render "shared/sort_header", key: "status", label: t(".status"), sorts: Admin::CampaignsController::SORTS %>
+    <%= render "shared/sort_header", key: "facilities", label: t(".facilities"), sorts: Admin::CampaignsController::SORTS %>
+    <%= render "shared/sort_header", key: "started", label: t(".started"), sorts: Admin::CampaignsController::SORTS %>
+    <%= render "shared/sort_header", key: "activity", label: t(".activity"), sorts: Admin::CampaignsController::SORTS %>
+    <th><span class="visually-hidden"><%= t("admin.common.actions") %></span></th>
+  </tr></thead>
+  <tbody>
+    <% @campaigns.each do |campaign| %>
+      <tr>
+        <td><%= link_to campaign.name, campaign_path(campaign) %></td>
+        <td data-label="<%= t(".status") %>"><span class="badge campaign-status campaign-status-<%= campaign.status %>"><%= campaign.status_label %></span></td>
+        <td data-label="<%= t(".facilities") %>"><%= @counts[campaign.id].to_i %></td>
+        <td data-label="<%= t(".started") %>"><%= campaign.started_on ? l(campaign.started_on, format: :grid) : "—" %></td>
+        <td data-label="<%= t(".activity") %>"><%= (at = @activity[campaign.id]) ? l(at.to_date, format: :grid) : "—" %></td>
+        <td><%= link_to t("admin.common.edit"), edit_admin_campaign_path(campaign), class: "btn btn-secondary btn-small", aria: { label: t("admin.common.edit_named", name: campaign.name) } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>
+<% end %>
+<%= render "shared/pager", page: @page, pages: @pages, label: t(".pages_label") %>

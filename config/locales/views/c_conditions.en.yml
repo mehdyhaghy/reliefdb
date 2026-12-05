@@ -1,0 +1,338 @@
+en:
+  conditions:
+    rename_item: "Edit item for all"
+    see_item_for_all: "See item for all"
+    condition_detail:
+      not_provided: Not provided
+      updated_by: Updated By
+      show_details: Show details
+      edit_condition: Edit condition
+    form:
+      fix_errors: "Please fix these errors:"
+      choose_items: Choose existing items *
+      filter_items: Filter items
+      filter_items_placeholder: Filter items…
+      filter_help: "Type part of a name; when one item is left, Enter ticks it."
+      ticked: "Ticked: %{name}"
+      network_hint: "“%{name}” is a network now, not an item: add the facility to it with Join campaign on its page."
+      network_hint_link: "Go to Join campaign"
+      new_items: Items not in the list (one per line)
+      choose_item: Choose an existing item *
+      select_item: Select item...
+      search_items_placeholder: Type to search items…
+      no_items_match: No items match.
+      items_found: "Matches: %{count}"
+      items_more: "Showing %{shown} of %{count}. Keep typing."
+      quantity_needed: Quantity needed
+      quantity_available: Quantity available
+      urgency: Urgency
+      info_source: Information Source *
+      info_source_placeholder: Document source, changes, contacts...
+      notes: Notes
+      notes_placeholder: Packaging, local availability, or other details...
+    item_filter:
+      items: "Items: %{summary}"
+      find_item: Find an item
+      find_item_placeholder: Find an item…
+      hint: Choose one or more items, then Apply. Enter applies your choice; if the search leaves one item, Enter picks it.
+      no_match: No items match.
+      apply: Apply
+      clear: Clear
+      selected_items: Selected items
+      remove: Remove %{name}
+      clear_all: Clear all
+    edit:
+      edit_need: Edit Need
+      edit_surplus: Edit Surplus
+      save: Save Changes
+      cancel: Cancel
+      delete: Delete item for this facility
+      delete_confirm: Delete this item for this facility? The facility stays.
+    matches:
+      eyebrow_avail: Who needs what this facility has
+      eyebrow_need: Who has what this facility needs
+      heading_avail: Availability matches for %{name}
+      heading_need: Need matches for %{name}
+      back: Back to facility
+      no_location: This facility has no map location, so matches are not sorted by distance.
+      within: "Within:"
+      any_distance: Any distance
+      none_avail: No matching needs were found at other facilities.
+      none_need: No matching available items were found at other facilities.
+      map_label: Map of matching facilities
+      legend_green: "Green: matching facilities"
+      legend_red: " · red: %{name}"
+      unmapped:
+        one: "%{count} match without a map location are listed below only."
+        other: "%{count} matches without a map location are listed below only."
+      item: Item
+      needed_by: Needed by
+      available_at: Available at
+      location: Location
+      status: Status
+      urgency_qty: Urgency / qty
+      quantity: Quantity
+      distance: Distance
+      updated: Updated
+      miles:
+        one: "%{count} mi"
+        other: "%{count} mi"
+      km:
+        one: "%{count} km"
+        other: "%{count} km"
+      date_format: "%-m/%-d/%Y"
+      closest:
+        one: Showing the closest %{count} match.
+        other: Showing the closest %{count} matches.
+    new:
+      needs_several: List Several New Needs
+      need_one: Add a need
+      avail_several: New availability (several items)
+      avail_one: New availability
+      create_need: Create need
+      create_avail: Create availability
+      cancel: Cancel
+    newlist:
+      corrected_html: "No matches for %{typed}. Showing %{corrected}."
+      eyebrow: Resource coordination
+      count:
+        one: "%{formatted} entry"
+        other: "%{formatted} entries"
+      description: Connect available supplies and services with local needs. See list of posted availabilities and needs below. Click a column name to sort; drag columns to reorder. Scroll right inside the list to see more columns, like Status and Last Update.
+      showing_html: "Showing: %{filters}"
+      about_item: "About %{item}"
+      read_more: "Read more"
+      show_all: Show all items
+      place_search_label: Place or facility
+      place_search_placeholder: "City, region, country or facility"
+      item_search_label: Find an item
+      item_search_placeholder: Item, for example water
+      item_search: Search
+      clear: Clear
+      no_results: No results found
+      category: Category
+      item: Item
+      availability_needs: Availability/Needs
+      updated_by: Updated By
+      actions: Actions
+      save_search: Save this search
+    show:
+      need: Need
+      available: Available
+      needed_by_html: Needed by %{facility}
+      available_at_html: Available at %{facility}
+      all_facilities: All facilities with this item
+      edit: Edit
+      details: Details
+      urgency: Urgency
+      quantity_needed: Quantity needed
+      can_buy_local: Can be bought locally
+      quantity_available: Quantity available
+      packaged_as: Packaged as
+      notes: Notes
+      record: Record
+      find_matches: Find matches for this facility
+      all_conditions: All availability and needs
+  conditions_controller:
+    search_missing: Either Your Request Was Invalid or That Search Has Been Removed
+    grid_title: Availability/Needs
+    grid_title_with_category: "%{title} - %{category}"
+    category_labels:
+      meals: Meals
+      services: Services
+      housing: Housing
+      medical: Medical
+      shelter_supplies: Shelter Supplies
+      clothing: Clothing
+      volunteers: Volunteers
+    invalid_id: I Am Sorry, But That Is Not A Valid ID
+    show_title:
+      need: "Need: %{name}"
+      surplus: "Surplus: %{name}"
+    new_title:
+      need: New need
+      surplus: New availability
+    edit_title:
+      need: "Edit Need: %{name}"
+      surplus: "Edit Availability: %{name}"
+    matches_title:
+      need: Need matches for %{name}
+      surplus: Availability matches for %{name}
+    created: Condition was successfully created.
+    partly_created: Some conditions were created, but errors were encountered. Double-check results.
+    updated: Condition was successfully updated.
+    export:
+      sign_in: Sign in to download lists.
+      updated_by: Updated By
+      not_provided: Not provided
+      sheet_name: Availability and needs
+      link: Link
+  condition_item_filter:
+    all: All
+    selected:
+      one: "%{count} selected"
+      other: "%{count} selected"
+  items:
+    form:
+      errors:
+        one: "%{count} problem must be fixed before saving:"
+        other: "%{count} problems must be fixed before saving:"
+      name: Name
+      notes: Notes
+      notes_placeholder: Packaging, pallet quantities, or other details…
+      categories: Categories
+      filter_categories: Filter categories
+      filter_categories_placeholder: Filter categories…
+    tree_items:
+      edit_label: Edit %{name}
+      edit_item: Edit item
+      empty: No items in this category yet.
+    tree:
+      label: Categories and their items
+      find_category: Find a category
+      search_placeholder: Search categories…
+      total:
+        one: "%{count} categories"
+        other: "%{count} categories"
+      collapse_all: Collapse all
+      items: items
+      edit_label: Edit %{name}
+      edit_category: Edit category
+      loading: Loading items…
+      browse: Browse %{name}
+      no_results: No matching categories.
+    edit:
+      all_items: "← All items"
+      eyebrow: Edit item
+      save: Save changes
+      cancel: Cancel
+      record: Record
+      archive: Archive this item
+      archive_confirm: Archive this item? It and its needs and availability will be hidden from the site until an admin brings it back online from Admin › Archive.
+    list:
+      heading: Categories/Items
+      intro: Items tracked in this database.
+      search_label: Find an item
+      search_placeholder: Find an item
+      by_category: View Items by Category
+      alphabetical: View Items Alphabetically
+      new_item: New Item
+      new_category: New Category
+      item_name: Item Name
+      category: Category
+      actions: Actions
+      edit: Edit
+      edit_item: Edit item
+    new:
+      heading: New item
+      create: Create
+      back: Back
+  items_controller:
+    list_title: Items
+    new_title: New Item
+    edit_title: "Edit Item: %{name}"
+    created: Item was successfully created.
+    updated: Item was successfully updated.
+    archived: "“%{name}” archived. Admin › Archive brings it back online."
+  categories:
+    form:
+      errors:
+        one: "%{count} problem must be fixed before saving:"
+        other: "%{count} problems must be fixed before saving:"
+      name: Name
+      notes: Notes
+      items: Items in this category
+      items_help: Bold items are not in any other category; red items have no category at all.
+      filter_items: Filter items
+      filter_items_placeholder: Filter items…
+    admin:
+      heading: Manage categories
+      name: Name
+      actions: Actions
+      edit: Edit
+      new_category: New category
+    edit:
+      all_categories: "← All categories"
+      eyebrow: Edit category
+      save: Save changes
+      cancel: Cancel
+      record: Record
+    list:
+      heading: Categories
+      category_name: Category Name
+      edit_category: Edit category
+      new_category: New category
+    new:
+      heading: New category
+      create: Create
+      back: Back
+  categories_controller:
+    list_title: Categories
+    new_title: New Category
+    edit_title: "Edit Category: %{name}"
+    created: Category was successfully created.
+    updated: Category was successfully updated.
+  searches:
+    detail:
+      date_format: "%a, %m/%d/%Y %I:%M %p)"
+      open_results: Open results
+    list:
+      heading: Saved searches
+      empty: No saved searches yet. Use “Save this search” from a results page to save its filters.
+      name: Name
+      last_updated: Last updated
+      link: Link
+    new:
+      heading: Save search
+      limit: You May Save Up To %{max} Searches
+      save_new: Save a new search
+      search_name: Search name
+      rename_help: When replacing, a name here renames the search; leave it blank to keep the name.
+      full_html: "You Have Already Saved The Maximum %{max} Searches <br />\n        You Must Either Replace An Existing Search or <br />\n        Delete A Search Before You Can Add Another One"
+      replace: Replace selected search
+      delete: Delete selected search
+      saved_search: Saved search
+      back: Go back without saving
+      submit: Submit
+  searches_controller:
+    option_date_format: " (Last Updated %a, %m/%d/%Y %I:%M %p)"
+    choose_action: You Must Choose 'Save New Search' or 'Replace Existing Search'
+    select_to_delete: You Must Select A Search To Delete
+    name_required: You Must Enter A Name For This Search
+    select_to_replace: You Must Select The Search To Be Replaced
+    saved: Search saved. Anyone with its link sees the same list.
+    save_failed: Save Failed
+    log_in: Log in to save and reuse searches.
+  quick:
+    start:
+      edit:
+        edit_legend: Edit The Page Below
+        page_content: Page content
+        editor_help: "Use the toolbar for headings, bold, lists and links. Changes show on the Quickstart page after you save."
+        save: Save
+        cancel: Cancel
+      update:
+        blank: The page can't be empty.
+      index:
+        title: Quick start
+        eyebrow: Quick start
+        heading: Disasters we are tracking
+        description_html: Start here for current relief efforts, guides and resources. You can also search %{facilities}, browse %{conditions}, or use the %{map}.
+        facilities: Facilities
+        conditions: Availability/Needs
+        map: map
+        edit: Edit this page
+    volunteer:
+      categories:
+        heading: "Please select a category of volunteering in which you'd like to participate:"
+        all_html: Or %{link}.
+        all_link: click here to see all volunteering opportunities
+      list:
+        heading: "Organizations which need volunteers of type: %{type}"
+        all: All
+        back: Click here to go back and select a different volunteering category.
+        hint: Click on a facility name for more details about that facility.
+        facility: Facility/Organization
+        city: City
+        state: State
+        main_phone: Main Phone

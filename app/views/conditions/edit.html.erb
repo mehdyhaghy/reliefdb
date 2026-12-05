@@ -1,0 +1,27 @@
+<div class="compact-form">
+  <!-- Simple Header -->
+  <div class="form-header">
+    <% if @condition.class == Need %>
+      <h1><%= icon "alert-triangle", class: "text-orange" %> <%= t(".edit_need") %></h1>
+      <p><strong><%= @condition.item.name %></strong> • <%= @condition.shelter.name %><%= render "conditions/rename_item", item: @condition.item, see_all: true %></p>
+    <% else %>
+      <h1><%= icon "box", class: "text-green" %> <%= t(".edit_surplus") %></h1>
+      <p><strong><%= @condition.item.name %></strong> • <%= @condition.shelter.name %><%= render "conditions/rename_item", item: @condition.item, see_all: true %></p>
+    <% end %>
+  </div>
+
+  <!-- Form -->
+  <%= form_with model: @condition, url: condition_path(@condition), method: :patch, local: true, class: "simple-form" do |form| %>
+    <%= render partial: "form", locals: { form: form } %>
+
+    <!-- Actions -->
+    <div class="form-footer">
+      <%= form.submit t(".save"), class: "btn-save" %>
+      <%= link_to t(".cancel"), (params[:return_to_shelter] == "1" ? shelter_path(@condition.shelter_id) : session["return-to"] || conditions_path), class: "btn-cancel" %>
+
+    </div>
+  <% end %>
+  <% if current_user && (current_user.priv_admin || current_user.priv_write) %>
+  <%= button_to t(".delete"), condition_path(@condition), method: :delete, class: "btn-delete", form: { class: "delete-record" }, data: { controller: "confirm", confirm_message_value: t(".delete_confirm"), action: "click->confirm#ask" } %>
+  <% end %>
+</div>

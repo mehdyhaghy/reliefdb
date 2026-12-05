@@ -1,0 +1,8 @@
+<h1><%= t(".heading") %></h1>
+
+<%= form_with model: @category, url: categories_path, method: :post, local: true, class: "record-form" do |form| %>
+  <%= render partial: "form", locals: { form: form } %>
+  <%= form.submit t(".create"), class: "btn btn-primary" %>
+<% end %>
+
+<%= link_to t(".back"), action: "list" %>

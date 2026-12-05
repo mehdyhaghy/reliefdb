@@ -1,0 +1,178 @@
+fr:
+  activerecord:
+    attributes:
+      shelter:
+        town: Ville
+        name: Nom
+        country: Pays
+        state: État
+        zip: "Code postal"
+        waiting_list: Liste d’attente
+        fee_amount: Montant des frais
+        client_contact_name: Nom du contact pour les usagers
+      user:
+        login: Identifiant
+        firstname: Prénom
+        lastname: Nom
+        email: Courriel
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        country: Pays
+      org_suggestion:
+        name: Nom de l’organisation
+        place: Ville et pays
+        website: Site web
+        details: Détails
+        contact: Votre courriel
+      campaign:
+        name: Nom
+        slug: Slug
+        status: Statut
+        description: Description
+        ended_on: Terminée le
+      faq_entry:
+        title: Titre
+        text: Texte
+        position: Position
+        created_at: Créé le
+        updated_at: Mis à jour le
+        lock_version: Version de verrouillage
+      faq_category:
+        name: Nom
+        position: Position
+        created_at: Créé le
+        updated_at: Mis à jour le
+        lock_version: Version de verrouillage
+    errors:
+      models:
+        org_suggestion:
+          attributes:
+            details:
+              too_many_links: peut contenir au plus 3 liens
+        shelter:
+          attributes:
+            fee_amount:
+              fee_required: Le montant des frais doit être indiqué
+            client_contact_name:
+              client_contact_required: Le nom du contact pour les usagers doit être indiqué
+            zip:
+              us_zip: "doit compter 5 chiffres ou ZIP+4, par exemple 02134 ou 02134-1234"
+              postal_code: "ne peut contenir que des lettres, des chiffres, des espaces et des tirets"
+        user:
+          attributes:
+            password:
+              too_many_bytes: doit faire au plus 72 octets
+        campaign:
+          attributes:
+            ended_on:
+              after_start: doit être postérieure à la date de début
+        site_setting:
+          attributes:
+            contact_general_email:
+              not_email: doit être une adresse électronique
+            contact_support_email:
+              not_email: doit être une adresse électronique
+            donate_email:
+              not_email: doit être une adresse électronique
+            banner_message:
+              required_for_banner: est obligatoire pour afficher l’annonce
+            donate_url:
+              not_web_address: doit être une adresse web commençant par http:// ou https://
+            banner_link_url:
+              not_web_address: doit être une adresse web commençant par http:// ou https://
+            quick_links:
+              too_many_links: peut contenir au plus 12 liens
+              bad_line: "doit comporter un « Libellé | terme de recherche » par ligne (vérifiez : %{line})"
+              too_long_parts: les libellés peuvent faire jusqu’à 40 caractères et les termes de recherche jusqu’à 100
+            staff_ips:
+              too_many: peut contenir au plus 50 adresses
+              bad_address: "doit contenir des adresses IP, une par ligne (vérifiez : %{value})"
+            banner_ends_at:
+              after_start: doit être postérieure à l’heure de début
+  levels:
+    quantity:
+      needed: Besoin
+      available: Disponible
+    facility_type:
+      unknown: Inconnu
+      shelter: Hébergement d’urgence
+      walk_in_resource: Accueil sur place
+      warehouse: Entrepôt
+      donor: Donateur
+      unassigned_region_area: Région/zone non attribuée
+      info_hotline: Info/Ligne d’assistance
+      animal_shelter: Refuge pour animaux
+      supply_pod: Point de distribution
+      school: École
+      open_business: Commerce ouvert*
+      volunteer_camp: Camp de bénévoles
+      family_individual: Famille/Particulier
+      medical_facility: Établissement médical
+      database_training_admin: Formation/Admin de la base de données
+    status:
+      unknown: Inconnu
+      open: Ouvert
+      standby: En attente
+      closed: Fermé
+    red_cross_status:
+      unknown: Inconnu
+      red_cross_shelter: Hébergement de la Croix-Rouge
+      within_10_min: À moins de 10 min
+      have_contacted: Contactée
+      have_not_contacted: Non contactée
+    urgency:
+      very_urgent: Très urgent
+      urgent: Urgent
+      average: Normal
+      not_urgent: Pas urgent
+    crate_preference:
+      unknown: Inconnu
+      individual_only: À l’unité seulement
+      crates_or_individual: En caisses ou à l’unité
+      prefer_crates: De préférence en caisses
+      crates_only: En caisses seulement
+    can_buy_local:
+      unknown: Inconnu
+      'no': Non
+      'yes': Oui
+      difficult: Difficile
+    yes_no_unknown:
+      unknown: Inconnu
+      'no': Non
+      'yes': Oui
+  campaign_statuses:
+    active: Active
+    ongoing: En cours
+    archived: Archivée
+  grid_columns:
+    facility:
+      name: Nom
+      org: Org.
+      main_phone: Téléphone principal
+      state: État
+      country: Pays
+      region: Région
+      county: Comté
+      city: Ville
+      status: Statut
+      last_update: Dernière mise à jour
+      last_item_update: Dernière mise à jour d’article
+      type: Type
+      address: Adresse
+      website: Site web
+    condition:
+      name: Nom
+      org: Org.
+      state: État
+      city: Ville
+      status: Statut
+      main_phone: Téléphone principal
+      county: Comté
+      last_update: Dernière mise à jour
+      category: Catégorie
+      item: Article
+      needed: Besoin
+      available: Disponible
+      urgency: Urgence
+      country: Pays
+      website: Site web

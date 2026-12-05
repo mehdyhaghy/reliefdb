@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="<%= SiteLanguage.tag(I18n.locale) %>" data-theme="<%= site_settings.theme %>">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<%= render "layouts/seo" %>
+<%= csrf_meta_tags %>
+<%= csp_meta_tag %>
+<%# Chrome origin trial token for WebMCP (agent tools), registered for this site's origin. %>
+<% if ENV["WEBMCP_ORIGIN_TRIAL_TOKEN"].present? %><meta http-equiv="origin-trial" content="<%= ENV["WEBMCP_ORIGIN_TRIAL_TOKEN"] %>"><% end %>
+
+<!-- AG Grid - Enterprise Grade DataGrid -->
+<script src="https://cdn.jsdelivr.net/npm/ag-grid-community@36.3.0/dist/ag-grid-community.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@36.3.0/styles/ag-grid.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@36.3.0/styles/ag-theme-material.css">
+
+<%# After signing in or out, the tab's remembered list searches, filters and columns are cleared
+    before the lists read them (bug bash 261016-027). %>
+<% if flash[:clear_tab_state] %><script nonce="<%= content_security_policy_nonce %>">try { Object.keys(sessionStorage).filter(function (key) { return key.indexOf("grid-") === 0 }).forEach(function (key) { sessionStorage.removeItem(key) }) } catch (e) {}</script><% end %>
+<%= yield :head %>
+<%= ui_strings_tag %>
+<%= javascript_importmap_tags %>
+<%= render "layouts/ga" if optional_cookies? %>
+
+<%= stylesheet_link_tag "tailwind", "application" %>
+
+</head>
+<body class="relief-app" data-controller="password-visibility">
+<a class="skip-link" href="#main"><%= t(".skip_link") %></a>
+<%= render "layouts/cookie_banner" %>
+
+<div id="contents">
+  <% if not @noheader %>
+  <%= render "layouts/top" %>
+  <% end %>
+  <%= render "layouts/announcement" %>
+  <%= render "layouts/suggestions_banner" %>
+
+  <!-- Toast Notification -->
+  <% if flash[:alert] %>
+      <p role="alert"><%= flash[:alert] %></p>
+    <% end %>
+  <% if flash[:notice] %>
+    <div id="toast-notification" class="toast-notification">
+      <div class="toast-content">
+        <%= icon "circle-check" %>
+        <span><%= flash[:notice] %></span>
+      </div>
+    </div>
+  <% end %>
+
+  <main id="main" tabindex="-1">
+    <%= yield %>
+  </main>
+</div>
+
+<footer class="site-footer"><span><%= site_settings.site_title %> · <%= link_to t("layouts.footer.suggest"), contact_about_index_path(anchor: "suggest") %> · <%= link_to t("layouts.footer.cookies"), cookie_policy_path %></span><%= render "layouts/language_picker" %><span><%= t("layouts.footer.tagline") %></span></footer>
+
+</body>
+</html>

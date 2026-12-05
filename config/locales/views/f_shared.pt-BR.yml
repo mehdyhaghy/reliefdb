@@ -1,0 +1,15 @@
+pt-BR:
+  exports:
+    count:
+      facility:
+        one: "%{count} estabelecimento"
+        other: "%{count} estabelecimentos"
+      entry:
+        one: "%{count} registro"
+        other: "%{count} registros"
+    first_rows: "primeiros %{limit} de %{total} (refine os filtros para ver o restante)"
+    exported_on: "exportado em %{date}"
+  user_ui_errors:
+    prohibited:
+      one: "%{count} erro impediu que este usuário fosse salvo:"
+      other: "%{count} erros impediram que este usuário fosse salvo:"

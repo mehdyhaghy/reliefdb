@@ -1,0 +1,18 @@
+<nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to "← #{@shelter.name}", shelter_path(@shelter) %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= @shelter.name %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+
+<%= form_with url: quickupdate_shelter_path(@shelter), method: :patch, local: true, data: { controller: "quick-edit" } do %>
+  <section class="content-card" aria-labelledby="needs-heading">
+    <h2 id="needs-heading"><%= t(".needs") %> <span class="count-badge"><%= @needs.size %></span></h2>
+    <% if @needs.any? %><%= render "quickedit_rows", conditions: @needs, kind: :need %><% else %><p class="muted"><%= t(".no_needs") %></p><% end %>
+  </section>
+  <section class="content-card" aria-labelledby="available-heading">
+    <h2 id="available-heading"><%= t(".available") %> <span class="count-badge"><%= @surpluses.size %></span></h2>
+    <% if @surpluses.any? %><%= render "quickedit_rows", conditions: @surpluses, kind: :surplus %><% else %><p class="muted"><%= t(".nothing_available") %></p><% end %>
+  </section>
+  <div class="form-actions-bar">
+    <%= submit_tag t(".save"), class: "btn btn-primary" %>
+    <%= link_to t(".cancel"), shelter_path(@shelter), class: "btn btn-secondary" %>
+  </div>
+<% end %>

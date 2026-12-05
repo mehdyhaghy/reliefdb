@@ -1,0 +1,27 @@
+<div class="page-heading"><div><h1><%= t(".heading") %></h1></div></div>
+<% if @facilities.empty? && @networks.empty? %>
+  <p class="muted"><%= t(".empty") %></p>
+<% end %>
+<% if @facilities.any? %>
+  <section class="content-card" aria-labelledby="favorite-facilities">
+    <h2 id="favorite-facilities"><%= t(".facilities") %> <span class="count-badge"><%= @facilities.size %></span></h2>
+    <ul class="ranked-list">
+      <% @facilities.each do |shelter| %>
+        <li><span><%= link_to shelter.name, shelter_path(shelter) %>
+          <span class="muted small"><%= [ shelter.town, shelter.state, shelter.country ].compact_blank.join(", ") %></span></span>
+          <%= button_to t(".remove"), remove_favorite_path(kind: "facility", id: shelter), method: :delete, class: "btn btn-secondary" %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+<% if @networks.any? %>
+  <section class="content-card" aria-labelledby="favorite-networks">
+    <h2 id="favorite-networks"><%= t(".networks") %> <span class="count-badge"><%= @networks.size %></span></h2>
+    <ul class="ranked-list">
+      <% @networks.each do |network| %>
+        <li><span><%= link_to network.name, campaign_path(network) %></span>
+          <%= button_to t(".remove"), remove_favorite_path(kind: "network", id: network), method: :delete, class: "btn btn-secondary" %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

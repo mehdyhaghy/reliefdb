@@ -1,0 +1,16 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("faq_shared.back"), list_faq_categories_path %></nav>
+<h1><%= t(".heading") %></h1>
+
+<%= form_with model: @faq_category, url: faq_category_path(@faq_category), method: :patch, local: true, class: "record-form" do |form| %>
+  <%= render partial: "form", locals: { form: form } %>
+  <%= form.submit t(".submit"), class: "btn btn-primary" %>
+<% end %>
+
+<div class="danger-zone">
+  <% if @faq_category.faq_entries.any? %>
+    <p class="muted"><%= t(".delete_blocked", count: @faq_category.faq_entries.size) %></p>
+  <% else %>
+    <%= button_to t(".delete"), faq_category_path(@faq_category), method: :delete, class: "btn-delete",
+          data: { controller: "confirm", confirm_message_value: t(".confirm_delete", name: @faq_category.name), action: "click->confirm#ask" } %>
+  <% end %>
+</div>

@@ -1,0 +1,69 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.announcements.back"), admin_announcements_path %></nav>
+<%# Every button here submits once: a double click sends one request (data-submit-once), and the server answers a repeat with the announcement's state. %>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.announcements.statuses.#{@announcement.status}") %></p><h1><%= @announcement.subject %></h1></div>
+  <div class="page-actions">
+    <% if @announcement.editable? %>
+      <%= link_to t(".edit"), edit_admin_announcement_path(@announcement), class: "btn btn-secondary" %>
+    <% end %>
+    <%= link_to t(".preview_email"), preview_admin_announcement_path(@announcement), class: "btn btn-secondary", target: "_blank", rel: "noopener" %>
+    <%= button_to t(".send_test"), send_test_admin_announcement_path(@announcement), class: "btn btn-secondary", form_class: "inline-form",
+          form: { data: { submit_once: true } }, title: t(".send_test_title", email: current_user.email) %>
+  </div>
+</div>
+
+<% audience = Announcement.clean_audience(@announcement.audience) %>
+<% zone = Announcement.zone %>
+<section class="announcement-audience" aria-labelledby="audience-heading">
+  <h2 id="audience-heading"><%= t(".audience") %></h2>
+  <p>
+    <%= t("admin.announcements.roles.#{audience["role"]}") %>
+    <% if audience["signed_in_days"] %>· <%= t("admin.announcements.form.within_days", count: audience["signed_in_days"]) %><% end %>
+    <% if audience["places"] %>· <%= Announcement.place_labels(audience["places"]).join("; ") %><% end %>
+    <% if audience["campaign_id"] %>· <%= Campaign.find_by(id: audience["campaign_id"])&.name %><% end %>
+    · <%= link_to t("admin.announcements.form.show_who"), who_admin_announcements_path(id: @announcement.id), target: "_blank", rel: "noopener" %>
+  </p>
+  <% if @announcement.editable? %>
+    <p><%= t(".will_reach_html", count: tag.strong(@audience_count)) %></p>
+    <% if @announcement.status == "scheduled" %>
+      <p class="announcement-scheduled"><%= t(".scheduled_for_html", time: tag.strong(l(@announcement.scheduled_at.in_time_zone(zone), format: :long))) %></p>
+      <%= button_to t(".unschedule"), unschedule_admin_announcement_path(@announcement), class: "btn btn-secondary", form: { data: { submit_once: true } } %>
+    <% end %>
+    <% if @audience_count.positive? %>
+      <div class="announcement-send">
+        <%= button_to t(".send_now"), deliver_admin_announcement_path(@announcement), class: "btn btn-primary",
+              form: { data: { submit_once: true } },
+              data: { controller: "confirm", confirm_message_value: t(".send_confirm", count: @audience_count), action: "click->confirm#ask" } %>
+        <%= form_with url: schedule_admin_announcement_path(@announcement), method: :post, class: "announcement-schedule", data: { submit_once: true } do %>
+          <label for="scheduled_at"><%= t(".send_later", zone: zone.name) %></label>
+          <div class="list-search-row">
+            <%= datetime_local_field_tag :scheduled_at, (@announcement.scheduled_at || 1.day.from_now.change(min: 0)).in_time_zone(zone).strftime("%Y-%m-%dT%H:%M"),
+                  min: Time.current.in_time_zone(zone).strftime("%Y-%m-%dT%H:%M"), required: true %>
+            <%= submit_tag @announcement.status == "scheduled" ? t(".reschedule") : t(".schedule"), class: "btn btn-secondary",
+                  data: { controller: "confirm", confirm_message_value: t(".schedule_confirm"), action: "click->confirm#ask" } %>
+          </div>
+          <small class="field-help"><%= t(".schedule_help") %></small>
+        <% end %>
+      </div>
+    <% end %>
+    <%= button_to t(".delete"), admin_announcement_path(@announcement), method: :delete, class: "btn btn-secondary", form: { data: { submit_once: true } },
+          data: { controller: "confirm", confirm_message_value: t(".delete_confirm"), action: "click->confirm#ask" } if @announcement.status == "draft" %>
+  <% else %>
+    <ul class="announcement-progress">
+      <% AnnouncementRecipient::STATUSES.each do |status| %>
+        <% next unless @counts[status].to_i.positive? %>
+        <li><%= t(".progress.#{status}", count: @counts[status]) %></li>
+      <% end %>
+    </ul>
+    <% if @announcement.status == "sending" %>
+      <p class="field-help"><%= t(".sending_help") %></p>
+      <%= button_to t(".cancel"), cancel_admin_announcement_path(@announcement), class: "btn btn-secondary", form: { data: { submit_once: true } },
+            data: { controller: "confirm", confirm_message_value: t(".cancel_confirm"), action: "click->confirm#ask" } %>
+    <% end %>
+    <p class="muted"><%= t(".sent_by", name: @announcement.sent_by&.login.to_s, date: l(@announcement.started_at.in_time_zone(zone), format: :short)) if @announcement.started_at %></p>
+  <% end %>
+</section>
+
+<section aria-labelledby="preview-heading">
+  <h2 id="preview-heading"><%= t(".preview") %></h2>
+  <div class="announcement-preview lexxy-content"><%= sanitize(@announcement.body_html, tags: Announcement::TAGS, attributes: %w[href]) %></div>
+</section>

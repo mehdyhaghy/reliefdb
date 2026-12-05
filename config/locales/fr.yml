@@ -1,0 +1,18 @@
+fr:
+  countries:
+    worldwide: "Monde entier"
+  date:
+    formats:
+      grid: "%-d %b %Y"
+      long: "%-d %B %Y"
+  time:
+    formats:
+      long: "%-d %B %Y %H:%M %Z"
+  layouts:
+    footer:
+      cookies: "Cookies"
+      suggest: "Suggérer une organisation"
+      language: Langue
+      tagline: Relier les communautés à l’aide locale.
+  records:
+    updated_on: "Mis à jour le %{date}"

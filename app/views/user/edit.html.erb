@@ -1,0 +1,9 @@
+<h1><%= t(".heading") %></h1>
+<%= head_helper error: true %>
+<%= form_tag edit_user_path(current_user) do %>
+  <%= render partial: "edit", locals: { user: @user, submit: false } %>
+  <%= render "email_preferences/fields", user: @user %>
+  <%= form_input :submit_button, "change_settings", class: "two_columns" %>
+<% end %>
+<p><%= link_to t(".change_password"), change_password_user_index_path %></p>
+<%= button_to t(".deactivate"), delete_user_index_path, method: :post %>

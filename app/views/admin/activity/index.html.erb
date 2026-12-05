@@ -1,0 +1,94 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+
+<ul class="stat-tiles">
+  <% @tiles.each do |label, value| %>
+    <li class="stat-tile"><span class="stat-value"><%= number_with_delimiter(value) %></span><span class="stat-label"><%= label %></span></li>
+  <% end %>
+</ul>
+<p class="small muted"><%= t(".stale_note") %> <%= link_to t(".review_data_quality"), data_quality_admin_index_path %>.</p>
+
+<div class="facility-layout">
+  <div class="facility-main">
+    <section class="content-card" aria-labelledby="per-day-heading">
+      <h2 id="per-day-heading"><%= t(".per_day.heading") %></h2>
+      <% peak = [ @per_day.map(&:last).max.to_i, 1 ].max %>
+      <ol class="day-bars" aria-label="<%= t(".per_day.label") %>">
+        <% @per_day.each do |date, count| %>
+          <li title="<%= l(date, format: :grid) %>: <%= count %>">
+            <span class="day-bar" style="height: <%= (count * 100 / peak).clamp(count.positive? ? 4 : 0, 100) %>%"></span>
+            <span class="visually-hidden"><%= t(".per_day.day", date: l(date, format: :grid), number: count) %></span>
+          </li>
+        <% end %>
+      </ol>
+      <p class="small muted"><%= l(@per_day.first.first, format: :grid) %> – <%= l(@per_day.last.first, format: :grid) %> · <%= t(".per_day.peak", number: peak) %></p>
+    </section>
+
+    <section class="content-card" aria-labelledby="recent-heading">
+      <h2 id="recent-heading"><%= t(".recent.heading") %></h2>
+      <% if @recent.empty? %>
+        <p class="muted"><%= t(".recent.empty") %></p>
+      <% else %>
+        <ol class="history-list activity-feed">
+          <% @recent.each do |entry| %>
+            <% path = { "Shelter" => ->(id) { shelter_path(id) }, "Need" => ->(id) { condition_path(id) }, "Surplus" => ->(id) { condition_path(id) },
+                        "Item" => ->(id) { item_path(id) }, "Category" => ->(id) { category_path(id) } }[entry.objtype] %>
+            <li>
+              <span class="history-meta">
+                <%= updated_stamp(entry.timestamp) %> ·
+                <%= editor_name(entry.updated_by_user).presence || t(".recent.unknown_editor") %> ·
+                <%= entry.objtype.present? ? t(".recent.types.#{entry.objtype}", default: entry.objtype) : entry.objtype %>
+                <%= path && !entry.update_desc.to_s.include?("Deleted") ? link_to("##{entry.objid}", path.call(entry.objid)) : "##{entry.objid}" %>
+              </span>
+              <div class="history-desc"><%= sanitize(entry.update_desc.to_s.truncate(600), tags: %w[b strong br], attributes: []) %></div>
+            </li>
+          <% end %>
+        </ol>
+      <% end %>
+    </section>
+  </div>
+
+  <aside class="facility-side">
+    <section class="content-card" aria-labelledby="editors-heading">
+      <h2 id="editors-heading"><%= t(".editors.heading") %></h2>
+      <% if @editors.empty? %><p class="muted"><%= t(".editors.empty") %></p><% else %>
+        <ol class="ranked-list">
+          <% @editors.each do |user, count| %>
+            <li><span><%= user ? link_to(editor_name(user).presence || user.login, edit_admin_user_path(user)) : t(".editors.deleted_account") %></span><span class="count-badge"><%= count %></span></li>
+          <% end %>
+        </ol>
+      <% end %>
+    </section>
+    <section class="content-card" aria-labelledby="searches-heading">
+      <h2 id="searches-heading"><%= t(".searches.heading") %></h2>
+      <% if @searches.empty? %><p class="muted"><%= t(".searches.empty") %></p><% else %>
+        <ol class="ranked-list">
+          <% @searches.each do |search| %>
+            <li><span><%= search.term %> <span class="muted small"><%= t(".searches.sources.#{search.source}", default: "") if SearchTerm::SOURCES.include?(search.source) %></span></span><span class="count-badge"><%= search.searches_count %></span></li>
+          <% end %>
+        </ol>
+      <% end %>
+      <p class="small muted"><%= t(".searches.privacy") %></p>
+    </section>
+    <section class="content-card" aria-labelledby="agents-heading">
+      <h2 id="agents-heading"><%= t(".agents.heading") %></h2>
+      <% if @agent_tools.empty? %><p class="muted"><%= t(".agents.empty") %></p><% else %>
+        <ol class="ranked-list">
+          <% @agent_tools.each do |channel, tool, calls, errors, average_ms| %>
+            <li><span><%= tool == AgentCall::RATE_LIMITED ? t(".agents.rate_limited") : tool %>
+              <span class="muted small"><%= t(".agents.channels.#{channel}", default: channel) %> · <%= t(".agents.detail", errors: number_with_delimiter(errors), ms: number_with_delimiter(average_ms)) %></span></span>
+              <span class="count-badge"><%= number_with_delimiter(calls) %></span></li>
+          <% end %>
+        </ol>
+        <h3><%= t(".agents.clients") %></h3>
+        <ol class="ranked-list">
+          <% @agent_clients.each do |client, calls| %>
+            <li><span><%= client %></span><span class="count-badge"><%= number_with_delimiter(calls) %></span></li>
+          <% end %>
+        </ol>
+      <% end %>
+      <p class="small muted"><%= t(".agents.privacy") %></p>
+    </section>
+  </aside>
+</div>

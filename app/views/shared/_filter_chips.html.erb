@@ -1,0 +1,15 @@
+<%# Active filters beside the count; data_grid.js removes them and refreshes this from the server. %>
+<% chips = grid_filter_chips(columns, names) %>
+<% search = params[:q].to_s.strip.first(100) %>
+<span class="filter-chips" data-grid-chips>
+  <% if search.present? %>
+    <% label = t("shared.filter_chips.search", value: search.truncate(40)) %>
+    <button type="button" class="filter-chip" data-param="q" aria-label="<%= t("shared.filter_chips.remove", filter: label) %>"><%= label %> <span aria-hidden="true">×</span></button>
+  <% end %>
+  <% chips.each do |key, label| %>
+    <button type="button" class="filter-chip" data-filter-key="<%= key %>" aria-label="<%= t("shared.filter_chips.remove", filter: label) %>"><%= label %> <span aria-hidden="true">×</span></button>
+  <% end %>
+  <% if search.present? || chips.any? %>
+    <button type="button" class="link-button filter-chips-clear" data-clear-all><%= t("shared.filter_chips.clear_all") %></button>
+  <% end %>
+</span>

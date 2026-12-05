@@ -1,0 +1,20 @@
+<h1><%= t(".title") %></h1>
+<div class="admin-sections">
+  <section class="admin-section"><h2><%= t(".activity.heading") %></h2><p><%= t(".activity.text") %></p><%= link_to t(".activity.link"), admin_activity_path, class: "btn btn-primary" %></section>
+  <section class="admin-section"><h2><%= t(".stats.heading") %></h2><p><%= t(".stats.text") %></p><%= link_to t(".stats.link"), admin_stats_path, class: "btn btn-primary" %></section>
+  <section class="admin-section"><h2><%= t(".users.heading") %></h2><p><%= t(".users.text") %></p><%= link_to t(".users.link"), admin_users_path, class: "btn btn-primary" %></section>
+  <section class="admin-section"><h2><%= t(".settings.heading") %></h2><p><%= t(".settings.text") %></p><%= link_to t(".settings.link"), edit_admin_settings_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".campaigns.heading") %></h2><p><%= t(".campaigns.text") %></p><%= link_to t(".campaigns.link"), admin_campaigns_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".categories.heading") %></h2><p><%= t(".categories.text") %></p><%= link_to t(".categories.link"), admin_categories_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".colors.heading") %></h2><p><%= t(".colors.text") %></p><%= link_to t(".colors.link"), facility_colors_admin_index_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".data_quality.heading") %></h2><p><%= t(".data_quality.text") %></p><%= link_to t(".data_quality.link"), data_quality_admin_index_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".quick_start.heading") %></h2><p><%= t(".quick_start.text") %></p><%= link_to t(".quick_start.link"), edit_quick_start_index_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".faq.heading") %></h2><p><%= t(".faq.text") %></p><%= link_to t(".faq.link"), list_faq_entries_path, class: "btn btn-secondary" %> <%= link_to t(".faq.sections_link"), list_faq_categories_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".resources.heading") %></h2><p><%= t(".resources.text") %></p><%= link_to t(".resources.link"), list_resources_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".suggestions.heading") %> <span class="count-badge"><%= OrgSuggestion.pending.count %></span></h2><p><%= t(".suggestions.text") %></p><%= link_to t(".suggestions.link"), admin_suggestions_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".archive.heading") %></h2><p><%= t(".archive.text") %></p><%= link_to t(".archive.link"), admin_archive_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".export.heading") %></h2><p><%= t(".export.text") %></p><%= link_to admin_facilities_export_path, class: "btn btn-secondary", rel: "nofollow" do %><%= icon "download" %> <%= t(".export.link") %><% end %></section>
+  <section class="admin-section"><h2><%= t(".backups.heading") %></h2><p><%= t(".backups.text") %></p><%= link_to t(".backups.link"), admin_backups_path, class: "btn btn-primary" %></section>
+  <section class="admin-section"><h2><%= t(".announcements.heading") %></h2><p><%= t(".announcements.text") %></p><%= link_to t(".announcements.link"), admin_announcements_path, class: "btn btn-secondary" %></section>
+  <section class="admin-section"><h2><%= t(".mail.heading") %></h2><p><%= t(".mail.text") %></p><%= link_to t(".mail.link"), admin_mail_path, class: "btn btn-secondary" %></section>
+</div>

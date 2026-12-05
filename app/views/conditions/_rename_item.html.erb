@@ -1,0 +1,9 @@
+<%# Editors can edit an item where they meet it (bug bash 261017-010): its name and explanation
+    change for every facility listing it, and saving comes back here. The record's edit page also
+    links to every facility listing the item. %>
+<% if item && Item.coordinator?(current_user) %>
+  · <%= link_to edit_item_path(item, return_to: request.fullpath), class: "small rename-item" do %><%= icon "pencil" %> <%= t("conditions.rename_item") %><% end %>
+<% end %>
+<% if item && local_assigns[:see_all] %>
+  · <%= link_to t("conditions.see_item_for_all"), { controller: "/conditions", action: "list", item: item.id }, class: "small see-item" %>
+<% end %>

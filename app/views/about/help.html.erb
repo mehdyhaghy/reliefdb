@@ -1,0 +1,38 @@
+<% @title = t(".title") %>
+<div class="content-page">
+  <header class="page-heading">
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1><%= t(".heading_html") %></h1>
+    <p class="page-description"><%= t(".description") %></p>
+  </header>
+
+  <nav class="content-toc" aria-label="<%= t(".toc_label") %>">
+    <h2><%= t(".toc_label") %></h2>
+    <ul>
+      <li><a href="#faq"><%= t(".faq_heading") %></a></li>
+      <li><a href="#entering-facilities"><%= t(".entering_heading") %></a></li>
+      <li><a href="#list-guides"><%= t(".guides_heading") %></a></li>
+    </ul>
+  </nav>
+
+  <section class="content-section" id="faq">
+    <h2><%= t(".faq_heading") %></h2>
+    <% if current_user&.priv_admin %><p class="content-edit"><%= link_to(list_faq_entries_path, class: "btn btn-secondary btn-small") { safe_join([ icon("pencil"), " ", t(".edit_faq") ]) } %></p><% end %>
+    <%= render "about/faq_list" %>
+    <p><%= t(".faq_more_html", email_link: link_to(t(".email_us"), "mailto:#{admin_email}")) %></p>
+  </section>
+
+  <section class="content-section" id="entering-facilities">
+    <h2><%= t(".entering_heading") %></h2>
+    <%= editable_text "help_entering" %>
+  </section>
+
+  <section class="content-section" id="list-guides">
+    <h2><%= t(".guides_heading") %></h2>
+    <ul>
+      <li><%= link_to t(".guide_facilities"), controller: "about", action: "help", id: "facility" %></li>
+      <li><%= link_to t(".guide_conditions"), controller: "about", action: "help", id: "conditions" %></li>
+      <li><%= link_to t(".guide_search"), controller: "about", action: "help", id: "search" %></li>
+    </ul>
+  </section>
+</div>

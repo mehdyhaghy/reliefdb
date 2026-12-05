@@ -1,0 +1,14 @@
+/*
+ * Tailwind CSS v4 build (tailwindcss-rails): theme tokens and utility classes.
+ * Built to app/assets/builds/tailwind.css and loaded before stylesheets/application.css,
+ * which styles the app's own classes with these tokens.
+ * Preflight is left out on purpose: the app's stylesheet sets its own base styles.
+ * Utilities are generated only for classes found in views, components and helpers.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../../views";
+@source "../../components";
+@source "../../helpers";
+@import "./themes.css";

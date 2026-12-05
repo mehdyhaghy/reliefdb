@@ -1,0 +1,6 @@
+<%# Excel download of the list on screen. The grid script adds its current filters and sort
+    when clicked; without script the link carries the page's own parameters. Signed-in only. %>
+<% if current_user %>
+  <%= link_to url_for(link_query_parameters.except("page", "linesperpage").merge(controller: list_controller, action: "list", format: :xlsx)),
+        class: "btn btn-secondary", data: { grid_export: true }, title: t(".title") do %><%= icon "file-spreadsheet" %> <%= t(".label") %><% end %>
+<% end %>

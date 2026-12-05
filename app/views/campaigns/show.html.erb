@@ -1,0 +1,87 @@
+<nav class="breadcrumb" aria-label="<%= t(".breadcrumb") %>"><%= @campaign.network? ? link_to(t(".all_networks"), networks_path) : link_to(t(".all"), campaigns_path) %></nav>
+<%# Title and description on the left, the map on the right (bug bash 261011-112, 261015-01). %>
+<div class="campaign-top<%= " has-map" if @map_points.present? %>">
+  <div class="campaign-intro">
+    <header class="facility-header">
+      <div class="facility-badges"><%# Networks and disasters are never labeled past (bug bash 261017-013, 261017-024). %>
+      <% if @campaign.network? %><span class="badge campaign-status campaign-status-network"><%= t("campaigns.network") %></span>
+      <% elsif !@campaign.past? %><span class="badge campaign-status campaign-status-<%= @campaign.status %>"><%= @campaign.status_label %></span><% end %></div>
+      <h1><%= @campaign.name %></h1>
+      <p class="facility-updated">
+        <%# Network pages name the network (bug bash 261017-015). %>
+        <%= @campaign.network? ? t(".taking_part_network", count: @total, name: network_title(@campaign)) : t(".taking_part", count: @total) %><% if @campaign.started_on %> · <%= t(".since", date: l(@campaign.started_on, format: :grid)) %><% end %><% if @campaign.ended_on %> · <%= t(".ended", date: l(@campaign.ended_on, format: :grid)) %><% end %>.
+        <%# Points to the list under the map (bug bash 261016-03, on causes too). %>
+        <% if @total.positive? %><%= link_to t(".see_list"), "#facilities-heading" %><% end %>
+      </p>
+      <div class="facility-actions">
+        <%# With the map beside the title, its "Larger map" link opens the full map instead. %>
+        <% if @map_points.blank? %><%= link_to map_path(campaign: @campaign.slug), class: "btn btn-secondary" do %><%= icon "map" %> <%= t(".view_on_map") %><% end %><% end %>
+        <% if @total.positive? %><%= link_to campaign_path(@campaign, format: :pdf), class: "btn btn-secondary", rel: "nofollow", target: "_blank",
+                                             title: t(".pdf_title") do %><%= icon "file-type-pdf" %> <%= t(".pdf") %><% end %><% end %>
+        <% if Item.coordinator?(current_user) %><%= link_to edit_admin_campaign_path(@campaign), class: "btn btn-secondary" do %><%= icon "pencil" %> <%= t(".edit") %><% end %><% end %>
+        <% if @campaign.network? %><%= render "favorites/button", record: @campaign, kind: "network" %><% end %>
+      </div>
+    </header>
+    <% if @campaign.description.present? %>
+      <section class="content-card"><div class="long-text"><%= simple_format(localize_site_links(@campaign.description)) %></div></section>
+    <% end %>
+  </div>
+  <% if @map_points.present? %>
+    <%= render "shared/leaflet_assets" %>
+    <div class="campaign-map-box">
+      <div class="matches-map campaign-map" role="region" aria-label="<%= t(".map_label") %>" data-controller="matches-map"
+           data-matches-map-points-value="<%= @map_points.to_json %>" data-matches-map-home-value="[]" data-matches-map-radius-miles-value="0"></div>
+      <%= link_to map_path(campaign: @campaign.slug), class: "small" do %><%= icon "map" %> <%= t(".larger_map") %><% end %>
+    </div>
+  <% end %>
+</div>
+
+<section aria-labelledby="facilities-heading">
+  <h2 id="facilities-heading"><%= t(".facilities_heading") %></h2>
+  <%= render "shared/closed_toggle" %>
+  <% if @memberships.empty? %>
+    <p class="muted"><%= t(".empty") %></p>
+  <% else %>
+    <% if @total > @memberships.size %>
+      <p class="list-filter-note"><%= t(".more_in_list_html", shown: number_with_delimiter(@memberships.size), list: link_to(t(".facilities_list"), { controller: "/facilities", action: "list", campaign: @campaign.slug })) %></p>
+    <% end %>
+    <%# Same look as the Facilities list: data_grid.js turns this table into a sortable, filterable grid. %>
+    <%# Country follows State on every campaign (bug bash 261116-001); networks show it instead of notes (261020-002), and their own grid key keeps saved column choices apart. %>
+    <% network = @campaign.network? %>
+    <%# Filters the rows as you type by name and place (bug bash 261114-001). %>
+    <div class="list-search-row item-search">
+      <label class="visually-hidden" for="campaign-facility-search"><%= t(".search_label") %></label>
+      <input autocomplete="off" type="search" id="campaign-facility-search" placeholder="<%= t(".search_placeholder") %>" maxlength="100" data-grid-quick-filter data-url-param="q">
+    </div>
+    <%# Rows take their facility type's color, with the key above them (bug bash 261114-002). %>
+    <%= render "shelters/facility_type_legend", link: false, types: @memberships.map { |membership| membership.shelter.read_attribute(:facility_type) }.uniq %>
+    <table class="data-grid" data-grid-key="<%= network ? "network-facilities" : "campaign-facilities" %>" data-total="<%= @memberships.size %>">
+      <caption class="visually-hidden"><%= t(".facilities_heading") %></caption>
+      <thead><tr>
+        <th scope="col" data-filter-key="shelters.name"><%= t(".col_name") %></th>
+        <th scope="col" data-quick-filter="false"><%= t(".col_type") %></th>
+        <th scope="col" data-filter-key="shelters.town"><%= t(".col_city") %></th>
+        <th scope="col"><%= t(".col_state") %></th>
+        <th scope="col" data-filter-key="shelters.country"><%= t(".col_country") %></th>
+        <th scope="col" data-quick-filter="false"><%= t(".col_status") %></th>
+        <th scope="col" data-quick-filter="false"><%= t(".col_joined") %></th>
+        <% unless network %><th scope="col" data-filter-key="campaign_memberships.notes" data-quick-filter="false"><%= t(".col_notes") %></th><% end %>
+      </tr></thead>
+      <tbody>
+        <% @memberships.each do |membership| %>
+          <% shelter = membership.shelter %>
+          <tr class="facility-type-row" style="background-color: <%= shelter.facility_type.bgcolor %>">
+            <td data-label="<%= t(".col_name") %>"><%= link_to shelter.name, shelter_path(shelter), class: "condition-name" %></td>
+            <td data-label="<%= t(".col_type") %>"><%= shelter.facility_type.to_s %></td>
+            <td data-label="<%= t(".col_city") %>"><%= shelter.town.to_s.strip %></td>
+            <td data-label="<%= t(".col_state") %>"><%= shelter.state_label.to_s.strip %></td>
+            <td data-label="<%= t(".col_country") %>"><%= shelter.country_name %></td>
+            <td data-label="<%= t(".col_status") %>"><%= shelter.status.to_s %></td>
+            <td data-label="<%= t(".col_joined") %>"><%= l(membership.joined_at.to_date, format: :grid) if membership.joined_at %></td>
+            <% unless network %><td data-label="<%= t(".col_notes") %>"><%= truncate(membership.notes.to_s, length: 120) %></td><% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</section>

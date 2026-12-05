@@ -1,0 +1,6 @@
+<%# Admins only: archived records are hidden unless asked for (trashed ones always are). %>
+<% if current_user&.priv_admin %>
+  <%= link_to (show_archived? ? t("shared.archived_toggle.hide") : t("shared.archived_toggle.show")),
+        url_for(link_query_parameters.except("page").merge("show_archived" => (show_archived? ? nil : "1"))),
+        class: "btn btn-secondary", aria: { pressed: show_archived? } %>
+<% end %>

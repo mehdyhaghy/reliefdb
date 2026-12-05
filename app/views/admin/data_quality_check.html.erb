@@ -1,0 +1,44 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t(".back"), data_quality_admin_index_path(@report.filters.compact_blank) %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.data_quality.title") %></p><h1><%= @check.title %></h1>
+  <p class="page-description"><%= @check.description %></p></div>
+  <div class="page-actions">
+    <%= link_to admin_data_quality_check_path(@check.key, @report.filters.compact_blank.merge(format: :csv)), class: "btn btn-secondary" do %><%= icon "file-spreadsheet" %> <%= t(".download_csv") %><% end %>
+    <% if @check.key == :missing_address %>
+      <%= link_to t(".open_grid"), { controller: "/facilities", action: "list", hidden: "", state: @report.filters[:state].presence,
+            grid_filters: { "shelters.address" => { filterType: "text", type: "blank" } }.to_json }, class: "btn btn-secondary" %>
+    <% end %>
+  </div>
+</div>
+
+<%= render "admin/data_quality_filters", url: admin_data_quality_check_path(@check.key) %>
+
+<p class="map-status"><%= t(".match", count: @total, number: number_with_delimiter(@total)) %></p>
+<% if @records.empty? %>
+  <p class="muted"><%= t(".empty") %></p>
+<% else %>
+  <div class="table-scroll">
+  <table class="admin-table dq-table card-table">
+    <thead><tr><th scope="col"><%= t(".facility") %></th><th scope="col"><%= t(".missing") %></th><th scope="col"><%= t(".location") %></th><th scope="col"><%= t("admin.common.type_status") %></th><th scope="col"><%= t(".updated") %></th><th scope="col"><span class="visually-hidden"><%= t("admin.common.actions") %></span></th></tr></thead>
+    <tbody>
+      <% @records.each do |record| %>
+        <tr>
+          <td><%= link_to record.name.presence || t("admin.common.no_name"), shelter_path(record) %><% if record.organization.present? %><br><span class="small muted"><%= record.organization %></span><% end %></td>
+          <td data-label="<%= t(".missing") %>"><% missing = @missing.fetch(record.id, []) %><% if missing.any? %><span class="dq-missing"><%= missing.size %></span> <%= missing.join(", ") %><% else %>—<% end %></td>
+          <td data-label="<%= t(".location") %>"><%= [ record.town, record.parish, record.state ].map { |v| v.to_s.strip }.reject(&:blank?).join(", ").presence || "—" %></td>
+          <td data-label="<%= t("admin.common.type_status") %>"><%= record.facility_type.to_s %> · <%= record.status.to_s %></td>
+          <td data-label="<%= t(".updated") %>"><%= updated_stamp(record.updated_at) %></td>
+          <td><%= link_to t("admin.common.edit"), edit_shelter_path(record), class: "btn btn-secondary btn-small" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+  <% pages = (@total / DataQualityReport::PER_PAGE.to_f).ceil %>
+  <% if pages > 1 %>
+    <nav class="pager" aria-label="<%= t(".pages_label") %>">
+      <%= link_to t("admin.common.previous_arrow"), admin_data_quality_check_path(@check.key, @report.filters.compact_blank.merge(page: @page - 1)), class: "btn btn-secondary" if @page > 1 %>
+      <span class="muted small"><%= t("admin.common.page_of", page: @page, pages: pages) %></span>
+      <%= link_to t("admin.common.next_arrow"), admin_data_quality_check_path(@check.key, @report.filters.compact_blank.merge(page: @page + 1)), class: "btn btn-secondary" if @page < pages %>
+    </nav>
+  <% end %>
+<% end %>

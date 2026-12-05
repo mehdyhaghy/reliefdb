@@ -1,0 +1,33 @@
+<%# In the order of the public FAQ, with arrows to reorder and Delete on the edit page (bug bash 261020-005). %>
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".heading") %></h1></div>
+  <div class="page-actions">
+    <%= link_to t(".new"), new_faq_entry_path, class: "btn btn-primary" %>
+    <%= link_to t(".categories"), list_faq_categories_path, class: "btn btn-secondary" %>
+    <%= link_to t(".view_page"), { controller: "about", action: "help", anchor: "faq" }, class: "btn btn-secondary" %>
+  </div></div>
+<% if @categories.all? { |category| category.faq_entries.empty? } && @uncategorized.empty? %><p class="muted"><%= t(".empty") %></p><% end %>
+<% (@categories.map { |category| [ category.name, category.faq_entries.to_a ] } + [ [ t(".no_category"), @uncategorized ] ]).each do |name, entries| %>
+  <% next if entries.empty? %>
+  <h2 class="faq-admin-category"><%= name %></h2>
+  <div class="table-scroll">
+  <table class="admin-table card-table faq-admin-table">
+    <thead><tr>
+      <th scope="col" class="faq-order"><%= t(".order") %></th>
+      <th scope="col"><%= t(".title") %></th>
+      <th scope="col"><%= t(".text") %></th>
+      <th><span class="visually-hidden"><%= t("admin.common.actions") %></span></th>
+    </tr></thead>
+    <tbody>
+      <% entries.each_with_index do |entry, index| %>
+        <tr id="faq-entry-<%= entry.id %>">
+          <td class="faq-order"><%= render "shared/order_arrows", up: (up_faq_entry_path(entry) if index > 0), down: (down_faq_entry_path(entry) if index < entries.size - 1), name: entry.title %></td>
+          <td data-label="<%= t(".title") %>"><%= icon("star", label: t(".highlighted"), class: "faq-star") if entry.highlighted %><%= link_to entry.title, edit_faq_entry_path(entry) %></td>
+          <td data-label="<%= t(".text") %>"><%= strip_tags(entry.text.to_s).squish.truncate(140) %></td>
+          <td><%= link_to t("admin.common.edit"), edit_faq_entry_path(entry), class: "btn btn-secondary btn-small", aria: { label: t("admin.common.edit_named", name: entry.title) } %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+<% end %>

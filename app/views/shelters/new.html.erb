@@ -1,0 +1,20 @@
+<nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to t(".all_facilities"), { controller: "facilities", action: "list" } %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t(".eyebrow") %></p><h1><%= t(".heading") %></h1></div></div>
+
+<div class="content-card form-guidance">
+  <h2><%= t(".guidance_heading") %></h2>
+  <ul>
+    <li><%= t(".guidance_confirmed_html") %></li>
+    <li><%= t(".guidance_services_html") %></li>
+    <li><%= t(".guidance_required_html") %></li>
+  </ul>
+</div>
+
+<%= form_with model: @shelter, url: shelters_path, method: :post, local: true, class: "facility-form" do |form| %>
+  <%= hidden_field_tag :suggestion_id, (@suggestion&.id || params[:suggestion_id]) if @suggestion || params[:suggestion_id].present? %>
+  <%= render partial: "form", locals: { form: form } %>
+  <div class="form-actions-bar">
+    <%= form.submit t(".create"), class: "btn btn-primary" %>
+    <%= link_to t(".cancel"), { controller: "facilities", action: "list" }, class: "btn btn-secondary" %>
+  </div>
+<% end %>

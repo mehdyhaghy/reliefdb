@@ -1,0 +1,12 @@
+<%= form_with url: url, method: :get, local: true, class: "dq-filters content-card" do %>
+  <div class="form-grid">
+    <div class="form-field"><label for="dq-state"><%= t(".state") %></label><input id="dq-state" name="state" value="<%= params[:state] %>" maxlength="20" placeholder="<%= t(".state_placeholder") %>"></div>
+    <div class="form-field"><label for="dq-county"><%= t(".county") %></label><input id="dq-county" name="county" value="<%= params[:county] %>" maxlength="60" placeholder="<%= t(".county_placeholder") %>"></div>
+    <div class="form-field"><label for="dq-status"><%= t(".status") %></label>
+      <select id="dq-status" name="status"><%= options_for_select([ [ t(".status_open"), "open" ], [ t(".status_closed"), "closed" ], [ t(".status_all"), "" ] ], params[:status].nil? ? "" : params[:status]) %></select></div>
+  </div>
+  <div class="list-search-row">
+    <button class="btn btn-primary" type="submit"><%= t(".apply") %></button>
+    <% if params[:state].present? || params[:county].present? || params[:status].present? %><%= link_to t(".clear"), url, class: "btn btn-secondary" %><% end %>
+  </div>
+<% end %>

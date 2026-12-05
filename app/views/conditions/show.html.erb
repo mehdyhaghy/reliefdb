@@ -1,0 +1,50 @@
+<% need = @condition.is_a?(Need) %>
+<nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to "← #{@condition.shelter.name}", shelter_path(@condition.shelter_id) %></nav>
+<div class="page-heading">
+  <div>
+    <p class="eyebrow"><%= need ? t(".need") : t(".available") %></p>
+    <h1><%= @condition.item.name %></h1>
+    <p class="page-description"><%= t(need ? ".needed_by_html" : ".available_at_html", facility: link_to(@condition.shelter.name, shelter_path(@condition.shelter_id))) %>
+      · <%= link_to t(".all_facilities"), item_path(@condition.item) %></p>
+  </div>
+  <% if can_manage_shelter?(@condition.shelter_id) %>
+    <div class="page-actions"><%= link_to t(".edit"), edit_condition_path(@condition, return_to_shelter: 1), class: "btn btn-primary" %></div>
+  <% end %>
+</div>
+
+<div class="facility-layout">
+  <div class="facility-main">
+    <section class="content-card" aria-labelledby="details-heading">
+      <h2 id="details-heading"><%= t(".details") %></h2>
+      <dl class="detail-list">
+        <% if need %>
+          <dt><%= t(".urgency") %></dt><dd><%= @condition.urgency.name %></dd>
+          <% if @condition.qty_needed.present? %><dt><%= t(".quantity_needed") %></dt><dd><%= @condition.qty_needed %></dd><% end %>
+          <% if @condition.can_buy_local.name.present? %><dt><%= t(".can_buy_local") %></dt><dd><%= @condition.can_buy_local.name %></dd><% end %>
+        <% else %>
+          <% if @condition.surplus_individual.present? %><dt><%= t(".quantity_available") %></dt><dd><%= @condition.surplus_individual %></dd><% end %>
+        <% end %>
+        <% if @condition.packaged_as.present? %><dt><%= t(".packaged_as") %></dt><dd><%= @condition.packaged_as %></dd><% end %>
+      </dl>
+    </section>
+    <% if @condition.notes.present? %>
+      <section class="content-card" aria-labelledby="notes-heading">
+        <h2 id="notes-heading"><%= t(".notes") %></h2>
+        <div class="long-text"><%= simple_format(link_web_addresses(localize_site_links(@condition.notes.to_s))) %></div>
+      </section>
+    <% end %>
+  </div>
+  <aside class="facility-side">
+    <section class="content-card" aria-labelledby="record-heading">
+      <h2 id="record-heading"><%= t(".record") %></h2>
+      <%= render "shared/record_meta", record: @condition %>
+      <%= record_history(@condition) %>
+    </section>
+    <section class="content-card">
+      <ul class="link-list">
+        <li><%= link_to t(".find_matches"), { controller: "conditions", action: "matches", avail: (need ? 0 : 1), id: @condition.shelter_id } %></li>
+        <li><%= link_to t(".all_conditions"), { controller: "conditions", action: "listall" } %></li>
+      </ul>
+    </section>
+  </aside>
+</div>

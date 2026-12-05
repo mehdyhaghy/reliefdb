@@ -1,0 +1,8 @@
+<% for column in Resource.content_columns %>
+<p>
+  <b><%= column.human_name %>:</b> <%= h @resource.send(column.name) %>
+</p>
+<% end %>
+
+<%= link_to t(".edit"), action: "edit", id: @resource %> |
+<%= link_to t(".back"), action: "list" %>

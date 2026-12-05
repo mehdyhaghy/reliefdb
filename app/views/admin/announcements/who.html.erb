@@ -1,0 +1,30 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.announcements.back"), admin_announcements_path %></nav>
+<h1><%= t(".title") %></h1>
+<p><%= t(".summary", count: @total) %><% if @total > @users.size %> <%= t(".first", count: @users.size) %><% end %></p>
+<% if @users.empty? %>
+  <p class="muted"><%= t(".empty") %></p>
+<% else %>
+<div class="table-scroll">
+<table class="admin-table card-table">
+  <thead><tr>
+    <th scope="col"><%= t(".name") %></th>
+    <th scope="col"><%= t(".login") %></th>
+    <th scope="col"><%= t(".email") %></th>
+    <th scope="col"><%= t(".places") %></th>
+    <th scope="col"><%= t(".signed_in") %></th>
+  </tr></thead>
+  <tbody>
+  <% @users.each do |user| %>
+    <% places = user.shelters.reject(&:archived?).map { |s| [ s.state.to_s.strip.presence, s.country.to_s.strip.presence ].compact.join(", ") }.reject(&:blank?).uniq %>
+    <tr>
+      <td data-label="<%= t(".name") %>"><%= link_to [ user.firstname, user.lastname ].compact.join(" ").strip.presence || user.login, edit_admin_user_path(user) %></td>
+      <td data-label="<%= t(".login") %>"><%= user.login %></td>
+      <td data-label="<%= t(".email") %>"><%= user.email %></td>
+      <td data-label="<%= t(".places") %>"><%= places.first(5).join("; ") %><%= " …" if places.size > 5 %></td>
+      <td data-label="<%= t(".signed_in") %>"><%= user.logged_in_at ? l(user.logged_in_at.to_date, format: :short) : t(".never") %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+</div>
+<% end %>

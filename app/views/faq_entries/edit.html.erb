@@ -1,0 +1,13 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("faq_shared.back"), list_faq_entries_path(anchor: "faq-entry-#{@faq_entry.id}") %></nav>
+<h1><%= t(".heading") %></h1>
+
+<%= form_with model: @faq_entry, url: faq_entry_path(@faq_entry), method: :patch, local: true, class: "record-form" do |form| %>
+  <%= render partial: "form", locals: { form: form } %>
+  <%= form.submit t(".submit"), class: "btn btn-primary" %>
+<% end %>
+
+<%# Delete sits on the edit page, away from the list (bug bash 261020-005). %>
+<div class="danger-zone">
+  <%= button_to t(".delete"), faq_entry_path(@faq_entry), method: :delete, class: "btn-delete",
+        data: { controller: "confirm", confirm_message_value: t(".confirm_delete", title: @faq_entry.title), action: "click->confirm#ask" } %>
+</div>

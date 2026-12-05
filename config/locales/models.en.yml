@@ -1,0 +1,178 @@
+en:
+  activerecord:
+    attributes:
+      shelter:
+        town: City
+        name: Name
+        country: Country
+        state: State
+        zip: "ZIP / Postal code"
+        waiting_list: Waiting list
+        fee_amount: Fee amount
+        client_contact_name: Client contact name
+      user:
+        login: Login
+        firstname: Firstname
+        lastname: Lastname
+        email: Email
+        password: Password
+        password_confirmation: Password confirmation
+        country: Country
+      org_suggestion:
+        name: Organization name
+        place: City and country
+        website: Website
+        details: Details
+        contact: Your email
+      campaign:
+        name: Name
+        slug: Slug
+        status: Status
+        description: Description
+        ended_on: Ended on
+      faq_entry:
+        title: Title
+        text: Text
+        position: Position
+        created_at: Created at
+        updated_at: Updated at
+        lock_version: Lock version
+      faq_category:
+        name: Name
+        position: Position
+        created_at: Created at
+        updated_at: Updated at
+        lock_version: Lock version
+    errors:
+      models:
+        org_suggestion:
+          attributes:
+            details:
+              too_many_links: can have at most 3 links
+        shelter:
+          attributes:
+            fee_amount:
+              fee_required: Fee Required Must Be Entered
+            client_contact_name:
+              client_contact_required: Client Contact Name Must Be Entered
+            zip:
+              us_zip: "must be 5 digits or ZIP+4, for example 02134 or 02134-1234"
+              postal_code: "can only have letters, digits, spaces and dashes"
+        user:
+          attributes:
+            password:
+              too_many_bytes: must be at most 72 bytes
+        campaign:
+          attributes:
+            ended_on:
+              after_start: must be after the start date
+        site_setting:
+          attributes:
+            contact_general_email:
+              not_email: must be an email address
+            contact_support_email:
+              not_email: must be an email address
+            donate_email:
+              not_email: must be an email address
+            banner_message:
+              required_for_banner: is required to show the announcement
+            donate_url:
+              not_web_address: must be a web address starting with http:// or https://
+            banner_link_url:
+              not_web_address: must be a web address starting with http:// or https://
+            quick_links:
+              too_many_links: can have at most 12 links
+              bad_line: 'must be one “Label | search term” per line (check: %{line})'
+              too_long_parts: labels can be up to 40 characters and search terms up to 100
+            staff_ips:
+              too_many: can have at most 50 addresses
+              bad_address: "must be IP addresses, one per line (check: %{value})"
+            banner_ends_at:
+              after_start: must be after the start time
+  levels:
+    quantity:
+      needed: Needed
+      available: Available
+    facility_type:
+      unknown: Unknown
+      shelter: Shelter
+      walk_in_resource: Walk-in Resource
+      warehouse: Warehouse
+      donor: Donor
+      unassigned_region_area: Unassigned Region/Area
+      info_hotline: Info/Hotline
+      animal_shelter: Animal Shelter
+      supply_pod: Supply POD
+      school: School
+      open_business: Open Business*
+      volunteer_camp: Volunteer Camp
+      family_individual: Family/Individual
+      medical_facility: Medical Facility
+      database_training_admin: Database Training/Admin
+    status:
+      unknown: Unknown
+      open: Open
+      standby: Standby
+      closed: Closed
+    red_cross_status:
+      unknown: Unknown
+      red_cross_shelter: Red Cross Shelter
+      within_10_min: Within 10 Min
+      have_contacted: Have Contacted
+      have_not_contacted: Have Not Contacted
+    urgency:
+      very_urgent: Very Urgent
+      urgent: Urgent
+      average: Average
+      not_urgent: Not Urgent
+    crate_preference:
+      unknown: Unknown
+      individual_only: Individual Only
+      crates_or_individual: Crates or Individual
+      prefer_crates: Prefer Crates
+      crates_only: Crates Only
+    can_buy_local:
+      unknown: Unknown
+      'no': 'No'
+      'yes': 'Yes'
+      difficult: Difficult
+    yes_no_unknown:
+      unknown: Unknown
+      'no': 'No'
+      'yes': 'Yes'
+  campaign_statuses:
+    active: Active
+    ongoing: Ongoing
+    archived: Archived
+  grid_columns:
+    facility:
+      name: Name
+      org: Org
+      main_phone: Main Phone
+      state: State
+      country: Country
+      region: Region
+      county: County
+      city: City
+      status: Status
+      last_update: Last Update
+      last_item_update: Last Item Update
+      type: Type
+      address: Address
+      website: Website
+    condition:
+      name: Name
+      org: Org
+      state: State
+      city: City
+      status: Status
+      main_phone: Main Phone
+      county: County
+      last_update: Last Update
+      category: Category
+      item: Item
+      needed: Needed
+      available: Available
+      urgency: Urgency
+      country: Country
+      website: Website

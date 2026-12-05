@@ -1,0 +1,28 @@
+<div id="divsavesearch">
+<h1><%= t(".heading") %></h1>
+<p><%= t(".limit", max: Search::MAX_PER_USER) %></p>
+
+<%= form_tag({ action: :post }, { name: "savesearch", class: "record-form" }) do %>
+    <%= hidden_field_tag :from, @search_return || "facilities" %>
+    <%= hidden_field_tag :query, @search_query %>
+    <% full = @searches.length >= Search::MAX_PER_USER %>
+    <% if full %>
+        <span class='warning'><%= t(".full_html", max: Search::MAX_PER_USER) %></span>
+    <% else %>
+        <%= radio_button_tag("selected_action", "new", false) %><label for="selected_action_new"><%= t(".save_new") %></label><br>
+    <% end %>
+    <% if @searches.length > 0 %>
+        <%= radio_button_tag("selected_action", "update", full) %><label for="selected_action_update"><%= t(".replace") %></label><br>
+        <%= radio_button_tag("selected_action", "delete", false) %><label for="selected_action_delete"><%= t(".delete") %></label><br>
+    <% end %>
+    <%= label_tag :newname, t(".search_name") %>
+    <%= text_field_tag("newname", nil, size: "30", maxlength: "30", autocomplete: "off") %>
+    <% if @searches.any? %><small class="field-help"><%= t(".rename_help") %></small><% end %>
+
+    <%= label_tag :update_id, t(".saved_search") if @searches.any? %>
+    <%= select_tag("update_id", options_for_select(@searches), size: 8) if @searches.length > 0 %>
+    <br>
+    <%= radio_button_tag("selected_action", "back", false) %><label for="selected_action_back"><%= t(".back") %></label><br>
+    <%= submit_tag(t(".submit")) %>
+<% end %>
+</div>

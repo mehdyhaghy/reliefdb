@@ -1,0 +1,300 @@
+<% can_manage = can_manage_shelter?(@shelter.id) && !@shelter.archived? %>
+<% can_create = current_user && (current_user.priv_admin || current_user.priv_write || current_user.priv_new_shelters) %>
+<% sees_contacts = current_user&.priv_read_sensitive || current_user&.priv_admin %>
+<% folded_after = 8 %>
+<% phone = @shelter.access("main_phone", current_user) %>
+<% website = (URI.parse(@shelter.website).to_s if @shelter.website.present? && valid_url?(@shelter.website)) %>
+<% place = [ @shelter.town, @shelter.state_label, (@shelter.country_name unless @shelter.country.in?([ nil, "US" ])) ].map { |v| v.to_s.strip }.reject(&:blank?).join(", ") %>
+<% mapped = @shelter.latitude.present? && @shelter.longitude.present? && (MapController::PRIVATE_TYPES.exclude?(@shelter.read_attribute(:facility_type)) || sees_contacts) %>
+<% directions = if mapped
+     "https://www.openstreetmap.org/directions?route=%3B#{@shelter.latitude}%2C#{@shelter.longitude}"
+   elsif @shelter.mailing_address_without_name.present?
+     "https://www.openstreetmap.org/search?query=#{ERB::Util.url_encode(@shelter.mailing_address_without_name.tr("\n", ' '))}"
+   end %>
+
+<%# "Add a facility" sits with the page navigation, apart from this facility's own actions (bug bash 261011-41). %>
+<div class="page-nav-row">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><%= link_to t(".all_facilities"), { controller: "facilities", action: "list" } %></nav>
+  <% if can_create %><%= link_to({ action: "new" }, class: "btn btn-secondary btn-small") do %><%= icon "plus" %> <%= t(".new_facility") %><% end %><% end %>
+</div>
+
+<% if @shelter.archived? %>
+  <div class="archived-banner" role="status">
+    <p><%= t(".archived_html", date: l(@shelter.archived_at.to_date, format: :grid)) %><%= t(".archived_by", login: editor_name(@shelter.archived_by)) if @shelter.archived_by %><%= t(".archived_admins_only") %></p>
+    <%= button_to t(".bring_back_online"), admin_archive_bring_online_path("shelters", @shelter), class: "btn btn-secondary btn-small" %>
+    <%= link_to t(".back_to_archive"), admin_archive_path, class: "btn btn-secondary btn-small" %>
+  </div>
+<% end %>
+
+<header class="facility-header">
+  <div class="facility-badges">
+    <span class="badge badge-type" style="background-color: <%= @shelter.facility_type.bgcolor %>"><%= icon Shelter::FacilityType.icons[@shelter.read_attribute(:facility_type).to_i] %> <%= @shelter.facility_type.to_s %></span>
+    <span class="badge badge-status badge-status-<%= @shelter.read_attribute(:status).to_i %>"><%= @shelter.status.to_s %></span>
+  </div>
+  <h1><%= @shelter.name %></h1>
+  <% if @shelter.organization.present? %><p class="facility-org"><%= @shelter.organization %></p><% end %>
+  <p class="facility-updated">
+    <%= t(".last_updated_html", stamp: updated_stamp(@shelter.updated_at)) %>
+    <% if (editor = editor_name(@shelter.updated_by_user)).present? %><span class="facility-editor"><%= t(".updated_by", editor: editor) %></span><% end %>
+    <%= t(".not_confirmation") %>
+  </p>
+  <div class="facility-actions">
+    <% if phone.present? && phone != "(hidden)" %>
+      <%= link_to "tel:#{phone.to_s.gsub(/[^+0-9]/, '')}", class: "btn btn-primary" do %><%= icon "phone" %> <%= t(".call", phone: phone) %><% end %>
+    <% end %>
+    <% if directions %>
+      <%= link_to directions, class: "btn btn-secondary", target: "_blank", rel: "noopener noreferrer" do %><%= icon "route" %> <%= t(".directions") %><% end %>
+    <% end %>
+    <% if website %>
+      <%= link_to website, class: "btn btn-secondary", target: "_blank", rel: "noopener noreferrer" do %><%= icon "world" %> <%= t(".website") %><% end %>
+    <% end %>
+    <% if mapped %>
+      <%= link_to map_path(near: place.presence), class: "btn btn-secondary" do %><%= icon "map" %> <%= t(".nearby_on_map") %><% end %>
+    <% end %>
+    <% if can_manage %>
+      <%= link_to({ action: "edit", id: @shelter }, class: "btn btn-secondary") do %><%= icon "pencil" %> <%= t(".edit_facility") %><% end %>
+    <% end %>
+    <%= render "favorites/button", record: @shelter, kind: "facility" %>
+  </div>
+  <%# Anyone who can't edit the facility can report outdated details through the Contact page. %>
+  <% unless can_manage_shelter?(@shelter.id) %><p class="facility-suggest"><%= link_to t("shared.suggest_change.link"), suggest_change_path(@shelter) %></p><% end %>
+</header>
+
+<%# On phones the two columns merge: items and the manager's tools first, then the details (see application.css). %>
+<div class="facility-layout">
+  <div class="facility-main">
+    <%# Needed first; long lists start folded so the page stays short (bug bash 261011-48). %>
+    <% [ [ Need, t(".needed_here"), t(".no_needs") ], [ Surplus, t(".available_here"), t(".nothing_available") ] ].each do |model, heading, empty| %>
+      <% conditions = model.joins(:item).includes(:item).where(shelter_id: @shelter.id).order("UPPER(items.name)").to_a %>
+      <section class="content-card facility-conditions" aria-labelledby="<%= model.name.downcase %>-heading">
+        <details class="condition-group" <%= "open" if conditions.size <= folded_after %>>
+          <summary><h2 id="<%= model.name.downcase %>-heading"><%= heading %> <span class="count-badge"><%= conditions.size %></span></h2></summary>
+          <% if conditions.empty? %>
+            <p class="muted"><%= empty %></p>
+          <% else %>
+            <ul class="condition-list">
+              <% conditions.each do |condition| %>
+                <li class="condition-item">
+                  <div class="condition-main">
+                    <%= link_to condition.item.name, condition_path(condition), class: "condition-name" %>
+                    <span class="condition-meta">
+                      <% quantity = model == Need ? condition.need_qty : condition.avail_qty %>
+                      <% if quantity.present? && !%w[Needed Available].include?(quantity.strip) %><span><%= quantity %></span><% end %>
+                      <% if model == Need && condition.urgency.name.present? %><span class="urgency urgency-<%= condition.read_attribute(:urgency).to_i %>"><%= condition.urgency.name %></span><% end %>
+                      <span><%= t(".condition_updated_html", stamp: updated_stamp(condition.updated_at)) %></span>
+                      <%# Every facility with this item on the same side (bug bash 261116-003). %>
+                      <span><%= link_to t(model == Need ? ".all_needing" : ".all_having"), list_conditions_path(item: condition.item_id, avail_need: model.name) %></span>
+                    </span>
+                    <% if condition.notes.present? %><p class="condition-notes"><%= truncate(condition.notes, length: 160) %></p><% end %>
+                  </div>
+                  <% if can_manage %>
+                    <%= link_to render("shared/edit_icon"), edit_condition_path(condition, return_to_shelter: 1), class: "action-link icon-action", title: t(".edit_condition"), aria: { label: t(".edit_condition") } %>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        </details>
+      </section>
+    <% end %>
+
+    <% memberships = @shelter.campaign_memberships.includes(:campaign).order(joined_at: :desc).to_a.select { |membership| Item.coordinator?(current_user) || !membership.campaign.editors_only? } %>
+    <% if memberships.any? || can_manage %>
+      <section class="content-card" aria-labelledby="campaigns-heading">
+        <h2 id="campaigns-heading"><%= t(".campaigns") %> <span class="count-badge"><%= memberships.size %></span></h2>
+        <% if memberships.empty? %><p class="muted"><%= t(".no_campaigns") %></p><% end %>
+        <ul class="condition-list">
+          <% memberships.each do |membership| %>
+            <li class="condition-item">
+              <div class="condition-main">
+                <%= link_to membership.campaign.name, campaign_path(membership.campaign), class: "condition-name" %>
+                <span class="condition-meta"><span><%= membership.campaign.network? ? t("campaigns.network") : membership.campaign.status_label %></span><span><%= t(".joined_html", stamp: updated_stamp(membership.joined_at)) %></span></span>
+                <% if membership.notes.present? %><p class="condition-notes"><%= truncate(membership.notes, length: 200) %></p><% end %>
+              </div>
+              <% if can_manage %>
+                <%= button_to t(".leave"), shelter_campaign_membership_path(@shelter, membership), method: :delete, class: "btn btn-secondary",
+                      data: { controller: "confirm", confirm_message_value: t(".leave_confirm", campaign: membership.campaign.name), action: "click->confirm#ask" } %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+        <%# Current campaigns, then every network, past ones included (bug bash 261017-009, 261017-013); past disasters stay closed. %>
+        <% if can_manage && (available = Campaign.joinable.visible_to(current_user).where.not(id: memberships.map(&:campaign_id)).order(:name).to_a).any? %>
+          <%= form_with url: shelter_campaign_memberships_path(@shelter), method: :post, local: true, class: "list-search join-campaign" do %>
+            <label for="campaign_id"><%= t(".join_campaign") %></label>
+            <div class="list-search-row">
+              <select id="campaign_id" name="campaign_id" required><option value=""><%= t(".choose_campaign") %></option><%= grouped_options_for_select([ [ t(".group_campaigns"), available.reject(&:network?) ], [ t(".group_networks"), available.select(&:network?) ] ]
+                                                                                                                       .reject { |_, list| list.empty? }.map { |label, list| [ label, list.map { |c| [ c.name, c.id ] } ] }) %></select>
+              <button class="btn btn-primary" type="submit"><%= t(".join") %></button>
+            </div>
+          <% end %>
+        <% end %>
+      </section>
+    <% end %>
+
+    <section class="content-card" aria-labelledby="matches-heading">
+      <h2 id="matches-heading"><%= t(".matches_heading") %></h2>
+      <ul class="link-list">
+        <li><%= link_to t(".matches_needs"), { controller: "conditions", action: "matches", avail: 0, id: @shelter } %></li>
+        <li><%= link_to t(".matches_available"), { controller: "conditions", action: "matches", avail: 1, id: @shelter } %></li>
+      </ul>
+    </section>
+
+    <%# Tools for the people who run this record come last (bug bash 261011-44). %>
+    <% if can_manage %>
+      <section class="content-card manage-panel" aria-labelledby="manage-heading">
+        <h2 id="manage-heading"><%= t(".manage_heading") %></h2>
+        <div class="manage-actions">
+          <%= link_to({ controller: "conditions", action: "new", type: "Need", shelter: @shelter.id }, class: "btn btn-primary") do %><%= icon "plus" %> <%= t(".add_need") %><% end %>
+          <%= link_to({ controller: "conditions", action: "new", type: "Surplus", shelter: @shelter.id }, class: "btn btn-primary") do %><%= icon "plus" %> <%= t(".add_available") %><% end %>
+          <%= link_to({ action: "quickedit", id: @shelter.id }, class: "btn btn-secondary") do %><%= icon "adjustments" %> <%= t(".update_quantities") %><% end %>
+        </div>
+        <p class="manage-more"><%= t(".manage_more_html",
+          needs: link_to(t(".several_needs"), controller: "conditions", action: "new", type: "Need", shelter: @shelter.id, multiple: 1),
+          available: link_to(t(".several_available"), controller: "conditions", action: "new", type: "Surplus", shelter: @shelter.id, multiple: 1)) %></p>
+      </section>
+    <% end %>
+
+    <% if can_manage && (missing = DataQualityReport.missing_for(@shelter)).any? %>
+      <section class="content-card missing-info" aria-labelledby="missing-heading">
+        <h2 id="missing-heading"><%= t(".missing_heading") %></h2>
+        <p><%= t(".missing_html", fields: missing.to_sentence) %></p>
+        <%= link_to t(".edit_facility"), { action: "edit", id: @shelter }, class: "btn btn-secondary" %>
+      </section>
+    <% end %>
+
+    <% if current_user&.priv_write && @shelter.cat_notes.present? %>
+      <section class="content-card internal-notes" aria-labelledby="internal-heading">
+        <h2 id="internal-heading"><%= t(".internal_notes") %></h2>
+        <div class="long-text"><%= simple_format(localize_site_links(@shelter.cat_notes)) %></div>
+      </section>
+    <% end %>
+  </div>
+
+  <aside class="facility-side">
+    <%# How the map lookup after a save went, for the facility's editors (bug bash 261019-009). %>
+    <% lookup = (@shelter.map_lookup_state if can_manage) %>
+    <% if lookup == "pending" %>
+      <div class="map-lookup" role="status" data-controller="map-lookup" data-map-lookup-url-value="<%= map_status_shelter_path(@shelter) %>">
+        <p><%= t(".lookup_pending") %></p>
+        <div class="map-lookup-bar" aria-hidden="true"><span></span></div>
+      </div>
+    <% elsif lookup.in?(%w[failed not_found]) %>
+      <div class="map-lookup map-lookup-failed" role="alert">
+        <p><%= icon "alert-triangle" %> <%= t(".lookup_#{lookup}") %></p>
+        <div class="map-lookup-actions">
+          <%= button_to t(".lookup_retry"), relocate_shelter_path(@shelter), class: "btn btn-secondary btn-small" %>
+          <%= link_to t(".edit_facility"), { action: "edit", id: @shelter }, class: "btn btn-secondary btn-small" %>
+        </div>
+      </div>
+    <% end %>
+    <% if mapped %>
+      <%= render "shared/leaflet_assets" %>
+      <figure class="facility-location">
+        <div class="facility-location-map" data-controller="location-map" data-location-map-lat-value="<%= @shelter.latitude %>"
+             data-location-map-lng-value="<%= @shelter.longitude %>" data-location-map-approximate-value="<%= @shelter.approximate_location? %>"
+             role="img" aria-label="<%= t(".map_aria", name: @shelter.name) %>"></div>
+        <%# The place in words under the map, the same on every record (bug bash 261011-111). %>
+        <figcaption><% if (where = @shelter.mailing_address_without_name.split(/\r?\n/).map(&:strip).reject(&:blank?).join(", ")).present? %><strong><%= where %></strong><br><% end %><%= @shelter.geocode_precision == "town" ? t(".approximate_location") : t(".map_location") %></figcaption>
+      </figure>
+    <% end %>
+
+    <%# What the facility is about sits beside its items (bug bash 261011-45, 47). %>
+    <% about = {
+         t(".hours") => @shelter.access("hours", current_user), t(".mission") => @shelter.mission, t(".areas_served") => @shelter.areas_served,
+         t(".eligibility") => @shelter.eligibility, t(".fee") => fee_required(@shelter), t(".fee_details") => @shelter.fee_explanation,
+         t(".payment") => @shelter.payment_forms, t(".clients_must_bring") => @shelter.clients_must_bring,
+         t(".service") => temp_perm_service(@shelter), t(".service_details") => @shelter.temp_perm_explanation,
+         t(".waiting_list") => (@shelter.waiting_list.nil? ? nil : (@shelter.waiting_list.to_i.zero? ? t(".waiting_list_none") : t(".waiting_list_weeks", weeks: @shelter.waiting_list))),
+         t(".waiting_list_details") => @shelter.waiting_list_explanation, t(".resources") => @shelter.txt_resources
+       }.reject { |_, v| v.blank? || v == "(hidden)" } %>
+    <% if about.any? %>
+      <section class="content-card" aria-labelledby="about-heading">
+        <h2 id="about-heading"><%= t(".about_heading") %></h2>
+        <dl class="detail-list">
+          <% about.each do |label, value| %><dt><%= label %></dt><dd><%= simple_format(value.to_s, {}, wrapper_tag: "span") %></dd><% end %>
+        </dl>
+      </section>
+    <% end %>
+
+    <%# The website sits above Notes, which often refer to "the link above" (bug bash 261011-115). %>
+    <% if website %>
+      <section class="content-card" aria-labelledby="website-heading">
+        <h2 id="website-heading"><%= t(".website") %></h2>
+        <p class="facility-website"><%= link_to @shelter.website, website, target: "_blank", rel: "noopener noreferrer" %></p>
+      </section>
+    <% end %>
+
+    <% if (notes = @shelter.access("notes", current_user)).present? && notes != "(hidden)" %>
+      <%# Long notes show their first lines on every screen, then "Show more" (bug bash 261016-016): they
+          are one free-text box, often years of pasted posts. The date tells how old the record is. %>
+      <section class="content-card facility-notes" aria-labelledby="notes-heading" data-controller="fold" data-fold-media-value="all">
+        <div class="notes-heading"><h2 id="notes-heading"><%= t(".notes") %></h2>
+          <span class="muted small"><%= t(".notes_updated_html", date: updated_stamp(@shelter.updated_at)) %></span></div>
+        <div class="long-text fold-content" id="facility-notes" data-fold-target="content"><%= simple_format(link_web_addresses(localize_site_links(notes))) %></div>
+        <button type="button" class="link-button fold-more" hidden aria-controls="facility-notes" aria-expanded="false" data-fold-target="button" data-action="fold#expand"><%= t(".show_more") %></button>
+      </section>
+    <% end %>
+
+    <section class="content-card" aria-labelledby="location-heading">
+      <h2 id="location-heading"><%= t(".location") %></h2>
+      <% if (address = @shelter.mailing_address_without_name).present? %><address><%= safe_join(address.split(/\r?\n/), tag.br) %></address><% end %>
+      <dl class="detail-list compact">
+        <% if @shelter.region.present? %><dt><%= t(".region") %></dt><dd><%= link_to @shelter.region, controller: "facilities", action: "list", state: @shelter.state, grid_filters: { "shelters.region" => { filterType: "text", type: "equals", filter: @shelter.region } }.to_json %></dd><% end %>
+        <% if @shelter.parish.present? %><dt><%= t(@shelter.country == "US" ? ".county" : ".district") %></dt><dd><%= link_to @shelter.parish, controller: "facilities", action: "list", state: @shelter.state, county: @shelter.parish %></dd><% end %>
+      </dl>
+    </section>
+
+    <section class="content-card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading"><%= t(".contact") %></h2>
+      <dl class="detail-list compact">
+        <%# Emails appear after a click so scraping bots don't collect them (bug bash 261011-109). %>
+        <% hidden_email = ->(address) { tag.span(tag.button(t(".show_email"), type: "button", class: "link-button", data: { action: "email-reveal#reveal" }), data: { controller: "email-reveal", email_reveal_address_value: address.to_s.strip.reverse }) if address.present? && address != "(hidden)" } %>
+        <% { t(".phone") => phone, t(".public_email") => hidden_email.(@shelter.public_email), t(".email") => @shelter.access("email", current_user),
+             t(".client_contact") => @shelter.client_contact_name, t(".client_address") => @shelter.client_contact_address, t(".client_phone") => @shelter.client_contact_phone,
+             t(".client_email") => hidden_email.(@shelter.client_contact_email), t(".checks_payable") => @shelter.access("make_payable_to", current_user) }.each do |label, value| %>
+          <% next if value.blank? || value == "(hidden)" %>
+          <dt><%= label %></dt><dd><%= value.html_safe? ? value : safe_join(value.to_s.split(/\r?\n/), tag.br) %></dd>
+        <% end %>
+      </dl>
+      <% if sees_contacts %>
+        <% private_contacts = %w[mgt_contact mgt_phone supply_contact supply_phone other_contacts].zip([ t(".management"), t(".management_phone"), t(".supply"), t(".supply_phone"), t(".other_contacts") ])
+             .to_h { |field, label| [ label, @shelter.access(field, current_user) ] }.reject { |_, v| v.blank? || v == "(hidden)" } %>
+        <% if private_contacts.any? %>
+          <h3 class="subheading"><%= t(".private_contacts") %></h3>
+          <dl class="detail-list compact">
+            <% private_contacts.each do |label, value| %><dt><%= label %></dt><dd><%= safe_join(value.to_s.split(/\r?\n/), tag.br) %></dd><% end %>
+          </dl>
+        <% end %>
+      <% else %>
+        <p class="muted small"><%= t(".contacts_hidden") %></p>
+      <% end %>
+    </section>
+
+    <% capacity = { t(".capacity") => @shelter.access("capacity", current_user), t(".current_population") => @shelter.access("current_population", current_user),
+                    t(".workers") => @shelter.access("workers", current_user),
+                    t(".loading_dock") => (@shelter.loading_dock unless @shelter.loading_dock == "Unknown"), t(".forklift") => (@shelter.forklift unless @shelter.forklift == "Unknown"),
+                    t(".pallet_jack") => (@shelter.pallet_jack unless @shelter.pallet_jack == "Unknown") }.reject { |_, v| v.blank? || v.to_s == "0" || v == "(hidden)" } %>
+    <% if @shelter.dc %>
+      <% capacity[t(".population_served")] = @shelter.dc_population if @shelter.dc_population.present? %>
+      <% capacity[t(".shelters_served")] = @shelter.dc_shelters if @shelter.dc_shelters.present? %>
+    <% end %>
+    <% capacity[t(".serving_other")] = { 2 => t(".can_serve_more"), 1 => t(".not_taking_new") }[@shelter.dc_more.to_i] if @shelter.dc_more.to_i.positive? %>
+    <% if capacity.any? %>
+      <section class="content-card" aria-labelledby="capacity-heading">
+        <h2 id="capacity-heading"><%= t(".capacity_heading") %></h2>
+        <dl class="detail-list compact"><% capacity.each do |label, value| %><dt><%= label %></dt><dd><%= value %></dd><% end %></dl>
+      </section>
+    <% end %>
+
+    <section class="content-card record-info" aria-labelledby="record-heading">
+      <h2 id="record-heading"><%= t(".record_heading") %></h2>
+      <dl class="detail-list compact">
+        <dt><%= t(".created") %></dt><dd><%= updated_stamp(@shelter.created_at) %></dd>
+        <dt><%= t(".last_updated") %></dt><dd><%= updated_stamp(@shelter.updated_at) %></dd>
+        <% if (editor = editor_name(@shelter.updated_by_user)).present? %><dt><%= t(".updated_by_label") %></dt><dd><%= editor %></dd><% end %>
+      </dl>
+      <%= record_history(@shelter) %>
+    </section>
+  </aside>
+</div>

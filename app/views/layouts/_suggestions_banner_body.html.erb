@@ -1,0 +1,11 @@
+<% waiting = OrgSuggestion.pending.group(:kind).count %>
+<% total = waiting.values.sum %>
+<% if total > session[:suggestions_seen].to_i %>
+  <div class="announcement announcement-info suggestions-banner" role="status">
+    <div class="announcement-inner">
+      <span class="announcement-message"><%= t("layouts.suggestions_banner.waiting", count: total) %></span>
+      <%= link_to t("layouts.suggestions_banner.review"), admin_suggestions_path(kind: waiting["organization"].to_i.positive? ? "organization" : "feedback"), class: "announcement-link" %>
+      <%= button_to "×", dismiss_notice_admin_suggestions_path, params: { count: total }, class: "announcement-dismiss", form_class: "suggestions-banner-dismiss", aria: { label: t("layouts.suggestions_banner.dismiss") } %>
+    </div>
+  </div>
+<% end %>

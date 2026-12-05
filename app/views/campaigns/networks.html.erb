@@ -1,0 +1,27 @@
+<div class="page-heading"><div><p class="eyebrow"><%= t("campaigns.index.eyebrow") %></p><h1><%= t(".heading") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div>
+  <% if Item.coordinator?(current_user) %><div class="page-actions"><%= link_to new_admin_campaign_path, class: "btn btn-primary" do %><%= icon "plus" %> <%= t(".new") %><% end %></div><% end %></div>
+
+<%# Search by the name of the organization coordinating the network (bug bash 261017-017). %>
+<form class="list-search" action="<%= networks_path %>" method="get" role="search">
+  <label for="network-search"><%= t(".search_label") %></label>
+  <div class="list-search-row">
+    <input type="search" id="network-search" name="q" value="<%= @query %>" maxlength="100" autocomplete="off">
+    <% if @sort == "updated" %><input type="hidden" name="sort" value="updated"><% end %>
+    <button class="btn btn-primary" type="submit"><%= icon "search" %> <%= t(".search") %></button>
+    <% if @query.present? %><%= link_to t(".clear"), networks_path(sort: (@sort if @sort == "updated")), class: "btn btn-secondary" %><% end %>
+  </div>
+</form>
+
+<%# Sort by name or by last updated (bug bash 261019-010). %>
+<p class="stats-presets network-sort"><span class="muted small"><%= t(".sort") %></span>
+  <% { "name" => t(".sort_name"), "updated" => t(".sort_updated") }.each do |sort, label| %>
+    <%= link_to label, networks_path(q: @query.presence, sort: (sort if sort == "updated")), class: "stats-preset#{" is-current" if @sort == sort}", "aria-current": (@sort == sort ? "true" : nil) %>
+  <% end %>
+</p>
+
+<% if @networks.empty? %>
+  <p class="muted"><%= @query.present? ? t(".no_match", query: @query) : t(".empty") %></p>
+<% else %>
+  <ul class="campaign-grid network-list"><% @networks.each do |network| %><%= render "campaigns/card", campaign: network, count: @counts[network.id] %><% end %></ul>
+<% end %>

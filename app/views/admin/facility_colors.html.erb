@@ -1,0 +1,23 @@
+<nav class="breadcrumb" aria-label="<%= t("admin.common.breadcrumb") %>"><%= link_to t("admin.common.back_to_admin"), list_admin_index_path %></nav>
+<div class="page-heading"><div><p class="eyebrow"><%= t("admin.common.administration") %></p><h1><%= t(".title") %></h1>
+  <p class="page-description"><%= t(".description") %></p></div></div>
+<%= form_with url: facility_colors_admin_index_path, method: :patch, class: "facility-color-form", data: { controller: "facility-colors", facility_colors_icons_value: Shelter::FacilityType::ICON_CHOICES.index_with { |name| icon(name) } } do %>
+  <table class="server-results facility-color-table">
+    <thead><tr><th scope="col"><%= t(".type") %></th><th scope="col"><%= t(".color") %></th><th scope="col"><%= t(".icon") %></th><th scope="col"><%= t(".default") %></th><th scope="col"><%= t(".preview") %></th></tr></thead>
+    <tbody>
+    <% @types.each do |type, name| %>
+      <tr>
+        <td data-label="<%= t(".type") %>"><%= label_tag "colors_#{type}", name %></td>
+        <td data-label="<%= t(".color") %>"><%= color_field_tag "colors[#{type}]", (@colors[type] || "#FFFFFF").downcase, id: "colors_#{type}", autocomplete: "off", data: { action: "input->facility-colors#color" } %></td>
+        <td data-label="<%= t(".icon") %>"><%= select_tag "icons[#{type}]", options_for_select(Shelter::FacilityType::ICON_CHOICES.map { |icon| [ icon.tr("-", " ").capitalize, icon ] }, @icons[type]), id: "icons_#{type}", data: { action: "change->facility-colors#icon" }, aria: { label: t(".icon_for", type: name) } %></td>
+        <td data-label="<%= t(".default") %>"><span class="facility-type-swatch" style="background-color: <%= @defaults[type] || "#FFFFFF" %>"></span> <%= @defaults[type] || t(".none") %> · <%= icon @default_icons[type] %></td>
+        <td data-label="<%= t(".preview") %>" class="facility-color-preview" style="background-color: <%= @colors[type] || "#FFFFFF" %>"><span class="facility-color-preview-icon"><%= icon @icons[type] %></span> <%= name %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+  <div class="form-actions">
+    <%= submit_tag t(".save"), class: "btn btn-primary" %>
+    <%= submit_tag t(".reset"), name: "reset", class: "btn btn-secondary", data: { controller: "confirm", confirm_message_value: t(".reset_confirm"), action: "click->confirm#ask" } %>
+  </div>
+<% end %>

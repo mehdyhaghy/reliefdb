@@ -1,0 +1,26 @@
+<% if @category.errors.any? %>
+  <div class="form-errors" role="alert">
+    <h2><%= t(".errors", count: @category.errors.count) %></h2>
+    <ul><% @category.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+  </div>
+<% end %>
+<div class="form-field">
+  <label for="category_name"><%= t(".name") %></label>
+  <%= form.text_field :name, required: true %>
+</div>
+<div class="form-field">
+  <label for="category_notes"><%= t(".notes") %></label>
+  <%= form.text_area :notes, rows: 4 %>
+</div>
+<fieldset class="choice-list" data-controller="checklist-filter">
+  <legend><%= t(".items") %></legend>
+  <p class="field-help"><%= t(".items_help") %></p>
+  <label class="visually-hidden" for="item-filter"><%= t(".filter_items") %></label>
+  <input autocomplete="off" type="search" id="item-filter" placeholder="<%= t(".filter_items_placeholder") %>" data-action="input->checklist-filter#filter keydown.enter->checklist-filter#pick">
+  <div class="choice-options">
+    <% member_ids = @category.item_ids %>
+    <% Item.find_all_with_uncat().each do |item| %>
+      <label class="choice-label" data-checklist-filter-target="option"><%= check_box_tag("items[#{item.id}]", 1, member_ids.include?(item.id)) %> <%= tag.span(item.name, class: [ ("unassigned-item" if item.uncat == "t"), ("uncategorized-item" if item.nocat == "t") ]) %></label>
+    <% end %>
+  </div>
+</fieldset>

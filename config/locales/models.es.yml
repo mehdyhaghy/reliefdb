@@ -1,0 +1,178 @@
+es:
+  activerecord:
+    attributes:
+      shelter:
+        town: Ciudad
+        name: Nombre
+        country: País
+        state: Estado
+        zip: "Código postal"
+        waiting_list: Lista de espera
+        fee_amount: Monto de la cuota
+        client_contact_name: Nombre del contacto para clientes
+      user:
+        login: Nombre de usuario
+        firstname: Nombre
+        lastname: Apellido
+        email: Correo electrónico
+        password: Contraseña
+        password_confirmation: Confirmación de contraseña
+        country: País
+      org_suggestion:
+        name: Nombre de la organización
+        place: Ciudad y país
+        website: Sitio web
+        details: Detalles
+        contact: Su correo
+      campaign:
+        name: Nombre
+        slug: Identificador
+        status: Estado
+        description: Descripción
+        ended_on: Fecha de finalización
+      faq_entry:
+        title: Título
+        text: Texto
+        position: Posición
+        created_at: Creado el
+        updated_at: Actualizado el
+        lock_version: Versión
+      faq_category:
+        name: Nombre
+        position: Posición
+        created_at: Creado el
+        updated_at: Actualizado el
+        lock_version: Versión
+    errors:
+      models:
+        org_suggestion:
+          attributes:
+            details:
+              too_many_links: puede tener como máximo 3 enlaces
+        shelter:
+          attributes:
+            fee_amount:
+              fee_required: debe indicarse si se cobra una cuota
+            client_contact_name:
+              client_contact_required: debe indicarse
+            zip:
+              us_zip: "debe tener 5 dígitos o ZIP+4, por ejemplo 02134 o 02134-1234"
+              postal_code: "solo puede tener letras, dígitos, espacios y guiones"
+        user:
+          attributes:
+            password:
+              too_many_bytes: no puede tener más de 72 bytes
+        campaign:
+          attributes:
+            ended_on:
+              after_start: debe ser posterior a la fecha de inicio
+        site_setting:
+          attributes:
+            contact_general_email:
+              not_email: debe ser un correo electrónico
+            contact_support_email:
+              not_email: debe ser un correo electrónico
+            donate_email:
+              not_email: debe ser un correo electrónico
+            banner_message:
+              required_for_banner: es obligatorio para mostrar el aviso
+            donate_url:
+              not_web_address: debe ser una dirección web que empiece con http:// o https://
+            banner_link_url:
+              not_web_address: debe ser una dirección web que empiece con http:// o https://
+            quick_links:
+              too_many_links: puede tener como máximo 12 enlaces
+              bad_line: 'debe tener un “Etiqueta | término de búsqueda” por línea (revise: %{line})'
+              too_long_parts: las etiquetas pueden tener hasta 40 caracteres y los términos de búsqueda hasta 100
+            staff_ips:
+              too_many: puede tener como máximo 50 direcciones
+              bad_address: "deben ser direcciones IP, una por línea (revise: %{value})"
+            banner_ends_at:
+              after_start: debe ser posterior a la hora de inicio
+  levels:
+    quantity:
+      needed: Necesario
+      available: Disponible
+    facility_type:
+      unknown: Desconocido
+      shelter: Albergue
+      walk_in_resource: Recurso presencial
+      warehouse: Almacén
+      donor: Donante
+      unassigned_region_area: Región/área sin asignar
+      info_hotline: Información/Línea de ayuda
+      animal_shelter: Refugio de animales
+      supply_pod: Punto de distribución
+      school: Escuela
+      open_business: Negocio abierto*
+      volunteer_camp: Campamento de voluntarios
+      family_individual: Familia/Persona
+      medical_facility: Centro médico
+      database_training_admin: Capacitación/Admin de la base de datos
+    status:
+      unknown: Desconocido
+      open: Abierto
+      standby: En espera
+      closed: Cerrado
+    red_cross_status:
+      unknown: Desconocido
+      red_cross_shelter: Albergue de la Cruz Roja
+      within_10_min: A menos de 10 min
+      have_contacted: Contactada
+      have_not_contacted: No contactada
+    urgency:
+      very_urgent: Muy urgente
+      urgent: Urgente
+      average: Normal
+      not_urgent: No urgente
+    crate_preference:
+      unknown: Desconocido
+      individual_only: Solo unidades sueltas
+      crates_or_individual: Cajas o unidades sueltas
+      prefer_crates: Preferiblemente en cajas
+      crates_only: Solo cajas
+    can_buy_local:
+      unknown: Desconocido
+      'no': 'No'
+      'yes': Sí
+      difficult: Difícil
+    yes_no_unknown:
+      unknown: Desconocido
+      'no': 'No'
+      'yes': Sí
+  campaign_statuses:
+    active: Activa
+    ongoing: En curso
+    archived: Archivada
+  grid_columns:
+    facility:
+      name: Nombre
+      org: Organización
+      main_phone: Teléfono principal
+      state: Estado
+      country: País
+      region: Región
+      county: Condado
+      city: Ciudad
+      status: Situación
+      last_update: Última actualización
+      last_item_update: Última actualización de artículos
+      type: Tipo
+      address: Dirección
+      website: Sitio web
+    condition:
+      name: Nombre
+      org: Organización
+      state: Estado
+      city: Ciudad
+      status: Situación
+      main_phone: Teléfono principal
+      county: Condado
+      last_update: Última actualización
+      category: Categoría
+      item: Artículo
+      needed: Necesario
+      available: Disponible
+      urgency: Urgencia
+      country: País
+      website: Sitio web

@@ -1,0 +1,15 @@
+<%# FAQ entries grouped by category as accessible disclosure widgets.
+    Entry ids are kept as anchors so older "#<id>" links still open the right answer. %>
+<% FaqCategory.order(:position).includes(:faq_entries).each do |category| %>
+  <% next if category.faq_entries.empty? %>
+  <h3><%= category.name %></h3>
+  <div class="faq-list">
+    <% category.faq_entries.each do |entry| %>
+      <%# Highlighted questions stand out (bug bash 261020-005). %>
+      <%= tag.details id: entry.id, class: ("is-highlighted" if entry.highlighted) do %>
+        <summary><span><%= icon("star", class: "faq-star") if entry.highlighted %><%= entry.title %></span></summary>
+        <div class="faq-answer"><%= tf entry.text %></div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

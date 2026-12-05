@@ -1,0 +1,18 @@
+<% content_for :head do %>
+  <%# Lexxy 1.0.1 editor styles (MIT), vendored from the lexxy gem. %>
+  <%= stylesheet_link_tag "vendor/lexxy/lexxy-editor", "vendor/lexxy/lexxy-content" %>
+<% end %>
+<%= form_tag quick_start_index_path, method: :patch, class: "record-form" do %>
+  <fieldset>
+    <legend><%= t(".edit_legend") %></legend>
+    <p class="field-help"><%= t(".editor_help") %></p>
+    <div class="rich-editor" data-controller="rich-editor">
+      <lexxy-editor id="quick_start_edit" name="quick_start_edit" value="<%= @page %>" class="lexxy-content" attachments="false" aria-label="<%= t(".page_content") %>"></lexxy-editor>
+    </div>
+    <noscript><%= text_area_tag "quick_start_edit", @page, rows: 16, autocomplete: "off" %></noscript>
+    <div class="form-actions">
+      <%= submit_tag t(".save"), class: "btn btn-primary" %>
+      <%= link_to t(".cancel"), quick_start_index_path, class: "btn btn-secondary" %>
+    </div>
+  </fieldset>
+<% end %>

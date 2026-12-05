@@ -1,0 +1,8 @@
+<tr>
+  <td><%= h detail.save_name %></td>
+  <td><%= h l(detail.updated_on, format: t(".date_format")) %></td>
+  <td><% detail.lists.each do |list| %>
+    <% url = url_for(controller: "/#{list}", action: "list", preset: detail.id, only_path: false) %>
+    <%= link_to url, url %><br>
+  <% end %></td>
+</tr>

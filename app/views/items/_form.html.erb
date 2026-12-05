@@ -1,0 +1,25 @@
+<% if @item.errors.any? %>
+  <div class="form-errors" role="alert">
+    <h2><%= t(".errors", count: @item.errors.count) %></h2>
+    <ul><% @item.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+  </div>
+<% end %>
+<div class="form-field">
+  <label for="item_name"><%= t(".name") %></label>
+  <%= form.text_field :name, required: true %>
+</div>
+<div class="form-field">
+  <label for="item_notes"><%= t(".notes") %></label>
+  <%= form.text_area :notes, rows: 4, placeholder: t(".notes_placeholder") %>
+</div>
+<fieldset class="choice-list" data-controller="checklist-filter">
+  <legend><%= t(".categories") %></legend>
+  <label class="visually-hidden" for="category-filter"><%= t(".filter_categories") %></label>
+  <input autocomplete="off" type="search" id="category-filter" placeholder="<%= t(".filter_categories_placeholder") %>" data-action="input->checklist-filter#filter keydown.enter->checklist-filter#pick">
+  <div class="choice-options">
+    <% checked_ids = @item.category_ids %>
+    <% Category.order(Arel.sql("upper(name)")).each do |category| %>
+      <label class="choice-label" data-checklist-filter-target="option"><%= check_box_tag("categories[#{category.id}]", 1, checked_ids.include?(category.id)) %> <%= category.name %></label>
+    <% end %>
+  </div>
+</fieldset>

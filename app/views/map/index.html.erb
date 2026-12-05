@@ -1,0 +1,74 @@
+<%= render "shared/leaflet_assets", cluster: true, full_map: true %>
+<%# No heading text so the map fits on the first screen. %>
+<h1 class="visually-hidden"><%= t(".heading") %></h1>
+<%# The suggestion form is linked from the home page too (bug bash 261016-010), on the same line to keep the map on the first screen. %>
+<p class="service-note"><%= t(".service_note") %> <%= link_to t(".suggest_link"), contact_about_index_path(anchor: "suggest") %></p>
+
+<div class="facility-map" data-controller="facility-map"
+     data-facility-map-url-value="<%= map_facilities_path %>"
+     data-facility-map-details-url-value="<%= map_details_path %>"
+     data-facility-map-locate-url-value="<%= map_locate_path %>"
+     data-facility-map-reverse-url-value="<%= map_reverse_path %>"
+     data-facility-map-show-url-value="<%= shelters_path %>"
+     data-facility-map-campaign-value="<%= @campaign&.slug %>"
+     data-facility-map-state-value="<%= params[:state] %>"
+     data-facility-map-town-value="<%= params[:town] %>"
+     data-facility-map-item-value="<%= params[:item] %>"
+     data-facility-map-category-value="<%= params[:category] %>"
+     data-facility-map-kind-value="<%= params[:kind] if %w[Surplus Need].include?(params[:kind]) %>"
+     data-facility-map-country-value="<%= map_start_country %>">
+  <% if @campaign %>
+    <p class="map-campaign-filter"><%= t(".campaign_filter_html", campaign: tag.strong(link_to(@campaign.name, campaign_path(@campaign)))) %> · <%= link_to t(".show_all"), map_path %></p>
+  <% end %>
+  <% if @list_filters.any? %>
+    <p class="map-campaign-filter"><%= t(".list_filter_html", filters: tag.strong(@list_filters.join(" · "))) %> · <%= link_to t(".show_all"), map_path(link_query_parameters.slice("q", "type")) %></p>
+  <% end %>
+  <form class="map-search map-find" data-action="submit->facility-map#find" role="search" aria-label="<%= t(".search_form") %>">
+    <span class="map-pair"><label for="map-q" class="map-inline-label"><%= t(".search_label") %></label>
+    <input autocomplete="off" type="search" id="map-q" name="q" value="<%= params[:q] %>" placeholder="<%= t(".search_placeholder") %>" data-facility-map-target="query" maxlength="100"></span>
+    <span class="map-pair"><label for="map-type" class="map-inline-label"><%= t(".type_label") %></label>
+    <select id="map-type" name="type" data-facility-map-target="type" data-action="change->facility-map#search">
+      <option value=""><%= t(".all_types") %></option>
+      <% @types.each do |value, label| %>
+        <option value="<%= value %>" <%= "selected" if params[:type].to_s == value.to_s %>><%= label %></option>
+      <% end %>
+    </select></span>
+    <span class="map-pair"><label for="map-place" class="map-inline-label"><%= t(".near_label") %></label>
+    <span class="map-near-field">
+      <input autocomplete="off" type="text" id="map-place" name="near" value="<%= params[:near] %>" placeholder="<%= t(".place_placeholder") %>" data-facility-map-target="place" maxlength="120">
+      <button type="button" class="map-locate-me" data-action="facility-map#useMyLocation" title="<%= t(".use_my_location") %>" aria-label="<%= t(".use_my_location") %>"><%= icon "current-location" %></button>
+    </span></span>
+    <span class="map-pair"><label for="map-country" class="map-inline-label"><%= t(".country_label") %></label>
+    <% country = params[:country].to_s.upcase.presence_in([ Country::WORLDWIDE, *Country::NAMES.keys ]) || map_start_country %>
+    <select id="map-country" name="country" data-facility-map-target="country" data-action="change->facility-map#changeCountry">
+      <%= options_for_select(Country.options, country) %>
+    </select></span>
+    <button type="submit" class="btn btn-primary"><%= icon "search" %> <%= t(".search") %></button>
+    <%= link_to map_list_path(link_query_parameters.slice("q", "close", "type", "campaign", "state", "town", "item", "country")), class: "btn btn-secondary", data: { facility_map_target: "listLink" } do %><%= icon "list" %> <%= t(".view_list") %><% end %>
+    <label class="map-checkbox"><input type="checkbox" name="close" value="1" data-facility-map-target="close" data-action="change->facility-map#find" <%= "checked" if close_spellings? %>> <%= t("shared.close_spellings") %></label>
+    <% if current_user %>
+    <label class="map-checkbox"><input type="checkbox" name="closed" value="1" data-facility-map-target="closed" data-action="change->facility-map#search" <%= "checked" if params[:closed] == "1" %>> <%= t(".include_closed") %></label>
+    <% end %>
+  </form>
+  <p class="map-status" role="status" aria-live="polite" data-facility-map-target="status"></p>
+  <div class="map-layout">
+    <div class="map-canvas-box">
+      <div class="map-canvas" data-facility-map-target="map" role="region" aria-label="<%= t(".map_label") %>"></div>
+      <%= render "shared/map_status_key" %>
+      <%# The facility type key, as on the lists (bug bash 261018-013); a type picks it in the Type filter, again clears it. %>
+      <details class="facility-type-legend-details" open>
+        <summary><%= t("shelters.facility_type_legend.heading") %></summary>
+        <ul class="facility-type-legend" aria-label="<%= t("shelters.facility_type_legend.heading") %>">
+          <% @types.each do |type, label| %>
+            <li><button type="button" data-action="facility-map#pickType" data-type="<%= type %>"><span class="facility-type-swatch has-icon" style="background-color: <%= Shelter::FacilityType.colors[type] || "#FFFFFF" %>"><%= icon Shelter::FacilityType.icons[type] %></span><%= label %></button></li>
+          <% end %>
+        </ul>
+      </details>
+    </div>
+    <section class="map-results" aria-label="<%= t(".nearest_label") %>">
+      <h2><%= t(".nearest_heading") %></h2>
+      <ol class="map-result-list" data-facility-map-target="list"></ol>
+    </section>
+  </div>
+</div>
+<% unless @campaign %><%= render "campaigns/recent" %><% end %>

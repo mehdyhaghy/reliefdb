@@ -1,0 +1,61 @@
+<section class="item-hierarchy" aria-label="<%= t(".label") %>">
+  <div class="hierarchy-toolbar">
+    <div><label for="category-search"><%= t(".find_category") %></label><input type="search" id="category-search" placeholder="<%= t(".search_placeholder") %>" autocomplete="off" data-url-param="category"></div>
+    <span class="hierarchy-total"><%= t(".total", count: categories.to_a.size) %></span>
+    <button type="button" class="btn btn-secondary" id="collapse-categories"><%= t(".collapse_all") %></button>
+  </div>
+  <ul class="hierarchy-categories">
+    <% categories.each do |category| %>
+      <% expanded = params[:id] == category.id.to_s %>
+      <li class="hierarchy-category" data-category-name="<%= category.name.downcase %>">
+        <%= render RubyUI::Collapsible.new(open: expanded, id: "category-#{category.id}", data: { ruby_ui__collapsible_src_value: expand_items_path(id: category.id) }) do %>
+          <div class="hierarchy-category-row">
+            <%= render RubyUI::CollapsibleTrigger.new(class: "hierarchy-trigger", aria: { expanded: expanded.to_s, controls: "category-items-#{category.id}" }) do %>
+              <svg class="hierarchy-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+              <svg class="hierarchy-folder" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM3 6V4h7l2 2h8v2" /></svg>
+              <span class="hierarchy-name"><%= category.name %></span><span class="hierarchy-count"><%= category.item_count %> <span class="visually-hidden"><%= t(".items") %></span></span>
+            <% end %>
+            <% if current_user&.priv_write %><%= link_to render("shared/edit_icon"), edit_category_path(category), class: "action-link icon-action", aria: { label: t(".edit_label", name: category.name) }, title: t(".edit_category") %><% end %>
+          </div>
+          <%= render RubyUI::CollapsibleContent.new(id: "category-items-#{category.id}", class: "hierarchy-branch", hidden: !expanded, data: { loaded: expanded.to_s }) do %>
+            <% if expanded %><%= render "tree_items", items: category.items.order("upper(items.name)") %><% else %><p class="hierarchy-empty"><%= t(".loading") %></p><% end %>
+          <% end %>
+          <noscript><%= link_to t(".browse", name: category.name), list_items_path(id: category.id) %></noscript>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+  <p class="hierarchy-empty" id="category-no-results" hidden><%= t(".no_results") %></p>
+</section>
+<script>
+(() => {
+ const root = document.querySelector('.item-hierarchy');
+ const categories = [...root.querySelectorAll('.hierarchy-category')];
+ root.querySelector('#category-search').addEventListener('input', event => {
+   const query = event.target.value.trim().toLowerCase();
+   categories.forEach(category => category.hidden = !category.dataset.categoryName.includes(query));
+   root.querySelector('#category-no-results').hidden = categories.some(category => !category.hidden);
+ });
+ // Enter (or ArrowDown) moves into the first matching category; Enter also opens it.
+ root.querySelector('#category-search').addEventListener('keydown', event => {
+   if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
+   const first = categories.find(category => !category.hidden)?.querySelector('.hierarchy-trigger');
+   if (!first) return;
+   event.preventDefault();
+   if (event.key === 'Enter' && first.getAttribute('aria-expanded') === 'false') first.click();
+   first.focus();
+ });
+ root.querySelector('#collapse-categories').addEventListener('click', () => {
+   root.querySelectorAll('.hierarchy-trigger[aria-expanded=true]').forEach(trigger => trigger.click());
+ });
+ root.addEventListener('keydown', event => {
+   if (!event.target.matches('.hierarchy-trigger')) return;
+   const triggers = [...root.querySelectorAll('.hierarchy-trigger')].filter(el => !el.closest('li').hidden);
+   const index = triggers.indexOf(event.target);
+   if (event.key === 'ArrowDown') { event.preventDefault(); triggers[Math.min(index + 1, triggers.length - 1)].focus(); }
+   if (event.key === 'ArrowUp') { event.preventDefault(); triggers[Math.max(index - 1, 0)].focus(); }
+   if (event.key === 'ArrowRight' && event.target.getAttribute('aria-expanded') === 'false') { event.preventDefault(); event.target.click(); }
+   if (event.key === 'ArrowLeft' && event.target.getAttribute('aria-expanded') === 'true') { event.preventDefault(); event.target.click(); }
+ });
+})();
+</script>

@@ -1,0 +1,9 @@
+<%# Star on a facility or network page for signed-in users (bug bash 261019-005). %>
+<% if current_user %>
+  <% if current_user.favorites.exists?(favoritable: record) %>
+    <%= button_to remove_favorite_path(kind: kind, id: record), method: :delete, class: "btn btn-secondary btn-favorite is-favorite", form_class: "favorite-form",
+          title: t("favorites.button.remove_title") do %><%= icon "star" %> <%= t("favorites.button.in_favorites") %><% end %>
+  <% else %>
+    <%= button_to add_favorite_path(kind: kind, id: record), class: "btn btn-secondary btn-favorite", form_class: "favorite-form" do %><%= icon "star" %> <%= t("favorites.button.add") %><% end %>
+  <% end %>
+<% end %>
