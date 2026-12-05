@@ -8,10 +8,12 @@
 # If a step fails, whichever container is still healthy keeps serving.
 # Usage: sh deploy/roll_web.sh <docker compose arguments>, e.g. --env-file .env.production -f deploy/docker-compose.prod.yml
 set -eu
-# Pingap health checks run every 2 seconds; a backend joins after 1 good check and leaves after 2
-# bad ones. LEAVE_SECONDS also lets requests already in flight finish before the container stops.
-JOIN_SECONDS=${JOIN_SECONDS:-10}
-LEAVE_SECONDS=${LEAVE_SECONDS:-10}
+# Pingap runs its health checks every 10 seconds, whatever check_frequency in production.toml says
+# (tested 2026-12-05: a draining backend left after 15 s, a recovered one joined after 10 s). A backend
+# joins after 1 good check and leaves after 2 bad ones, so leaving can take 20 s; shorter waits sent
+# visitors to a removed container and they got 504s. LEAVE_SECONDS also lets requests in flight finish.
+JOIN_SECONDS=${JOIN_SECONDS:-15}
+LEAVE_SECONDS=${LEAVE_SECONDS:-35}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-300}
 
 wait_healthy() {
