@@ -1,6 +1,12 @@
 # Relief Coordination Database
 
-Coordinates disaster relief: which facilities and organizations exist, what they need or offer, where they are, and which relief campaigns they support. Originally a Rails 1 app (citizencommandcenter.org), now Rails 8.1.
+Coordinates disaster relief: which facilities and organizations exist, what they need or offer, where they are, and which relief campaigns they support. Live at [reliefdb.org](https://reliefdb.org). Originally a Rails 1 app (citizencommandcenter.org), now Rails 8.1.
+
+## Architecture
+
+![ReliefDB architecture](docs/architecture.svg)
+
+One server runs everything with Docker Compose. Only Pingap is reachable from the internet; the app, database and cache stay on a private Docker network. Deploys swap in a standby web container, so visitors see no downtime. Edit the diagram in [docs/architecture.drawio](docs/architecture.drawio) with draw.io, then export it to SVG.
 
 ## Features
 
