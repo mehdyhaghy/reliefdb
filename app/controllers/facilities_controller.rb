@@ -2,6 +2,8 @@ class FacilitiesController < ApplicationController
   before_action :normalize_filter_selections
   # The printable resource book is heavier than a page: a few per minute per visitor.
   rate_limit to: 10, within: 1.minute, only: :list, if: -> { request.format.pdf? }, with: -> { head :too_many_requests }
+  # Signed-in users only, like the spreadsheet; checked before the list query runs.
+  before_action :require_sign_in_for_resource_book, only: :list, if: -> { request.format.pdf? }
 
   helper :shelters
 
@@ -190,7 +192,12 @@ class FacilitiesController < ApplicationController
 
   private
 
-  private
+  def require_sign_in_for_resource_book
+    return if current_user
+    store_location
+    redirect_to(login_user_index_path, alert: t("facilities.flash.sign_in_to_download"))
+  end
+
 
   def convert_search_to_params(search_data)
     return search_data[:query].to_h if search_data[:query].is_a?(Hash)

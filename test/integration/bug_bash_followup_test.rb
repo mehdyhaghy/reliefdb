@@ -177,6 +177,7 @@ class BugBashFollowupTest < ActionDispatch::IntegrationTest
   test "resource book: the list as filtered, by campaign, most recent first, at most 50 pages" do
     campaign = Campaign.create!(name: "2026 Nepal Floods", status: "active")
     campaign.memberships.create!(shelter: @nepal)
+    post login_user_index_path, params: { user: { login: "bob", password: "atest" } }
     get "/facilities/list", params: { campaign: campaign.slug }
     assert_equal 1, css_select("table[data-total]").first["data-total"].to_i
     assert_select "select[name=campaign] option[selected][value=?]", campaign.slug

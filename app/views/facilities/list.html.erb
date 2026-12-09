@@ -24,8 +24,11 @@
     <%= render "shared/closed_toggle" %>
     <%= render "shared/archived_toggle" %>
     <%= render "shared/export_link", list_controller: "/facilities" %>
+    <%# The printable resource book is for signed-in users, like the spreadsheet. %>
+    <% if current_user %>
     <%= link_to url_for(link_query_parameters.except("page", "linesperpage").merge(controller: "/facilities", action: "list", format: :pdf)),
           class: "btn btn-secondary", target: "_blank", rel: "nofollow", data: { grid_export: true }, title: t(".resource_book_title") do %><%= icon "file-type-pdf" %> <%= t(".resource_book") %><% end %>
+    <% end %>
   </div>
 </form>
 <p class="service-note"><%= t(".service_note") %> <%= t(".see_campaigns_html", campaigns: link_to(t(".campaigns"), campaigns_path)) %></p>

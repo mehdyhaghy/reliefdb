@@ -19,8 +19,13 @@ class ListExportTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_user_index_path
     get "/conditions/list.xlsx"
     assert_redirected_to login_user_index_path
+    get "/facilities/list.pdf"
+    assert_redirected_to login_user_index_path
     get "/facilities/list"
     assert_select "a[data-grid-export][href*='.xlsx']", count: 0
+    assert_select "a[data-grid-export][href*='.pdf']", count: 0
+    sign_in
+    get "/facilities/list"
     assert_select "a[data-grid-export][href*='.pdf']", count: 1
   end
 
