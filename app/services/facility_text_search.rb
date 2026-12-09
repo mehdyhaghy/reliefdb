@@ -6,7 +6,9 @@
 # whole search may be a state code. Spelling stays exact: close spellings are a separate choice (bug bash 261019-001).
 module FacilityTextSearch
   MAX_WORDS = 8
-  TEXT_SQL = "LOWER(CONCAT_WS(' ', shelters.name, shelters.organization, shelters.town)) LIKE ?".freeze
+  # Joined with || rather than CONCAT_WS so index_shelters_on_search_text_trgm serves it (a search
+  # word never holds a space, so the extra spaces left by a blank field change nothing).
+  TEXT_SQL = "LOWER(COALESCE(shelters.name, '') || ' ' || COALESCE(shelters.organization, '') || ' ' || COALESCE(shelters.town, '')) LIKE ?".freeze
   ITEM_SQL = "EXISTS (SELECT 1 FROM conditions JOIN items ON items.id = conditions.item_id " \
              "WHERE conditions.shelter_id = shelters.id AND items.archived_at IS NULL AND LOWER(items.name) LIKE ?".freeze
 
