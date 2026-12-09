@@ -50,7 +50,7 @@ path = "~^/(es/|fr/|pt-br/)?conditions/list"
 upstream = "rails"
 enable_reverse_proxy_headers = true
 proxy_set_headers = ["x-forwarded-host:"]
-max_processing = 6
+max_processing = 30
 plugins = ["ipRate", "ipInflight", "compression"]
 
 # Public MCP endpoint (McpController): small JSON bodies, fewer calls per address than pages, and a
@@ -87,7 +87,7 @@ message = "Too many requests. Wait a minute and try again."
 category = "limit"
 type = "inflight"
 tag = "ip"
-max = 10
+max = 20
 message = "Too many requests at once. Wait a moment and try again."
 
 [plugins.mcpRate]
