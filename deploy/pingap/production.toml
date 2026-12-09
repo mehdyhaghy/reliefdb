@@ -42,6 +42,17 @@ enable_reverse_proxy_headers = true
 proxy_set_headers = ["x-forwarded-host:"]
 plugins = ["compression"]
 
+# Condition lists in every language. Crawlers walk their filter links from thousands of
+# addresses, one request each, so per-address limits never trip. A cap on requests in
+# progress for everyone together keeps a crawl from taking the rest of the site down.
+[locations.condition_lists]
+path = "~^/(es/|fr/|pt-br/)?conditions/list"
+upstream = "rails"
+enable_reverse_proxy_headers = true
+proxy_set_headers = ["x-forwarded-host:"]
+max_processing = 6
+plugins = ["ipRate", "ipInflight", "compression"]
+
 # Public MCP endpoint (McpController): small JSON bodies, fewer calls per address than pages, and a
 # cap on calls in progress for everyone together. Rails adds per-minute, per-day and site-wide limits.
 [locations.mcp]
@@ -111,7 +122,7 @@ access_log = "short"
 
 [servers.https]
 addr = "0.0.0.0:443"
-locations = ["rails", "assets", "mcp"]
+locations = ["rails", "assets", "mcp", "condition_lists"]
 global_certificates = true
 enabled_h2 = true
 tls_min_version = "tlsv1.2"
