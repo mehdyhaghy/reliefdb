@@ -14,14 +14,14 @@ class FacilityTypeColor < ApplicationRecord
 
   CACHE_KEY = "facility_type_colors/v2".freeze
 
-  after_commit { Rails.cache.delete(CACHE_KEY) }
+  after_commit { ProcessCache.delete(CACHE_KEY); Rails.cache.delete(CACHE_KEY) }
 
   # Rendered for every facility row; cached until an admin changes a color or icon.
   def self.overrides = all_overrides.transform_values(&:first).compact
   def self.icon_overrides = all_overrides.transform_values(&:last).compact
 
   def self.all_overrides
-    Rails.cache.fetch(CACHE_KEY) { pluck(:facility_type, :color, :icon).to_h { |type, color, icon| [ type, [ color, icon ] ] } }
+    ProcessCache.fetch(CACHE_KEY) { Rails.cache.fetch(CACHE_KEY) { pluck(:facility_type, :color, :icon).to_h { |type, color, icon| [ type, [ color, icon ] ] } } }
   rescue ActiveRecord::StatementInvalid
     {}
   end

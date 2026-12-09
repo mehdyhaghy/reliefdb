@@ -5,10 +5,17 @@ class Item < ApplicationRecord
   normalizes(*TextEncodingRepair.columns_for("Item"), with: ->(value) { TextEncodingRepair.repair(value) })
   # Items whose categories are all internal-use-only (see Category::INTERNAL_MARKER).
   # Aliased so string-based join detection in legacy query builders is not triggered.
+  # Starts from the few internal categories and checks each of their items for a public one, so
+  # it reads a few hundred index entries; grouping every category link took 30 times longer, and
+  # every visitor's list runs this several times.
   INTERNAL_ONLY_IDS_SQL = <<~SQL.squish.freeze
-    SELECT internal_ci.item_id FROM categories_items internal_ci
-    JOIN categories internal_c ON internal_c.id = internal_ci.category_id
-    GROUP BY internal_ci.item_id HAVING BOOL_AND(LOWER(internal_c.name) LIKE '%#{Category::INTERNAL_MARKER}%')
+    SELECT DISTINCT internal_ci.item_id FROM categories internal_c
+    JOIN categories_items internal_ci ON internal_ci.category_id = internal_c.id
+    WHERE LOWER(internal_c.name) LIKE '%#{Category::INTERNAL_MARKER}%'
+      AND NOT EXISTS (SELECT 1 FROM categories_items public_ci
+                      JOIN categories public_c ON public_c.id = public_ci.category_id
+                      WHERE public_ci.item_id = internal_ci.item_id
+                        AND LOWER(public_c.name) NOT LIKE '%#{Category::INTERNAL_MARKER}%')
   SQL
 
   has_and_belongs_to_many :categories, -> { order("upper(name)") }

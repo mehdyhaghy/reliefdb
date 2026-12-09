@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_000200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -224,6 +224,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000100) do
     t.index "lower((name)::text) gin_trgm_ops", name: "index_items_on_lower_name_trgm", using: :gin
     t.index "lower((name)::text)", name: "index_items_on_lower_name"
     t.index ["archived_at"], name: "index_items_on_archived_at"
+    t.index ["name"], name: "index_items_on_name"
     t.index ["trashed_at"], name: "index_items_on_trashed_at"
   end
 

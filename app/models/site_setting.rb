@@ -52,11 +52,11 @@ class SiteSetting < ApplicationRecord
 
   validates :email_daily_limit, numericality: { only_integer: true, in: 0..1000 }
 
-  after_commit { Rails.cache.delete(CACHE_KEY) }
+  after_commit { ProcessCache.delete(CACHE_KEY); Rails.cache.delete(CACHE_KEY) }
 
   # The settings in effect: the saved row, or the defaults when none exists yet.
   def self.current
-    attributes = Rails.cache.fetch(CACHE_KEY) { first&.attributes&.except("id", "created_at") || {} }
+    attributes = ProcessCache.fetch(CACHE_KEY) { Rails.cache.fetch(CACHE_KEY) { first&.attributes&.except("id", "created_at") || {} } }
     # Only known columns: a cached row from newer or older code must not break page loads.
     new(DEFAULTS.merge(attributes.slice(*column_names).symbolize_keys.compact)).tap(&:readonly!)
   rescue ActiveRecord::StatementInvalid

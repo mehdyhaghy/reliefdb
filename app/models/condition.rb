@@ -59,25 +59,21 @@ class Condition < ApplicationRecord
     shelter&.parish
   end
   #-----new code below this line----------------------------------
-  def self.cols
-    [ "shelters.name as shelter_name", "shelters.organization", "shelters.state", "shelters.town", "shelters.status", "shelters.main_phone", "shelters.parish", "conditions.updated_at", "categories.name", "items.name as item_name", "conditions.qty_needed", "conditions.surplus_individual", "conditions.urgency", "shelters.country", "shelters.website" ]
-  end
+  GRID_COLS = [ "shelters.name as shelter_name", "shelters.organization", "shelters.state", "shelters.town", "shelters.status", "shelters.main_phone", "shelters.parish", "conditions.updated_at", "categories.name", "items.name as item_name", "conditions.qty_needed", "conditions.surplus_individual", "conditions.urgency", "shelters.country", "shelters.website" ].freeze
+  def self.cols = GRID_COLS
 
   # Grid headers in the visitor's language, by position in `cols` (see Facility.col_names).
   COL_KEYS = %w[name org state city status main_phone county last_update category item needed available urgency country website].freeze
   COL_NAMES = [ "Name", "Org", "State", "City", "Status", "Main Phone", "County", "Last Update", "Category", "Item", "Needed", "Available", "Urgency", "Country", "Website" ].freeze
 
-  def self.col_names
-    COL_KEYS.zip(COL_NAMES).map { |key, english| I18n.t(key, scope: "grid_columns.condition", default: english) }
-  end
+  COL_SCOPE = "grid_columns.condition"
+  include GridColumnNames
 
-  def self.col_for_sort
-    [ "upper(shelters.name)", "upper(shelters.organization)", "upper(shelters.state)", "upper(shelters.town)", "shelters.status", "shelters.main_phone", "shelters.parish", "conditions.updated_at", "items.name", "upper(items.name)", "conditions.qty_needed", "conditions.surplus_individual", "conditions.urgency", "shelters.country", "shelters.website" ]
-  end
+  COL_FOR_SORT = [ "upper(shelters.name)", "upper(shelters.organization)", "upper(shelters.state)", "upper(shelters.town)", "shelters.status", "shelters.main_phone", "shelters.parish", "conditions.updated_at", "items.name", "upper(items.name)", "conditions.qty_needed", "conditions.surplus_individual", "conditions.urgency", "shelters.country", "shelters.website" ].freeze
+  def self.col_for_sort = COL_FOR_SORT
 
-  def self.sort_order
-    [ "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "DESC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC" ]
-  end
+  SORT_ORDER = [ "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "DESC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC" ].freeze
+  def self.sort_order = SORT_ORDER
 
   def can_update(user)
     if user.nil?

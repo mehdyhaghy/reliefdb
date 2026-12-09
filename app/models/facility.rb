@@ -3,10 +3,9 @@ class Facility < ApplicationRecord
   has_many :users
   default_scope { where(archived_at: nil) }
 
-  def self.cols
-    [ "shelters.name", "shelters.organization", "shelters.main_phone", "shelters.state", "shelters.country", "shelters.region",
-       "shelters.parish", "shelters.town", "shelters.status", "shelters.updated_at", "shelters.cond_updated_at", "shelters.facility_type", "shelters.address", "shelters.website" ]
-  end
+  GRID_COLS = [ "shelters.name", "shelters.organization", "shelters.main_phone", "shelters.state", "shelters.country", "shelters.region",
+       "shelters.parish", "shelters.town", "shelters.status", "shelters.updated_at", "shelters.cond_updated_at", "shelters.facility_type", "shelters.address", "shelters.website" ].freeze
+  def self.cols = GRID_COLS
 
   # Columns available in the grid but hidden unless asked for (e.g. by data-quality links).
   DEFAULT_HIDDEN = [ "shelters.address" ].freeze
@@ -17,16 +16,13 @@ class Facility < ApplicationRecord
   COL_NAMES = [ "Name", "Org", "Main Phone", "State", "Country", "Region",
        "County", "City", "Status", "Last Update", "Last Item Update", "Type", "Address", "Website" ].freeze
 
-  def self.col_names
-    COL_KEYS.zip(COL_NAMES).map { |key, english| I18n.t(key, scope: "grid_columns.facility", default: english) }
-  end
+  COL_SCOPE = "grid_columns.facility"
+  include GridColumnNames
 
-  def self.col_for_sort
-    [ "upper(shelters.name)", "upper(shelters.organization)", "shelters.main_phone", "upper(shelters.state)", "shelters.country", "upper(shelters.region)",
-       "upper(shelters.parish)", "upper(shelters.town)", "shelters.status", "shelters.updated_at", "shelters.cond_updated_at", "shelters.facility_type", "upper(shelters.address)", "shelters.website" ]
-  end
+  COL_FOR_SORT = [ "upper(shelters.name)", "upper(shelters.organization)", "shelters.main_phone", "upper(shelters.state)", "shelters.country", "upper(shelters.region)",
+       "upper(shelters.parish)", "upper(shelters.town)", "shelters.status", "shelters.updated_at", "shelters.cond_updated_at", "shelters.facility_type", "upper(shelters.address)", "shelters.website" ].freeze
+  def self.col_for_sort = COL_FOR_SORT
 
-  def self.sort_order
-    [ "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "DESC", "DESC", "ASC", "ASC", "ASC" ]
-  end
+  SORT_ORDER = [ "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "ASC", "DESC", "DESC", "ASC", "ASC", "ASC" ].freeze
+  def self.sort_order = SORT_ORDER
 end

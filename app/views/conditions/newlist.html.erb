@@ -27,13 +27,15 @@
 <%= render "shared/export_link", list_controller: "/conditions" %>
 </div>
 <%# What the list is narrowed to, with a way back to everything (bug bash 261011-39). %>
+<%# One lookup for the rename link and the description below; item names are unique. %>
+<% named_item = Item.visible_to(current_user).find_by(name: item_term) if item_term.is_a?(String) %>
 <% showing = [ category_term, item_term, params[:q] ].select { |term| term.is_a?(String) && term.strip.present? }.map(&:strip) %>
 <% if showing.any? %>
   <p class="list-filter-note" role="status"><%= t(".showing_html", filters: safe_join(showing.map { |term| tag.strong(term) }, " · ")) %> ·
-    <%= link_to t(".show_all"), { controller: "/conditions", action: "listall", q: "", grid_filters: "" } %><%= render "conditions/rename_item", item: (Item.visible_to(current_user).find_by(name: item_term) if item_term.is_a?(String)) %></p>
+    <%= link_to t(".show_all"), { controller: "/conditions", action: "listall", q: "", grid_filters: "" } %><%= render "conditions/rename_item", item: named_item %></p>
 <% end %>
 <%# An item's own description (kept from the old site) above its list (bug bash 261011-116). %>
-<% described = Item.visible_to(current_user).where(name: item_term).where.not(notes: [ nil, "" ]).first if item_term.is_a?(String) && grid_model.dig("items.name as item_name", "type") == "equals" %>
+<% described = named_item if named_item&.notes.present? && grid_model.dig("items.name as item_name", "type") == "equals" %>
 <% if described %>
   <% paragraphs = described.notes.strip.split(/\r?\n\s*\r?\n/) %>
   <% lead = paragraphs.take_while.with_index { |_, i| i.zero? || paragraphs.first(i + 1).sum(&:size) <= 400 } %>
