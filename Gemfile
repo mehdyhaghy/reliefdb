@@ -19,7 +19,7 @@ gem "pg", "~> 1.7"
 # Rails.cache client for Valkey (Redis protocol).
 gem "redis", "~> 6.0"
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", "~> 8.1.0"
+gem "puma", "~> 8.2.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]

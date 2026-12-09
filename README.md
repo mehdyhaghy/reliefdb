@@ -31,20 +31,20 @@ Rule: every component must be permissively licensed (MIT, Apache-2.0, BSD, ISC o
 | Component | Version | License |
 | --- | --- | --- |
 | Ruby / Rails | 4.0.10 / 8.1.4.1 | BSD-2-Clause / MIT |
-| Puma | 8.1.4 | BSD-3-Clause |
+| Puma | 8.2.0 | BSD-3-Clause |
 | PostgreSQL | 19.0 | PostgreSQL License |
 | Valkey (Rails cache) | 9.2.1 | BSD-3-Clause |
 | Pingap (proxy, TLS) | 0.17.0 | Apache-2.0 |
 | Stimulus + importmap | — | MIT |
-| Tailwind CSS (tailwindcss-rails + standalone CLI; theme tokens) | 4.7.0 / 4.3.4 | MIT |
+| Tailwind CSS (tailwindcss-rails + standalone CLI; theme tokens) | 4.7.0 / 4.3.5 | MIT |
 | AG Grid Community | 36.3.0 | MIT |
-| Tabler Icons | 3.49.0 | MIT |
+| Tabler Icons | 3.56.0 | MIT |
 | Leaflet / Supercluster | 1.9.4 / 9.1.0 | BSD-2-Clause / ISC |
 | Typst (PDF) + Go fonts | 0.15.1 | Apache-2.0 / BSD-3-Clause |
 | caxlsx (XLSX) + rubyzip | 4.5.0 / 3.7.1 | MIT / BSD-2-Clause |
 | browser (visitor stats: browser, OS, device, bots) | 6.2.0 | MIT |
 | rails-i18n (dates, numbers, validation messages) | 8.1.2 | MIT |
-| MCP Ruby SDK (`mcp`, public `/mcp`) + json_schemer | 1.13.0 / 2.5.0 | Apache-2.0 / MIT |
+| MCP Ruby SDK (`mcp`, public `/mcp`) + json_schemer | 1.13.1 / 2.5.0 | Apache-2.0 / MIT |
 | Mailpit (test mail) | 1.34.1 | MIT |
 | erb_lint + better_html (dev lint) | 0.9.0 / 2.2.0 | MIT / MIT |
 | Biome (dev lint) | 2.6.10 | MIT or Apache-2.0 |
