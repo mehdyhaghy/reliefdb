@@ -87,7 +87,7 @@ message = "Too many requests. Wait a minute and try again."
 category = "limit"
 type = "inflight"
 tag = "ip"
-max = 40
+max = 10
 message = "Too many requests at once. Wait a moment and try again."
 
 [plugins.mcpRate]
