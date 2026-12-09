@@ -27,6 +27,8 @@
 threads_count = ENV.fetch("RAILS_MAX_THREADS", 3)
 threads threads_count, threads_count
 workers Integer(ENV.fetch("WEB_CONCURRENCY", 0))
+# Load the app before forking workers, so they share its memory.
+preload_app! if Integer(ENV.fetch("WEB_CONCURRENCY", 0)) > 1
 
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
 bind "tcp://0.0.0.0:#{ENV.fetch('PORT', 3000)}"

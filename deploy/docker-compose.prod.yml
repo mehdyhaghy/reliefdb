@@ -11,6 +11,9 @@ x-web-app: &web-app
     - "3000"
   environment:
     RAILS_ENV: production
+    # Two Puma processes use both cores; one process runs Ruby on one core at a time, so a home
+    # page waited behind list pages. Each uses about 150 MB more (memory is shared after preload).
+    WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
     BACKUP_DIRECTORY: /backups
     PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
     SITE_HOST_ALIASES: ${SITE_HOST_ALIASES:-}
