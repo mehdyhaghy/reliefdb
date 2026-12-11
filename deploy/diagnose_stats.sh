@@ -49,7 +49,7 @@ RUBY
 ingest_check=$(cat <<'RUBY'
 require "json"
 ingest = VisitorLogIngest.new
-file = Dir.glob(File.join(VisitorLogIngest::LOG_DIR, VisitorLogIngest::FILE_PATTERN)).max
+file = Dir.glob(File.join(VisitorLogIngest::LOG_DIR, VisitorLogIngest::FILE_PATTERN)).reject { |f| f.end_with?(".zst") }.max
 abort "no log" unless file
 alpn = Hash.new(0)
 by_ja4 = Hash.new { |h, k| h[k] = [ 0, Hash.new(0) ] }

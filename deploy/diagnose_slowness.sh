@@ -175,7 +175,7 @@ RUBY
 }
 step "Proxy access log (last ${HOURS}h)"
 days=$(( (HOURS + 23) / 24 + 1 ))
-timeout 180 $dc exec -T web timeout 170 sh -c "ls -1 /pingap-logs/access.log* | sort -r | head -n $days | xargs tac" 2>/dev/null |
+timeout 180 $dc exec -T web timeout 170 sh -c "ls -1 /pingap-logs/access.log* | grep -v '[.]zst$' | sort -r | head -n $days | xargs tac" 2>/dev/null |
   limit 190 $dc exec -T -e HOURS="$HOURS" web nice -n 10 timeout 170 ruby -e "$(access_report)"
 
 app_report() {

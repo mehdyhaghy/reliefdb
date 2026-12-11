@@ -16,6 +16,14 @@ h1 { font-size: 22px; margin: 16px 0 8px; } p { margin: 0 0 12px; color: var(--m
 <p>The Relief Database is briefly unavailable. This page will try again in a few seconds.</p>
 <p><a href="/">Try again now</a></p></main></body></html>
 """
+# Access log files are compressed with zstd (about 10x smaller) once they are 2 days old, at
+# 09:00 UTC, when the site is quiet. The visitor import has read them by then (VisitorLogIngest),
+# and keep=30d in the access log removes compressed files too. Level 3 keeps the daily run short
+# on the 2-core server.
+log_compress_algorithm = "zstd"
+log_compress_level = 3
+log_compress_days_ago = 2
+log_compress_time_point_hour = 9
 
 [upstreams.rails]
 # web, and web_standby while a deploy runs; a backend joins after 1 good health check and

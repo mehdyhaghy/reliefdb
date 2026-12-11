@@ -21,6 +21,7 @@ RUN apt-get update -qq && \
     curl \
     libjemalloc2 \
     libpq5 \
+    zstd \
     ca-certificates && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 

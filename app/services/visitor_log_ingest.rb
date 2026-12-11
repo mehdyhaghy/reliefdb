@@ -8,6 +8,10 @@ require "json"
 class VisitorLogIngest
   LOG_DIR = ENV.fetch("VISITOR_LOG_DIR", "/pingap-logs")
   FILE_PATTERN = "access.log.*".freeze
+  # Pingap compresses a day's file with zstd two days after it rolls (log_compress_* in
+  # deploy/pingap/production.toml). By then the 5-minute import has read it; only a rebuild or a
+  # staff address check reads it again, through the zstd command.
+  COMPRESSED = ".zst".freeze
   # A new visit starts after this long without a page view, as in Google Analytics.
   VISIT_GAP = 30.minutes
   RETENTION = 400.days
@@ -39,7 +43,7 @@ class VisitorLogIngest
 
   # Returns how many page views were added.
   def run
-    added = Dir.glob(File.join(@dir, FILE_PATTERN)).sort.sum { |path| ingest_file(path) }
+    added = log_files.reject { |path| path.end_with?(COMPRESSED) }.sum { |path| ingest_file(path) }
     mark_staff_keys
     prune
     added
@@ -55,8 +59,8 @@ class VisitorLogIngest
   def mark_staff_ips
     return 0 if @staff_ranges.empty?
     keys = Set.new
-    Dir.glob(File.join(@dir, FILE_PATTERN)).sort.each do |path|
-      File.foreach(path, encoding: Encoding::UTF_8) do |line|
+    log_files.each do |path|
+      each_line(path) do |line|
         next unless line.include?('"ip"')
         entry = JSON.parse(line) rescue next
         next unless entry.is_a?(Hash) && staff_ip?(entry["ip"])
@@ -68,12 +72,13 @@ class VisitorLogIngest
   end
 
   # Counts the kept access logs again from scratch, with today's rules: deletes the visits and
-  # page views from the first day those logs cover and reads every log from its start. Older
-  # visits stay as they were. Returns [first day, page views added].
+  # page views from the first day those logs cover and reads every log from its start, compressed
+  # days first (they are the oldest). Older visits stay as they were. Returns [first day, page
+  # views added].
   def rebuild
-    files = Dir.glob(File.join(@dir, FILE_PATTERN)).sort
+    files = log_files
     return [ nil, 0 ] if files.empty?
-    first_day = files.filter_map { |path| Date.iso8601(path[/(\d{4}-\d{2}-\d{2})\z/, 1].to_s) rescue nil }.min
+    first_day = files.filter_map { |path| Date.iso8601(path[/(\d{4}-\d{2}-\d{2})(?:#{Regexp.escape(COMPRESSED)})?\z/o, 1].to_s) rescue nil }.min
     return [ nil, 0 ] unless first_day
     # Log files are named by UTC day; visits are kept by time, so start at that UTC midnight.
     since = Time.utc(first_day.year, first_day.month, first_day.day)
@@ -81,10 +86,24 @@ class VisitorLogIngest
     StatPageview.where(stat_visit_id: StatVisit.where(started_at: since..).select(:id)).in_batches(of: 20_000).delete_all
     StatVisit.where(started_at: since..).in_batches(of: 20_000).delete_all
     StatLogCursor.where(file_name: files.map { |path| File.basename(path) }).update_all(position: 0)
-    [ first_day, run ]
+    compressed = files.select { |path| path.end_with?(COMPRESSED) }.sum do |path|
+      added = 0
+      each_line(path) { |line| added += 1 if record(line) }
+      added
+    end
+    [ first_day, compressed + run ]
   end
 
   private
+
+  def log_files = Dir.glob(File.join(@dir, FILE_PATTERN)).sort
+
+  # Every line of a log file, decompressing a .zst file as it is read.
+  def each_line(path, &block)
+    return File.foreach(path, encoding: Encoding::UTF_8, &block) unless path.end_with?(COMPRESSED)
+    IO.popen([ "zstd", "-dcq", path ], encoding: Encoding::UTF_8) { |io| io.each_line(&block) }
+    raise IOError, "zstd could not read #{File.basename(path)}" unless $?.success?
+  end
 
   def staff_ip?(ip)
     return false if @staff_ranges.empty? || ip.blank?
@@ -208,7 +227,7 @@ class VisitorLogIngest
   def prune
     StatVisit.where(started_at: ...(@now - RETENTION)).in_batches.delete_all
     StatStaffKey.where(created_at: ...(@now - StatStaffKey::RETENTION)).delete_all
-    present = Dir.glob(File.join(@dir, FILE_PATTERN)).map { |path| File.basename(path) }
+    present = log_files.map { |path| File.basename(path) }
     StatLogCursor.where.not(file_name: present).where(updated_at: ...(@now - 60.days)).delete_all
   end
 end

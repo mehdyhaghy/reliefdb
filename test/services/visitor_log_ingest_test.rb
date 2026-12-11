@@ -75,6 +75,17 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
     assert_equal 0, ingest, "the cursor is at the end again"
   end
 
+  test "the import skips files Pingap compressed and a rebuild reads them" do
+    write "access.log.2026-12-08", line("2026-12-08T14:00:00.000Z", "/about")
+    system("zstd", "-q", "--rm", File.join(@dir, "access.log.2026-12-08"), exception: true)
+    write "access.log.2026-12-10", line("2026-12-10T14:00:00.000Z", "/")
+    assert_equal 1, ingest
+
+    first_day, added = VisitorLogIngest.new(dir: @dir).rebuild
+    assert_equal [ Date.new(2026, 12, 8), 2 ], [ first_day, added ]
+    assert_equal %w[/ /about], StatPageview.order(:path).pluck(:path)
+  end
+
   test "reads only new whole lines and never counts a line twice" do
     write "access.log.2026-10-15", line("2026-10-15T14:00:00.000Z", "/"), line("2026-10-15T14:01:00.000Z", "/campaigns").chomp
     assert_equal 1, ingest
