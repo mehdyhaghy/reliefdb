@@ -90,6 +90,25 @@ services:
   db:
     logging: *bounded-logging
     image: postgres:19.0
+    # Sized for the 2 GB droplet (web uses about 700 MB): the defaults (128 MB buffers, 4 MB per
+    # sort) made the visitor stats counts spill to disk. work_mem is per sort, and about 10
+    # connections are open. pg_stat_statements records which queries take the most time.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - effective_cache_size=1GB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=top
     environment:
       POSTGRES_DB: relief_production
       POSTGRES_USER: relief_user

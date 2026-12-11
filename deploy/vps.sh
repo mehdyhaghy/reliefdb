@@ -39,6 +39,9 @@ if ! grep -qs "$(sha256sum < deploy/pingap/production.toml | cut -d' ' -f1)" /va
   fi
   mkdir -p /var/lib/reliefdb 2>/dev/null && sha256sum < deploy/pingap/production.toml | cut -d' ' -f1 > /var/lib/reliefdb/pingap-applied || true
 fi
+# Query timing for diagnostics (deploy/profile_stats.sh); the library is preloaded by the db command.
+docker compose --env-file .env.production -f deploy/docker-compose.prod.yml exec -T db psql -U relief_user -d relief_production -qc "CREATE EXTENSION IF NOT EXISTS pg_stat_statements" ||
+  echo "Warning: pg_stat_statements was not enabled." >&2
 # IP-to-country ranges for the map's starting country; refreshed monthly, never blocks a deploy.
 docker compose --env-file .env.production -f deploy/docker-compose.prod.yml exec -T web bin/rails ip_country:update_if_stale ||
   echo "Warning: IP country ranges were not updated." >&2
