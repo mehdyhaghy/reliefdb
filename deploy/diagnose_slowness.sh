@@ -1,8 +1,10 @@
 #!/bin/sh
 # Read-only report for "the site feels slow": host load, memory and swap, container health, response
-# times from the proxy's access log by hour and by page, and the slowest requests in the app log.
-# Addresses show as short hashes only. HOURS (default 24) sets how far back it looks. Every step
-# has a time limit and reads a capped number of log lines, so the report cannot load the server.
+# times from the proxy's access log by hour, page and crawler, and the slowest requests in the app log.
+# Addresses show as short hashes only. HOURS (default 24) sets how far back it looks.
+# It cannot load the server: every step has a time limit that also ends the work inside the
+# container, the access log is counted as it is read (memory stays small however many requests
+# there are), and the app log is capped at MAX_LINES lines.
 # From a dev machine: ssh -i "$SSH_KEY" "$HOST" "sh -s" < deploy/diagnose_slowness.sh
 set -u
 HOURS=${HOURS:-24}
@@ -13,6 +15,7 @@ cd /opt/reliefdb 2>/dev/null || cd "$(dirname "$0")/.."
 dc="docker compose --env-file .env.production -f deploy/docker-compose.prod.yml"
 step() { echo "\n== $1"; }
 limit() { timeout "$@" || echo "(step stopped or failed: exit $?)"; }
+hide_addresses() { sed -E 's/([0-9]{1,3}\.){3}[0-9]{1,3}(:[0-9]+)?/x.x.x.x/g; s/\[?([0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{0,4}\]?(:[0-9]+)?/x::x/g'; }
 
 echo "== Host $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 uptime
@@ -23,19 +26,18 @@ df -h / | tail -n 1
 step "Swap: devices, and how readily the kernel uses it (swappiness)"
 swapon --show 2>/dev/null | grep . || echo "(no swap device or file)"
 cat /proc/sys/vm/swappiness
-grep -E "^(MemTotal|MemAvailable|SwapTotal|SwapFree|Dirty|Writeback):" /proc/meminfo
 
 step "CPU, swap in/out and disk wait, 5 seconds (si so = swap in/out; us sy id wa st = user, system, idle, disk wait, stolen)"
 vmstat 1 5
 
-step "Memory and disk pressure (share of time tasks waited, last 10 s / 60 s / 5 min)"
+step "Pressure: share of time tasks waited (last 10 s / 60 s / 5 min)"
 for kind in cpu memory io; do echo "$kind: $(head -n 1 /proc/pressure/$kind 2>/dev/null)"; done
 
-step "Largest processes by memory"
-ps -eo rss,pcpu,etimes,comm --sort=-rss | head -n 12
+step "Largest processes by memory (RSS in kB)"
+ps -eo rss,pcpu,etimes,comm --sort=-rss | head -n 10
 
-step "Earlier runs of this report still going (should be none)"
-pgrep -af "ruby -e" | cut -c1-80 || echo "(none)"
+step "Report processes left from an earlier run (should be none)"
+pgrep -af "ruby -e" | grep -v pgrep | cut -c1-80 | grep . || echo "(none)"
 
 step "Deployed revision"
 git -C /opt/reliefdb-src.git log -1 --format='%h %cI %s' main 2>/dev/null | cut -c1-140
@@ -48,34 +50,58 @@ done
 limit 30 docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}'
 
 step "Out of memory kills in the kernel log (last ${HOURS}h)"
-timeout 30 journalctl -k --since "-${HOURS}h" --no-pager 2>/dev/null | grep -iE "out of memory|oom-kill" | tail -n 10
+timeout 30 journalctl -k --since "-${HOURS}h" --no-pager 2>/dev/null | grep -iE "out of memory|oom-kill" | tail -n 10 | grep . || echo "(none)"
 
 step "Database connections by state (count, oldest query in seconds), and size"
 limit 20 $dc exec -T db psql -U relief_user -d relief_production -Atc "select coalesce(state, 'background'), count(*), coalesce(max(extract(epoch from now() - query_start))::int, 0) from pg_stat_activity group by 1 order by 2 desc"
 limit 20 $dc exec -T db psql -U relief_user -d relief_production -Atc "select pg_size_pretty(pg_database_size(current_database()))"
 
-step "Proxy warnings and errors (last ${HOURS}h, newest $MAX_LINES lines): count, then the newest 12"
-problems=$(timeout 60 $dc logs --since "${HOURS}h" --tail "$MAX_LINES" --no-log-prefix pingap 2>&1 | grep -E " (WARN|ERROR) ")
-echo "$problems" | grep -c . || true
-echo "$problems" | tail -n 12 | cut -c1-260 | sed -E 's/([0-9]{1,3}\.){3}[0-9]{1,3}/x.x.x.x/g'
+step "Proxy warnings and errors by kind (last ${HOURS}h, newest $MAX_LINES log lines)"
+timeout 60 $dc logs --since "${HOURS}h" --tail "$MAX_LINES" --no-log-prefix pingap 2>&1 | grep -E " (WARN|ERROR) " |
+  sed -E 's/^[^ ]+ //' | hide_addresses | sed -E 's/[0-9]+/N/g' | cut -c1-130 | sort | uniq -c | sort -rn | head -n 8
 
 access_report() {
 cat <<'RUBY'
 require "json"
 require "time"
 require "digest"
-since = Time.now.utc - ENV.fetch("HOURS", "24").to_i * 3600
+hours = ENV.fetch("HOURS", "24").to_i
+since = Time.now.utc - hours * 3600
+since_text = since.iso8601
+deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + ENV.fetch("SECONDS", "80").to_i
 group = ->(path) { path.gsub(%r{/\d+(?=/|$)}, "/:id").sub(%r{\A/(es|fr|pt-br)(?=/|\z)}, "/:lang")[0, 34] }
-new_set = -> { { lat: [], limited: 0, errors: 0 } }
+# Response times are counted in buckets about 10% wide, so memory does not grow with the request count.
+bucket = ->(ms) { (Math.log(ms + 1) * 10).floor }
+new_set = -> { { n: 0, buckets: Hash.new(0), max: 0, slow: 0, limited: 0, errors: 0 } }
+add = lambda do |set, ms, status|
+  set[:n] += 1
+  set[:buckets][bucket.(ms)] += 1
+  set[:max] = ms if ms > set[:max]
+  set[:slow] += 1 if ms > 2000
+  set[:limited] += 1 if status == 429
+  set[:errors] += 1 if status >= 500
+end
+crawler = lambda do |agent|
+  agent[/([\w.-]*(?:bot|crawler|spider|scraper|fetcher|slurp)[\w.-]*)/i, 1] || (agent.start_with?("Mozilla/") ? nil : agent[/\A[\w.-]+/] || "(no agent)")
+end
 by_hour = Hash.new { |h, k| h[k] = new_set.() }
 by_page = Hash.new { |h, k| h[k] = new_set.() }
+by_crawler = Hash.new { |h, k| h[k] = new_set.() }
+people = new_set.()
 assets = new_set.()
-asset_status = Hash.new(0)
 statuses = Hash.new(0)
-who = Hash.new { |h, k| h[k] = { n: 0, limited: 0, pages: Hash.new(0), agent: "" } }
+who = Hash.new { |h, k| h[k] = [ 0, 0, "" ] }
 slowest = []
 total = 0
+stopped = false
 STDIN.each_line do |line|
+  # Files come newest day first; lines older than the window are skipped without parsing.
+  stamp = line[/"time":"([^"]+)"/, 1]
+  next if stamp && stamp < since_text
+  if (total % 5000).zero? && Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+    stopped = true
+    break
+  end
   e = JSON.parse(line.scrub) rescue next
   next unless e.is_a?(Hash)
   t = Time.iso8601(e["time"].to_s) rescue next
@@ -84,51 +110,59 @@ STDIN.each_line do |line|
   path = e["uri"].to_s.split("?").first.to_s
   ms = e["latency"].to_s.to_f
   status = e["status"].to_i
+  agent = e["user_agent"].to_s
   statuses[status] += 1
-  visitor = who[Digest::SHA256.hexdigest(e["ip"].to_s)[0, 6]]
-  visitor[:n] += 1
-  visitor[:limited] += 1 if status == 429
-  visitor[:agent] = e["user_agent"].to_s[0, 50]
+  visitor = who[e["ip"].to_s]
+  visitor[0] += 1
+  visitor[1] += 1 if status == 429
+  visitor[2] = agent[0, 110]
   next if path == "/up"
-  sets = if path.start_with?("/assets/")
-    asset_status[status] += 1
-    [ assets ]
-  else
-    visitor[:pages][group.(path)] += 1
-    slowest << [ ms, t.strftime("%m-%d %H:%M:%S"), e["method"], path[0, 60], status, "#{e["size"]}B", e["user_agent"].to_s[0, 40] ]
-    slowest = slowest.max_by(25, &:first) if slowest.size > 2000
-    [ by_hour[t.strftime("%m-%d %H:00")], by_page[group.(path)] ]
+  if path.start_with?("/assets/")
+    add.(assets, ms, status)
+    next
   end
-  sets.each { |set| set[:lat] << ms; set[:limited] += 1 if status == 429; set[:errors] += 1 if status >= 500 }
+  add.(by_hour[t.strftime("%m-%d %H:00")], ms, status)
+  add.(by_page[group.(path)], ms, status)
+  bot = crawler.(agent)
+  add.(bot ? by_crawler[bot[0, 34]] : people, ms, status)
+  slowest << [ ms, t.strftime("%m-%d %H:%M:%S"), e["method"], path[0, 60], status, "#{e["size"]}B", bot || agent[0, 40] ]
+  slowest = slowest.max_by(25, &:first) if slowest.size > 2000
 end
-puts "requests since #{since.iso8601}: #{total}"
+puts "requests since #{since_text}: #{total}"
+puts "STOPPED EARLY at the time limit: the oldest hours below are missing or partial. Run with a smaller HOURS." if stopped
 exit if total.zero?
-pct = ->(sorted, q) { sorted[((sorted.size - 1) * q).round] }
-show = lambda do |label, set|
-  s = set[:lat].sort
-  format("%-34s n=%-6d p50=%-6d p95=%-6d p99=%-6d max=%-7d over2s=%-4d 429=%-4d 5xx=%d", label, s.size, pct.(s, 0.5), pct.(s, 0.95), pct.(s, 0.99), s.last,
-         s.count { |v| v > 2000 }, set[:limited], set[:errors])
+pct = lambda do |set, q|
+  target = (set[:n] * q).ceil
+  seen = 0
+  set[:buckets].sort.each { |index, count| seen += count; return [ Math.exp((index + 1) / 10.0) - 1, set[:max] ].min.round if seen >= target }
+  0
 end
-puts "\n-- Response time in ms by hour (UTC), everything but /assets"
+show = lambda do |label, set|
+  format("%-34s n=%-7d p50=%-6d p95=%-6d p99=%-6d max=%-7d over2s=%-5d 429=%-6d 5xx=%d", label, set[:n], pct.(set, 0.5), pct.(set, 0.95), pct.(set, 0.99),
+         set[:max], set[:slow], set[:limited], set[:errors])
+end
+puts "\n-- Response time in ms by hour (UTC), everything but /assets; percentiles are within 10%"
 by_hour.sort.each { |hour, set| puts show.(hour, set) }
-puts "\n-- By page (numbers in the path folded to :id), 15 with the most time spent"
-by_page.sort_by { |_, set| -set[:lat].sum }.first(15).each { |page, set| puts show.(page, set) }
+puts "\n-- People and crawlers (by the name in the user agent), 12 busiest"
+puts show.("browsers", people)
+by_crawler.sort_by { |_, set| -set[:n] }.first(12).each { |name, set| puts show.(name, set) }
+puts "\n-- By page (numbers in the path folded to :id), 15 with the most requests over 2 s"
+by_page.sort_by { |_, set| [ -set[:slow], -set[:n] ] }.first(15).each { |page, set| puts show.(page, set) }
 puts "\n-- Assets"
-puts show.("/assets/*", assets) unless assets[:lat].empty?
-puts "asset responses by status: #{asset_status.sort.to_h}"
+puts show.("/assets/*", assets) if assets[:n].positive?
 puts "\n-- 25 slowest requests"
 slowest.max_by(25, &:first).each { |r| puts [ r[1], r[2], r[3], r[4], "#{r[0].round}ms", r[5], r[6] ].join(" | ") }
-puts "\n-- Busiest addresses (hashed), 12"
-who.sort_by { |_, v| -v[:n] }.first(12).each do |id, v|
-  puts "who=#{id} requests=#{v[:n]} 429=#{v[:limited]} top page=#{v[:pages].max_by { |_, n| n }&.first} agent=#{v[:agent]}"
+puts "\n-- Busiest addresses (hashed), 12 of #{who.size}"
+who.sort_by { |_, v| -v[0] }.first(12).each do |ip, v|
+  puts "who=#{Digest::SHA256.hexdigest(ip)[0, 6]} requests=#{v[0]} 429=#{v[1]} agent=#{v[2]}"
 end
 puts "\n-- Status codes"
 puts statuses.sort.to_h
 RUBY
 }
-step "Proxy access log (last ${HOURS}h, newest $MAX_LINES requests)"
+step "Proxy access log (last ${HOURS}h)"
 days=$(( (HOURS + 23) / 24 + 1 ))
-timeout 60 $dc exec -T web sh -c "ls -1 /pingap-logs/access.log* | sort | tail -n $days | xargs cat | tail -n $MAX_LINES" |
+timeout 110 $dc exec -T web timeout 100 sh -c "ls -1 /pingap-logs/access.log* | sort -r | head -n $days | xargs cat" |
   limit 120 $dc exec -T -e HOURS="$HOURS" web nice -n 10 timeout 100 ruby -e "$(access_report)"
 
 app_report() {
@@ -136,24 +170,29 @@ cat <<'RUBY'
 requests = {}
 done = []
 errors = Hash.new(0)
+samples = []
 STDIN.each_line do |raw|
   line = raw.scrub
-  errors[line[/\b([A-Z]\w+(?:::\w+)*(?:Error|Timeout|Exception))\b/, 1]] += 1 if line.include?(" ERROR ") || line.include?(" FATAL ")
+  if line.include?(" ERROR ") || line.include?(" FATAL ")
+    errors[line[/\b([A-Z]\w+(?:::\w+)*(?:Error|Timeout|Exception|Invalid|NotFound))\b/, 1] || line.sub(/\A\S+ \S+ (\[[0-9a-f-]{36}\] )?/, "")[0, 60].gsub(/\d+/, "N")] += 1
+    samples << line.strip.gsub(/\b(?:\d{1,3}\.){3}\d{1,3}\b/, "x.x.x.x")[0, 200]
+    samples.shift if samples.size > 5
+  end
   id = line[/\[([0-9a-f-]{36})\]/, 1] or next
   if (m = line.match(/Started (\w+) "([^"?]*)/))
-    requests[id] = { at: line[0, 19], verb: m[1], path: m[2] }
+    requests[id] = { verb: m[1], path: m[2] }
   elsif (m = line.match(/Processing by (\S+) as (\S+)/))
     (requests[id] ||= {})[:action] = "#{m[1]} #{m[2]}"
   elsif (m = line.match(/Completed (\d+) .*? in (\d+)ms/))
     r = requests.delete(id) || {}
-    done << r.merge(status: m[1].to_i, ms: m[2].to_i, db: line[/ActiveRecord: ([\d.]+)ms/, 1].to_f, queries: line[/\((\d+) quer/, 1].to_i,
+    done << r.merge(at: line[0, 19], status: m[1].to_i, ms: m[2].to_i, db: line[/ActiveRecord: ([\d.]+)ms/, 1].to_f, queries: line[/\((\d+) quer/, 1].to_i,
                     views: line[/Views: ([\d.]+)ms/, 1].to_f, gc: line[/GC: ([\d.]+)ms/, 1].to_f)
   end
 end
 puts "completed requests in the app log: #{done.size}, from #{done.first&.dig(:at)} to #{done.last&.dig(:at)} UTC"
 exit if done.empty?
 pct = ->(values, q) { s = values.sort; s[((s.size - 1) * q).round] }
-puts "\n-- By action, 15 with the most time spent (ms; db and gc are averages)"
+puts "\n-- By action, 15 with the most time spent (ms; db, queries and gc are averages)"
 done.group_by { |r| r[:action].to_s }.sort_by { |_, set| -set.sum { |r| r[:ms] } }.first(15).each do |action, set|
   ms = set.map { |r| r[:ms] }
   puts format("%-46s n=%-6d p50=%-5d p95=%-6d max=%-6d db=%-6.0f queries=%-4.0f gc=%.0f", action[0, 46], set.size, pct.(ms, 0.5), pct.(ms, 0.95), ms.max,
@@ -163,8 +202,9 @@ puts "\n-- 20 slowest requests in the app"
 done.max_by(20) { |r| r[:ms] }.each do |r|
   puts [ r[:at], r[:verb], r[:path].to_s[0, 60], r[:action], r[:status], "#{r[:ms]}ms", "db=#{r[:db].round}ms", "queries=#{r[:queries]}", "views=#{r[:views].round}ms", "gc=#{r[:gc].round}ms" ].join(" | ")
 end
-puts "\n-- Error lines by kind"
-puts errors.empty? ? "(none)" : errors.sort_by { |_, n| -n }.first(12).map { |kind, n| "#{kind || "other"}: #{n}" }
+puts "\n-- Error lines by kind, then the newest 5"
+puts errors.empty? ? "(none)" : errors.sort_by { |_, n| -n }.first(12).map { |kind, n| "#{n}  #{kind}" }
+puts samples
 RUBY
 }
 step "App log (last ${HOURS}h, newest $MAX_LINES lines)"
