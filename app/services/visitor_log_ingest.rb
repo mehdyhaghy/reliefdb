@@ -67,6 +67,23 @@ class VisitorLogIngest
     keys.each_slice(1000).sum { |slice| StatVisit.where(visitor_key: slice, staff: false).update_all(staff: true) }
   end
 
+  # Counts the kept access logs again from scratch, with today's rules: deletes the visits and
+  # page views from the first day those logs cover and reads every log from its start. Older
+  # visits stay as they were. Returns [first day, page views added].
+  def rebuild
+    files = Dir.glob(File.join(@dir, FILE_PATTERN)).sort
+    return [ nil, 0 ] if files.empty?
+    first_day = files.filter_map { |path| Date.iso8601(path[/(\d{4}-\d{2}-\d{2})\z/, 1].to_s) rescue nil }.min
+    return [ nil, 0 ] unless first_day
+    # Log files are named by UTC day; visits are kept by time, so start at that UTC midnight.
+    since = Time.utc(first_day.year, first_day.month, first_day.day)
+    StatPageview.where(occurred_at: since..).in_batches(of: 20_000).delete_all
+    StatPageview.where(stat_visit_id: StatVisit.where(started_at: since..).select(:id)).in_batches(of: 20_000).delete_all
+    StatVisit.where(started_at: since..).in_batches(of: 20_000).delete_all
+    StatLogCursor.where(file_name: files.map { |path| File.basename(path) }).update_all(position: 0)
+    [ first_day, run ]
+  end
+
   private
 
   def staff_ip?(ip)
@@ -108,7 +125,7 @@ class VisitorLogIngest
     return false unless entry.is_a?(Hash) && page_load?(entry)
     agent = entry["user_agent"].to_s
     browser = Browser.new(agent)
-    return false if browser.bot? || !agent.start_with?("Mozilla/")
+    return false if browser.bot? || !agent.start_with?("Mozilla/") || !browser_tls?(entry["ja4"])
     time = Time.iso8601(entry["time"].to_s)
     path = page_path(entry["uri"])
     return false unless path
@@ -133,6 +150,16 @@ class VisitorLogIngest
     true
   rescue JSON::ParserError, ArgumentError
     false
+  end
+
+  # Whether the TLS handshake can be a browser's. Every browser offers ALPN (h2, or h1 for
+  # HTTP/1.1; h3 over QUIC), the two characters after the cipher and extension counts in the
+  # JA4 ("t13d1517h2_..."). Scripts that claim to be Chrome or Safari often send none ("00"):
+  # on 2026-12-10 such clients made 96% of the page loads counted. No fingerprint (plain http,
+  # or a log line from before JA4 was logged) is not held against the visitor.
+  def browser_tls?(ja4)
+    ja4 = ja4.to_s
+    ja4.empty? || %w[h2 h1 h3].include?(ja4[8, 2])
   end
 
   # A page the visitor opened: not a request made by a page, a prefetch or an error.

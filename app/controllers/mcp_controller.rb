@@ -8,6 +8,8 @@
 # caller's address is used for the limits only and never stored.
 class McpController < ApplicationController
   skip_before_action :login_required
+  # Agents calling tools have their own limits here (AgentLimits and the proxy's mcp location).
+  skip_before_action :limit_crawler
   skip_forgery_protection
   around_action { |_, action| I18n.with_locale(:en, &action) }
   before_action { head :not_found unless helpers.site_settings.mcp_enabled }

@@ -16,6 +16,26 @@ class VisitorStatsReportTest < ActiveSupport::TestCase
 
   def report(params) = VisitorStatsReport.new(params, zone: @zone, today: @today)
 
+  test "parts of the report are kept for a few minutes per range and staff choice" do
+    original = Rails.cache
+    Rails.cache = ActiveSupport::Cache::MemoryStore.new
+    visit("a", "2026-10-15 09:00", pages: [ "/", "/about" ], minutes: 3)
+    first = report({})
+    assert_equal [ 1, 1, 2 ], [ first.totals.visitors, first.totals.visits, first.totals.pageviews ]
+    assert_equal 2, first.series.sum { |_, _, views| views }
+    first.top_pages && first.browsers
+
+    visit("b", "2026-10-15 10:00")
+    again = report({})
+    assert_equal 1, again.totals.visits, "kept until the next log read"
+    assert_kind_of VisitorStatsReport::Totals, again.totals
+    assert_equal first.series, again.series
+    assert_equal 2, report(staff: "show").totals.visits, "another staff choice is its own entry"
+    assert_equal 2, report(range: "7d").totals.visits, "another range is its own entry"
+  ensure
+    Rails.cache = original
+  end
+
   test "presets and custom ranges, with the period before for comparison" do
     assert_equal [ "today", @today, @today ], report({}).then { |r| [ r.preset, r.from, r.to ] }
     seven = report(range: "7d")

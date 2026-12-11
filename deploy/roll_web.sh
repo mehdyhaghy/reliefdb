@@ -10,10 +10,10 @@
 set -eu
 # Pingap runs its health checks every 10 seconds, whatever check_frequency in production.toml says
 # (tested 2026-12-05: a draining backend left after 15 s, a recovered one joined after 10 s). A backend
-# joins after 1 good check and leaves after 2 bad ones, so leaving can take 20 s; shorter waits sent
+# joins after 1 good check and leaves after 3 bad ones, so leaving can take 30 s; shorter waits sent
 # visitors to a removed container and they got 504s. LEAVE_SECONDS also lets requests in flight finish.
 JOIN_SECONDS=${JOIN_SECONDS:-15}
-LEAVE_SECONDS=${LEAVE_SECONDS:-35}
+LEAVE_SECONDS=${LEAVE_SECONDS:-45}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-300}
 
 wait_healthy() {

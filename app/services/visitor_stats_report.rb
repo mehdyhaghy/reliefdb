@@ -10,6 +10,9 @@ class VisitorStatsReport
                      "bn" => "Bengali", "so" => "Somali", "sw" => "Swahili" }.freeze
   MAX_DAYS = 400
   TOP = 10
+  # New page views arrive every VisitorStatsJob::CHECK_EVERY, so a part of the report is kept that
+  # long: reloading the page or switching tabs does not run every query again.
+  CACHE_FOR = 5.minutes
 
   Totals = Struct.new(:visitors, :visits, :pageviews, :pages_per_visit, :avg_duration, :bounce_rate, keyword_init: true)
 
@@ -32,8 +35,8 @@ class VisitorStatsReport
   def previous_from = @from - days
   def previous_to = @from - 1
 
-  def totals = @totals ||= totals_for(range)
-  def previous_totals = @previous_totals ||= totals_for(range(previous_from, previous_to))
+  def totals = @totals ||= cached(:totals) { totals_for(range).to_h }.then { |values| Totals.new(**values) }
+  def previous_totals = @previous_totals ||= cached(:previous_totals) { totals_for(range(previous_from, previous_to)).to_h }.then { |values| Totals.new(**values) }
 
   # Percent change from the previous period; nil when there is nothing to compare with.
   def change(metric)
@@ -46,15 +49,20 @@ class VisitorStatsReport
   def series
     @series ||= begin
       unit = hourly? ? "hour" : "day"
-      visitors = bucket_counts(visits, "stat_visits.started_at", unit, "COUNT(DISTINCT visitor_key)")
-      views = bucket_counts(pageviews, "stat_pageviews.occurred_at", unit, "COUNT(*)")
-      buckets.map { |time| [ time, visitors[time].to_i, views[time].to_i ] }
+      counts = cached(:series) do
+        [ bucket_counts(visits, "stat_visits.started_at", unit, "COUNT(DISTINCT visitor_key)").transform_keys(&:to_i),
+          bucket_counts(pageviews, "stat_pageviews.occurred_at", unit, "COUNT(*)").transform_keys(&:to_i) ]
+      end
+      visitors, views = counts
+      buckets.map { |time| [ time, visitors[time.to_i].to_i, views[time.to_i].to_i ] }
     end
   end
 
   def top_pages
-    @top_pages ||= pageviews.where(occurred_at: range).group(:path)
-      .order(Arel.sql("COUNT(*) DESC"), :path).limit(TOP).pluck(:path, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT stat_visits.visitor_key)"))
+    @top_pages ||= cached(:top_pages) do
+      pageviews.where(occurred_at: range).group(:path)
+        .order(Arel.sql("COUNT(*) DESC"), :path).limit(TOP).pluck(:path, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT stat_visits.visitor_key)"))
+    end
   end
 
   def entry_pages = grouped(:entry_path)
@@ -67,12 +75,20 @@ class VisitorStatsReport
 
   # Visitors whose latest page view was in the last 30 minutes (as of the last log read).
   def active_now
-    visits.where(ended_at: (Time.current - VisitorLogIngest::VISIT_GAP)..).distinct.count(:visitor_key)
+    @active_now ||= cached(:active_now, by_range: false) { visits.where(ended_at: (Time.current - VisitorLogIngest::VISIT_GAP)..).distinct.count(:visitor_key) }
   end
 
-  def last_page_view_at = StatPageview.maximum(:occurred_at)
+  def last_page_view_at = @last_page_view_at ||= cached(:last_page_view_at, by_range: false) { StatPageview.maximum(:occurred_at) }
 
   private
+
+  # One part of the report for this date range and staff choice, kept CACHE_FOR. Parts that do not
+  # depend on the range (active now, last page view) share one entry per staff choice.
+  def cached(part, by_range: true, &block)
+    key = [ "visitor-stats/v1", part, @hide_staff ]
+    key += [ @from.iso8601, @to.iso8601, @zone.tzinfo.identifier ] if by_range
+    Rails.cache.fetch(key, expires_in: CACHE_FOR, &block)
+  end
 
   def preset_dates(preset)
     case preset
@@ -134,7 +150,9 @@ class VisitorStatsReport
   # [[value, visits, visitors]] for one visit column, most visits first.
   def grouped(column)
     @grouped ||= {}
-    @grouped[column] ||= visits.where(started_at: range).group(column).order(Arel.sql("COUNT(*) DESC"), column).limit(TOP)
-      .pluck(column, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT visitor_key)"))
+    @grouped[column] ||= cached(column) do
+      visits.where(started_at: range).group(column).order(Arel.sql("COUNT(*) DESC"), column).limit(TOP)
+        .pluck(column, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT visitor_key)"))
+    end
   end
 end

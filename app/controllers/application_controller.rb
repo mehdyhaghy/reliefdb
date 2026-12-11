@@ -8,6 +8,9 @@ class ApplicationController < ActionController::Base
   # Make current_user available to views
   helper_method :current_user, :can_manage_shelter?, :visitor_country, :map_start_country, :optional_cookies?, :cookie_choice_made?
 
+  # Named crawlers share one budget per crawler, from however many addresses (CrawlerLimit).
+  before_action :limit_crawler
+
   # Add security headers
   before_action :set_security_headers
   around_action :switch_locale
@@ -46,6 +49,15 @@ class ApplicationController < ActionController::Base
     item: "All"
   }
 
+
+  # Each crawler gets CrawlerLimit::PER_MINUTE requests a minute in all; past that it is told to
+  # come back in a minute, before any other work is done for the request.
+  def limit_crawler
+    name = CrawlerLimit.name_for(request.user_agent)
+    return unless name && CrawlerLimit.over?(name)
+    response.headers["Retry-After"] = CrawlerLimit::RETRY_AFTER.to_s
+    render plain: "Too many requests from #{name}. Try again in a minute.\n", status: :too_many_requests
+  end
 
   # Accept compact multi-select inputs while retaining existing saved filter URLs.
   def normalize_filter_selections

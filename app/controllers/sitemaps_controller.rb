@@ -5,6 +5,8 @@
 # facility or campaign last changed.
 class SitemapsController < ApplicationController
   skip_before_action :login_required
+  # Crawlers always get robots.txt and the sitemaps: a refused robots.txt makes some stop crawling.
+  skip_before_action :limit_crawler
 
   PAGES = [ "/", "/facilities/list", "/conditions/list", "/conditions/listall", "/categories/list", "/items/list",
             "/about", "/about/help", "/about/faq", "/about/contact", "/about/donate", "/campaigns", "/networks" ].freeze

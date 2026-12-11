@@ -45,6 +45,36 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
     assert_not StatVisit.column_names.include?("ip")
   end
 
+  test "a handshake without ALPN is not a browser, whatever its user agent says" do
+    write "access.log.2026-12-10",
+      line("2026-12-10T14:00:00.000Z", "/", agent: CHROME, ja4: "t13d311200_1d947a95fc68_7e1102d2036b"),
+      line("2026-12-10T14:00:01.000Z", "/about", agent: IPHONE, ja4: "t13d131100_f57a46bbacb6_ab7e3b40a677"),
+      line("2026-12-10T14:00:02.000Z", "/campaigns", agent: CHROME, ja4: "t13d1516h2_8daaf6152771_02713d6af862", ip: "198.51.100.7"),
+      line("2026-12-10T14:00:03.000Z", "/networks", agent: CHROME, ja4: "t13d1516h1_8daaf6152771_02713d6af862", ip: "198.51.100.8"),
+      line("2026-12-10T14:00:04.000Z", "/facilities/list", agent: IPHONE)
+
+    assert_equal 3, ingest
+    assert_equal %w[/campaigns /facilities/list /networks], StatPageview.order(:path).pluck(:path)
+  end
+
+  test "rebuild counts the kept logs again with the current rules and keeps older visits" do
+    old = StatVisit.create!(visitor_key: "old", started_at: Time.utc(2026, 11, 1, 12), ended_at: Time.utc(2026, 11, 1, 12), pageviews: 1, entry_path: "/", exit_path: "/")
+    write "access.log.2026-12-10",
+      line("2026-12-10T14:00:00.000Z", "/", agent: CHROME, ja4: "t13d1516h2_8daaf6152771_02713d6af862"),
+      line("2026-12-10T14:01:00.000Z", "/about", agent: CHROME, ja4: "t13d311200_1d947a95fc68_7e1102d2036b", ip: "198.51.100.9")
+    # Counted before the ALPN rule: both lines, as if read by older code.
+    fake = StatVisit.create!(visitor_key: "fake", started_at: Time.utc(2026, 12, 10, 14, 1), ended_at: Time.utc(2026, 12, 10, 14, 1), pageviews: 1, entry_path: "/about", exit_path: "/about")
+    StatPageview.create!(stat_visit_id: fake.id, occurred_at: fake.started_at, path: "/about")
+    ingest
+
+    first_day, added = VisitorLogIngest.new(dir: @dir).rebuild
+    assert_equal [ Date.new(2026, 12, 10), 1 ], [ first_day, added ]
+    assert StatVisit.exists?(old.id)
+    assert_not StatVisit.exists?(fake.id)
+    assert_equal [ "/" ], StatPageview.pluck(:path)
+    assert_equal 0, ingest, "the cursor is at the end again"
+  end
+
   test "reads only new whole lines and never counts a line twice" do
     write "access.log.2026-10-15", line("2026-10-15T14:00:00.000Z", "/"), line("2026-10-15T14:01:00.000Z", "/campaigns").chomp
     assert_equal 1, ingest

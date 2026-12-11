@@ -19,10 +19,13 @@ h1 { font-size: 22px; margin: 16px 0 8px; } p { margin: 0 0 12px; color: var(--m
 
 [upstreams.rails]
 # web, and web_standby while a deploy runs; a backend joins after 1 good health check and
-# leaves after 2 failed ones (checks run every 2 seconds).
+# leaves after 3 failed ones (Pingap checks every 10 seconds whatever check_frequency says).
+# /up waits in line with page requests, so under a crawl it can take a few seconds while the
+# app still answers: 2 s and 2 failures took both backends out on 2026-12-10 and every visitor
+# got the error page. A draining backend fails /up at once, so deploys are not slowed.
 addrs = ["172.30.0.10:3000", "172.30.0.11:3000"]
 connection_timeout = "2s"
-health_check = "http://rails/up?check_frequency=2s&success=1&failure=2&connection_timeout=1s&read_timeout=2s"
+health_check = "http://rails/up?check_frequency=2s&success=1&failure=3&connection_timeout=2s&read_timeout=8s"
 
 [locations.rails]
 path = "/"
@@ -31,7 +34,7 @@ enable_reverse_proxy_headers = true
 # Use the preserved Host/:authority (including port) for Rails origin checks.
 # Overwrite any client-supplied X-Forwarded-Host instead of forwarding it.
 proxy_set_headers = ["x-forwarded-host:"]
-plugins = ["ipRate", "ipInflight", "compression"]
+plugins = ["fakeBrowsers", "ipRate", "ipInflight", "compression"]
 
 # Digest-stamped files a page load pulls in, served without the limits above so they
 # do not use up a visitor's budget.
@@ -51,7 +54,7 @@ upstream = "rails"
 enable_reverse_proxy_headers = true
 proxy_set_headers = ["x-forwarded-host:"]
 max_processing = 30
-plugins = ["ipRate", "ipInflight", "compression"]
+plugins = ["fakeBrowsers", "ipRate", "ipInflight", "compression"]
 
 # Public MCP endpoint (McpController): small JSON bodies, fewer calls per address than pages, and a
 # cap on calls in progress for everyone together. Rails adds per-minute, per-day and site-wide limits.
@@ -62,7 +65,7 @@ enable_reverse_proxy_headers = true
 proxy_set_headers = ["x-forwarded-host:"]
 client_max_body_size = "32KB"
 max_processing = 20
-plugins = ["mcpRate", "mcpInflight", "compression"]
+plugins = ["fakeBrowsers", "mcpRate", "mcpInflight", "compression"]
 
 [locations.redirect]
 path = "/"
@@ -73,10 +76,24 @@ category = "redirect"
 http_to_https = true
 status = 308
 
+# TLS stacks that claim to be Chrome or Safari but are not: no browser leaves out ALPN (the 00
+# before the second underscore). On 2026-12-11 these two sent 96% of the page loads counted as
+# people, from thousands of addresses, each with a User-Agent of a different browser version.
+# Exact fingerprints only, so crawlers and tools that name themselves are not affected.
+[plugins.fakeBrowsers]
+category = "ja4_restriction"
+type = "deny"
+ja4_list = ["t13d311200_1d947a95fc68_7e1102d2036b", "t13d131100_f57a46bbacb6_ab7e3b40a677"]
+message = "Request is forbidden"
+
 # Generous per-IP limits that stop runaway bots and scrapers, not busy volunteers or an
 # office of them sharing one address. Rails keeps its own tighter limits on costly actions.
 [plugins.ipRate]
 category = "limit"
+# Exact counts per address: the default sketch shares counters between addresses, and with
+# thousands of addresses in a minute nearly every one was refused before reaching max.
+mode = "exact"
+max_keys = 200000
 type = "rate"
 tag = "ip"
 max = 600
@@ -85,6 +102,8 @@ message = "Too many requests. Wait a minute and try again."
 
 [plugins.ipInflight]
 category = "limit"
+mode = "exact"
+max_keys = 200000
 type = "inflight"
 tag = "ip"
 max = 20
@@ -92,6 +111,8 @@ message = "Too many requests at once. Wait a moment and try again."
 
 [plugins.mcpRate]
 category = "limit"
+mode = "exact"
+max_keys = 200000
 type = "rate"
 tag = "ip"
 max = 60
@@ -100,6 +121,8 @@ message = "Too many requests. Wait a minute and try again."
 
 [plugins.mcpInflight]
 category = "limit"
+mode = "exact"
+max_keys = 200000
 type = "inflight"
 tag = "ip"
 max = 4
