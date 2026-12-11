@@ -68,7 +68,7 @@ require "digest"
 hours = ENV.fetch("HOURS", "24").to_i
 since = Time.now.utc - hours * 3600
 since_text = since.iso8601
-deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + ENV.fetch("SECONDS", "80").to_i
+deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + ENV.fetch("SECONDS", "150").to_i
 group = ->(path) { path.gsub(%r{/\d+(?=/|$)}, "/:id").sub(%r{\A/(es|fr|pt-br)(?=/|\z)}, "/:lang")[0, 34] }
 # Response times are counted in buckets about 10% wide, so memory does not grow with the request count.
 bucket = ->(ms) { (Math.log(ms + 1) * 10).floor }
@@ -91,13 +91,15 @@ people = new_set.()
 assets = new_set.()
 statuses = Hash.new(0)
 who = Hash.new { |h, k| h[k] = [ 0, 0, "" ] }
+# TLS client fingerprints: requests, distinct addresses (capped), and which agents sent them.
+ja4s = Hash.new { |h, k| h[k] = { n: 0, ips: {}, agents: Hash.new(0), limited: 0 } }
 slowest = []
 total = 0
 stopped = false
 STDIN.each_line do |line|
-  # Files come newest day first; lines older than the window are skipped without parsing.
+  # Lines come newest first, so the first one older than the window ends the read.
   stamp = line[/"time":"([^"]+)"/, 1]
-  next if stamp && stamp < since_text
+  break if stamp && stamp < since_text
   if (total % 5000).zero? && Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
     stopped = true
     break
@@ -116,6 +118,11 @@ STDIN.each_line do |line|
   visitor[0] += 1
   visitor[1] += 1 if status == 429
   visitor[2] = agent[0, 110]
+  fp = ja4s[e["ja4"].to_s.empty? ? "(none)" : e["ja4"].to_s]
+  fp[:n] += 1
+  fp[:limited] += 1 if status == 429
+  fp[:ips][e["ip"].to_s] = true if fp[:ips].size < 5000
+  fp[:agents][crawler.(agent) || "browser:" + agent[/(Firefox|Edg|OPR|Chrome|Safari)\/\d+/].to_s] += 1 if fp[:agents].size < 200
   next if path == "/up"
   if path.start_with?("/assets/")
     add.(assets, ms, status)
@@ -156,14 +163,20 @@ puts "\n-- Busiest addresses (hashed), 12 of #{who.size}"
 who.sort_by { |_, v| -v[0] }.first(12).each do |ip, v|
   puts "who=#{Digest::SHA256.hexdigest(ip)[0, 6]} requests=#{v[0]} 429=#{v[1]} agent=#{v[2]}"
 end
+puts "\n-- JA4 TLS fingerprints, 12 busiest (addresses capped at 5000; agents = who sent it)"
+ja4s.sort_by { |_, v| -v[:n] }.first(12).each do |fp, v|
+  top = v[:agents].sort_by { |_, n| -n }.first(4).map { |a, n| "#{a}:#{n}" }.join(", ")
+  puts "#{fp[0, 36]} requests=#{v[:n]} addresses=#{v[:ips].size}#{v[:ips].size >= 5000 ? "+" : ""} 429=#{v[:limited]} agents=#{top}"
+end
+puts "distinct fingerprints: #{ja4s.size}"
 puts "\n-- Status codes"
 puts statuses.sort.to_h
 RUBY
 }
 step "Proxy access log (last ${HOURS}h)"
 days=$(( (HOURS + 23) / 24 + 1 ))
-timeout 110 $dc exec -T web timeout 100 sh -c "ls -1 /pingap-logs/access.log* | sort -r | head -n $days | xargs cat" |
-  limit 120 $dc exec -T -e HOURS="$HOURS" web nice -n 10 timeout 100 ruby -e "$(access_report)"
+timeout 180 $dc exec -T web timeout 170 sh -c "ls -1 /pingap-logs/access.log* | sort -r | head -n $days | xargs tac" 2>/dev/null |
+  limit 190 $dc exec -T -e HOURS="$HOURS" web nice -n 10 timeout 170 ruby -e "$(access_report)"
 
 app_report() {
 cat <<'RUBY'
