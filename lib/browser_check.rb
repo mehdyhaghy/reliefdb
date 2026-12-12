@@ -1,18 +1,19 @@
 require "openssl"
 require "securerandom"
 
-# Filtered map and condition list pages cost half a second each, and crawlers walk every filter
-# link from tens of thousands of home addresses, one request each, with a real browser's TLS
-# fingerprint and headers, so per-address limits and fingerprint blocks never trip.
+# Crawlers walk every link with a query string (map and list filters, contact links, exports)
+# from over a hundred thousand home addresses, one request each, with a real browser's headers,
+# so per-address limits never trip and Cloudflare's free bot protection lets them through.
 #
-# A page load of one of those pages with a query string must carry a cookie that only a browser
-# running JavaScript sets: without it the visitor gets a tiny page (no session, no database)
+# A page load with a query string must carry a cookie that only a browser running JavaScript
+# sets: without it the visitor gets a tiny page (no session, no database)
 # that sets the cookie and reloads. The cookie is bound to the visitor's address and the day,
 # so a crawler that changes address on every request never gets through. People see one
 # reload a day; requests a page makes (fetch, Sec-Fetch-Dest other than document) pass.
 class BrowserCheck
   COOKIE = "rdb_ok".freeze
-  GUARDED = %r{\A(?:/(?:es|fr|pt-br))?/(?:map(?:/list)?|conditions/list(?:all)?)?\z}
+  # Called by tools and health checks, not browsers.
+  EXEMPT = %r{\A/(?:api|mcp|up|assets|rails)(?:[/.]|\z)}
   NAVIGATION = %w[document iframe].freeze
 
   def initialize(app, enabled: Rails.env.production?, secret: nil)
@@ -36,7 +37,7 @@ class BrowserCheck
 
   def guarded?(env)
     %w[GET HEAD].include?(env["REQUEST_METHOD"]) && !env["QUERY_STRING"].to_s.empty? &&
-      GUARDED.match?(env["PATH_INFO"].to_s) && navigation?(env["HTTP_SEC_FETCH_DEST"])
+      !EXEMPT.match?(env["PATH_INFO"].to_s) && navigation?(env["HTTP_SEC_FETCH_DEST"])
   end
 
   # Browsers name what they fetch; tools that send no Sec-Fetch-Dest are treated as page loads.
