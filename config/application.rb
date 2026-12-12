@@ -46,6 +46,11 @@ module Reliefdb
     # after RemoteIp so it sees the visitor's address, before sessions and the database.
     config.middleware.insert_after ActionDispatch::RemoteIp, BrowserCheck
 
+    # Behind Cloudflare the visitor is the right-most X-Forwarded-For address that is neither
+    # private (Pingap) nor Cloudflare's (config/cloudflare_ips.txt).
+    config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES +
+      Rails.root.join("config/cloudflare_ips.txt").readlines(chomp: true).reject { |line| line.empty? || line.start_with?("#") }.map { |range| IPAddr.new(range) }
+
     # Interface languages (footer picker); add one only when there are active facilities in
     # places that speak it. Only interface text is translated; what people
     # enter (facility names, notes, items, FAQ answers) is shown as entered.
