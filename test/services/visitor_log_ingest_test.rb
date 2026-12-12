@@ -8,7 +8,7 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
   teardown { FileUtils.rm_rf(@dir) }
 
   def line(time, uri, ip: "203.0.113.9", agent: IPHONE, status: 200, type: "text/html; charset=utf-8", dest: "document", referer: nil, **extra)
-    { time: time, ip: ip, host: "reliefdb.org", method: "GET", uri: uri, status: status, size: 100, latency: 5, ja4: nil,
+    { time: time, ip: ip, host: "reliefdb.org", method: "GET", uri: uri, status: status, size: 100, latency: 5,
       user_agent: agent, referer: referer, dest: dest, requested_with: nil, purpose: nil, type: type }.merge(extra).to_json + "\n"
   end
 
@@ -45,24 +45,12 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
     assert_not StatVisit.column_names.include?("ip")
   end
 
-  test "a handshake without ALPN is not a browser, whatever its user agent says" do
-    write "access.log.2026-12-10",
-      line("2026-12-10T14:00:00.000Z", "/", agent: CHROME, ja4: "t13d311200_1d947a95fc68_7e1102d2036b"),
-      line("2026-12-10T14:00:01.000Z", "/about", agent: IPHONE, ja4: "t13d131100_f57a46bbacb6_ab7e3b40a677"),
-      line("2026-12-10T14:00:02.000Z", "/campaigns", agent: CHROME, ja4: "t13d1516h2_8daaf6152771_02713d6af862", ip: "198.51.100.7"),
-      line("2026-12-10T14:00:03.000Z", "/networks", agent: CHROME, ja4: "t13d1516h1_8daaf6152771_02713d6af862", ip: "198.51.100.8"),
-      line("2026-12-10T14:00:04.000Z", "/facilities/list", agent: IPHONE)
-
-    assert_equal 3, ingest
-    assert_equal %w[/campaigns /facilities/list /networks], StatPageview.order(:path).pluck(:path)
-  end
-
   test "rebuild counts the kept logs again with the current rules and keeps older visits" do
     old = StatVisit.create!(visitor_key: "old", started_at: Time.utc(2026, 11, 1, 12), ended_at: Time.utc(2026, 11, 1, 12), pageviews: 1, entry_path: "/", exit_path: "/")
     write "access.log.2026-12-10",
-      line("2026-12-10T14:00:00.000Z", "/", agent: CHROME, ja4: "t13d1516h2_8daaf6152771_02713d6af862"),
-      line("2026-12-10T14:01:00.000Z", "/about", agent: CHROME, ja4: "t13d311200_1d947a95fc68_7e1102d2036b", ip: "198.51.100.9")
-    # Counted before the ALPN rule: both lines, as if read by older code.
+      line("2026-12-10T14:00:00.000Z", "/", agent: CHROME),
+      line("2026-12-10T14:01:00.000Z", "/about", agent: "curl/8.1", ip: "198.51.100.9")
+    # Counted by older, looser rules: both lines.
     fake = StatVisit.create!(visitor_key: "fake", started_at: Time.utc(2026, 12, 10, 14, 1), ended_at: Time.utc(2026, 12, 10, 14, 1), pageviews: 1, entry_path: "/about", exit_path: "/about")
     StatPageview.create!(stat_visit_id: fake.id, occurred_at: fake.started_at, path: "/about")
     ingest

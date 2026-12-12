@@ -110,3 +110,5 @@ __pycache__/
 # Editor settings
 /.vscode/
 /deploy/host.env
+
+/deploy/cloudflare.env

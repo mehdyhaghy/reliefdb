@@ -144,7 +144,7 @@ class VisitorLogIngest
     return false unless entry.is_a?(Hash) && page_load?(entry)
     agent = entry["user_agent"].to_s
     browser = Browser.new(agent)
-    return false if browser.bot? || !agent.start_with?("Mozilla/") || !browser_tls?(entry["ja4"])
+    return false if browser.bot? || !agent.start_with?("Mozilla/")
     time = Time.iso8601(entry["time"].to_s)
     path = page_path(entry["uri"])
     return false unless path
@@ -169,16 +169,6 @@ class VisitorLogIngest
     true
   rescue JSON::ParserError, ArgumentError
     false
-  end
-
-  # Whether the TLS handshake can be a browser's. Every browser offers ALPN (h2, or h1 for
-  # HTTP/1.1; h3 over QUIC), the two characters after the cipher and extension counts in the
-  # JA4 ("t13d1517h2_..."). Scripts that claim to be Chrome or Safari often send none ("00"):
-  # on 2026-12-10 such clients made 96% of the page loads counted. No fingerprint (plain http,
-  # or a log line from before JA4 was logged) is not held against the visitor.
-  def browser_tls?(ja4)
-    ja4 = ja4.to_s
-    ja4.empty? || %w[h2 h1 h3].include?(ja4[8, 2])
   end
 
   # A page the visitor opened: not a request made by a page, a prefetch or an error.
