@@ -1,6 +1,7 @@
 require_relative "boot"
 require_relative "../lib/drain_check"
 require_relative "../lib/canonical_host"
+require_relative "../lib/browser_check"
 
 require "rails"
 # Only the frameworks the application uses (no Active Storage, Action Cable,
@@ -34,12 +35,16 @@ module Reliefdb
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks canonical_host.rb drain_check.rb timestamped_log_formatter.rb])
+    config.autoload_lib(ignore: %w[assets tasks browser_check.rb canonical_host.rb drain_check.rb timestamped_log_formatter.rb])
 
     # /up answers 503 while a deploy drains this container; X-Runtime is not sent, so
     # responses do not reveal server timing.
     config.middleware.insert_before 0, DrainCheck
     config.middleware.delete Rack::Runtime
+
+    # Filtered map and list page loads need a cookie set by JavaScript (lib/browser_check.rb);
+    # after RemoteIp so it sees the visitor's address, before sessions and the database.
+    config.middleware.insert_after ActionDispatch::RemoteIp, BrowserCheck
 
     # Interface languages (footer picker); add one only when there are active facilities in
     # places that speak it. Only interface text is translated; what people
