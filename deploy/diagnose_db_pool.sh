@@ -16,7 +16,8 @@ echo "\n== Postgres limits and timeouts"
 psql "select name, setting, unit from pg_settings where name in ('max_connections', 'superuser_reserved_connections', 'idle_session_timeout', 'idle_in_transaction_session_timeout', 'tcp_keepalives_idle', 'statement_timeout') order by 1"
 
 echo "\n== App settings in the web container (pool = RAILS_MAX_THREADS per process)"
-timeout 20 $dc exec -T web sh -c 'echo "RAILS_MAX_THREADS=${RAILS_MAX_THREADS:-unset} WEB_CONCURRENCY=${WEB_CONCURRENCY:-unset}"; ps -eo pid,ppid,etime,nlwp,rss,args | grep -E "puma|rails" | grep -v grep'
+# The web image has no ps: list puma processes through /proc.
+timeout 20 $dc exec -T web sh -c 'echo "RAILS_MAX_THREADS=${RAILS_MAX_THREADS:-unset} WEB_CONCURRENCY=${WEB_CONCURRENCY:-unset}"; for d in /proc/[0-9]*; do a=$(tr "\0" " " < $d/cmdline 2>/dev/null); case $a in puma*) echo "pid ${d#/proc/} ppid $(cut -d" " -f4 $d/stat) threads $(ls $d/task | wc -l) rss $(awk "/^VmRSS/ { print \$2 }" $d/status)kB: $a";; esac; done'
 
 sessions() { psql "select sessions, sessions_abandoned, sessions_fatal, sessions_killed, numbackends, xact_commit, xact_rollback from pg_stat_database where datname = 'relief_production'"; }
 echo "\n== Sessions opened so far (sessions|abandoned|fatal|killed|now open|commits|rollbacks)"

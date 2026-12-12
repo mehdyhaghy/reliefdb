@@ -36,7 +36,8 @@ step "Regular files held open in the web container (count per path)"
 limit 30 $dc exec -T web sh -c 'for f in /proc/[0-9]*/fd/*; do readlink "$f"; done 2>/dev/null | grep "^/" | grep -v "^/dev/" | sort | uniq -c | sort -rn | head -n 25'
 
 step "Thread names in the Puma processes (scheduler threads should appear once per process that runs them)"
-limit 30 $dc exec -T web sh -c 'for p in $(pgrep -f puma); do echo "pid $p: $(cat /proc/$p/task/*/comm 2>/dev/null | sort | uniq -c | tr -s " " | tr "\n" ";")"; done'
+# The web image has no ps or pgrep: find puma processes through /proc.
+limit 30 $dc exec -T web sh -c 'for p in $(grep -l "^puma" /proc/[0-9]*/cmdline 2>/dev/null | cut -d/ -f3); do echo "pid $p: $(cat /proc/$p/task/*/comm 2>/dev/null | sort | uniq -c | tr -s " " | tr "\n" ";")"; done'
 
 step "Deleted files still held open on the host (space not freed until closed)"
 timeout 30 find /proc/[0-9]*/fd -lname '*(deleted)' -printf '%l\n' 2>/dev/null | sort | uniq -c | sort -rn | head -n 15 | grep . || echo "(none)"
@@ -89,7 +90,7 @@ valkey --memkeys -i 0.01 2>/dev/null | grep -E "Biggest|found|keys with|bytes" |
 
 step "Session cookie risk: most needs and surpluses on one facility (quick edit keeps their ids in the 4 KB session cookie)"
 limit 20 $dc exec -T db psql -U relief_user -d relief_production -Atc "
-  select shelter_id, count(*) from (select shelter_id from needs union all select shelter_id from surpluses) x group by 1 order by 2 desc limit 3"
+  select shelter_id, count(*) from conditions where type in ('Need', 'Surplus') group by 1 order by 2 desc limit 3"
 
 step "Temporary files in the web container"
 limit 20 $dc exec -T web sh -c 'du -sh /tmp /rails/tmp 2>/dev/null; find /tmp /rails/tmp -type f -mmin +1440 2>/dev/null | wc -l | sed "s/^/files older than a day: /"'
