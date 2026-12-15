@@ -5,7 +5,14 @@ x-logging: &bounded-logging
     max-file: "10"
 
 x-web-app: &web-app
-  logging: *bounded-logging
+  # Every deploy replaces the web containers, and a container's own log goes with it. journald
+  # keeps them (persistent, size-capped by journald) under a fixed tag, so errors from before a
+  # deploy can still be read: journalctl -t deploy-web-1 --since "2 days ago" (the standby, which
+  # serves during a deploy, is deploy-web_standby-1).
+  logging:
+    driver: journald
+    options:
+      tag: "{{.Name}}"
   image: reliefdb-web:latest
   expose:
     - "3000"

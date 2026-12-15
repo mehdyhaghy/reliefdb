@@ -106,6 +106,8 @@ $C exec -T web bin/rails map_positions:report > deploy/backup/map-positions-afte
 
 Every service logs to stdout; Docker's `local` driver rotates it: 10 files × 20 MB per service (`docker logs --since 24h <container>`).
 
+The `web` and `web_standby` containers log to journald instead, so their logs outlive the container that a deploy replaces: `journalctl -t deploy-web-1 --since "2 days ago"` (`docker logs` still reads the current container).
+
 - Rails: `info`, each line `2026-10-14T05:53:33.967Z INFO [request-id] …` (UTC).
 - Pingap access log (HTTPS): one JSON object a line in the `pingap_logs` volume, a file a day (`access.log.YYYY-MM-DD`, UTC) kept 30 days. Each line has the UTC time, client IP, host, method, URI, status, size, latency, the client's [JA4](https://github.com/FoxIO-LLC/ja4) TLS fingerprint, User-Agent, Referer, the Sec-Fetch-Dest, X-Requested-With and Sec-Purpose request headers and the response type. JA4 identifies the client's TLS software whatever its User-Agent claims, which helps tell bots from browsers. Read it with `$C exec pingap tail -f /var/log/pingap/access.log.$(date -u +%F)`.
 - Admin › Visitor stats: `web` reads that log (mounted read-only at `/pingap-logs`) every 5 minutes into visits and page views (`VisitorLogIngest`), keeping no IP addresses or user agents, for 400 days. Dates are in `STATS_TIME_ZONE` (default Eastern Time).
