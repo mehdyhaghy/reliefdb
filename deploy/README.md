@@ -85,6 +85,7 @@ $C exec -T db pg_dump -U relief_user -Fc relief_production > deploy/backup/pre-c
 | Delete trash older than 30 days now (`web` does it daily on its own; `TRASH_PURGE_SCHEDULER=0` turns that off) | `$C exec web bin/rails trash:purge` |
 | Read new access log lines into Admin › Visitor stats now (`web` does it every 5 minutes; `VISITOR_STATS_SCHEDULER=0` turns that off) | `$C exec web bin/rails stats:ingest` |
 | Count the kept access logs (30 days) again with the current rules, replacing the visits of those days; the 5-minute import waits meanwhile | `$C exec web nice bin/rails stats:rebuild` |
+| Give back the space the visitor stats tables hold after many rows were deleted (a rebuild or bot cleanup); the import and the stats page wait while it runs | `sh deploy/compact_stats.sh` |
 
 After importing newer legacy data, re-run the geocode, campaign and text tasks (all are safe to repeat).
 

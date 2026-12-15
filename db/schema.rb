@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -387,6 +387,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000100) do
     t.index ["name"], name: "index_shelters_on_name"
     t.index ["state", "parish", "name"], name: "index_shelters_on_state_and_parish_and_name"
     t.index ["trashed_at"], name: "index_shelters_on_trashed_at"
+    t.index ["updated_at"], name: "index_shelters_on_updated_at_live", where: "(archived_at IS NULL)"
   end
 
   create_table "shelters_users", id: false, force: :cascade do |t|

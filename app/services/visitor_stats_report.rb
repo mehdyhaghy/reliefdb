@@ -16,6 +16,11 @@ class VisitorStatsReport
   # Each query of the report may run this long; one that takes longer is stopped, and it and the
   # parts after it show empty with a note, so a slow count can not fail the page or hold the database.
   QUERY_TIME_LIMIT = "5s".freeze
+  # Text is grouped and counted in byte order: the database's en_US collation made sorting the page
+  # paths and visitor keys 2 to 2.5 times slower (top pages 1.6 s, 2026-12-15). Only the order of
+  # ties in a top-10 list can differ.
+  BYTES = ' COLLATE "C"'.freeze
+  VISITORS = "COUNT(DISTINCT visitor_key#{BYTES})".freeze
 
   Totals = Struct.new(:visitors, :visits, :pageviews, :pages_per_visit, :avg_duration, :bounce_rate, keyword_init: true)
 
@@ -53,7 +58,7 @@ class VisitorStatsReport
     @series ||= begin
       unit = hourly? ? "hour" : "day"
       counts = cached(:series) do
-        [ bucket_counts(visits, "stat_visits.started_at", unit, "COUNT(DISTINCT visitor_key)").transform_keys(&:to_i),
+        [ bucket_counts(visits, "stat_visits.started_at", unit, VISITORS).transform_keys(&:to_i),
           bucket_counts(pageviews, "stat_pageviews.occurred_at", unit, "COUNT(*)").transform_keys(&:to_i) ]
       end
       visitors, views = counts
@@ -63,8 +68,9 @@ class VisitorStatsReport
 
   def top_pages
     @top_pages ||= cached(:top_pages) do
-      pageviews.where(occurred_at: range).group(:path)
-        .order(Arel.sql("COUNT(*) DESC"), :path).limit(TOP).pluck(:path, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT stat_visits.visitor_key)"))
+      path = Arel.sql("stat_pageviews.path#{BYTES}")
+      pageviews.where(occurred_at: range).group(path)
+        .order(Arel.sql("COUNT(*) DESC"), path).limit(TOP).pluck(path, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT stat_visits.visitor_key#{BYTES})"))
     end
   end
 
@@ -159,7 +165,7 @@ class VisitorStatsReport
   # Visit duration averages visits of two or more pages: a one-page visit has no end time to measure,
   # so counting it as 0 seconds made the average look tiny.
   def totals_for(period)
-    row = visits.where(started_at: period).pick(Arel.sql("COUNT(DISTINCT visitor_key)"), Arel.sql("COUNT(*)"), Arel.sql("COALESCE(SUM(pageviews), 0)"),
+    row = visits.where(started_at: period).pick(Arel.sql(VISITORS), Arel.sql("COUNT(*)"), Arel.sql("COALESCE(SUM(pageviews), 0)"),
                       Arel.sql("COALESCE(AVG(EXTRACT(EPOCH FROM ended_at - started_at)) FILTER (WHERE pageviews > 1), 0)"), Arel.sql("COUNT(*) FILTER (WHERE pageviews = 1)"))
     visitors, count, pageviews, duration, bounces = row.map(&:to_f)
     Totals.new(visitors: visitors.to_i, visits: count.to_i, pageviews: pageviews.to_i,
@@ -187,8 +193,9 @@ class VisitorStatsReport
   def grouped(column)
     @grouped ||= {}
     @grouped[column] ||= cached(column) do
-      visits.where(started_at: range).group(column).order(Arel.sql("COUNT(*) DESC"), column).limit(TOP)
-        .pluck(column, Arel.sql("COUNT(*)"), Arel.sql("COUNT(DISTINCT visitor_key)"))
+      value = Arel.sql("stat_visits.#{column}#{BYTES}")
+      visits.where(started_at: range).group(value).order(Arel.sql("COUNT(*) DESC"), value).limit(TOP)
+        .pluck(value, Arel.sql("COUNT(*)"), Arel.sql(VISITORS))
     end
   end
 end
