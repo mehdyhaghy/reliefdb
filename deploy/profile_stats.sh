@@ -60,7 +60,7 @@ grouped = %i[entry_pages referrers countries languages devices browsers operatin
     end
     # One plan per query shape: the grouped panels all run the same query on another column.
     next if grouped.include?(part) && slow.any? { |p, *| grouped.include?(p) }
-    slow << [ part, times[part], sqls.reject { |s| s.start_with?("set ") } ] if times[part] == "timeout" || times[part] > 1000
+    slow << [ part, times[part], sqls.select { |s| s.lstrip.match?(/\ASELECT/i) } ] if times[part] == "timeout" || times[part] > 1000
   end
   total = times.values.grep(Integer).sum
   puts "\n#{range} (#{report.from}..#{report.to}): total=#{total}ms wall=#{((clock.call - started_range) * 1000).round}ms"
