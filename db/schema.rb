@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_000300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -469,6 +469,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000300) do
     t.string "device", limit: 20
     t.boolean "staff", default: false, null: false
     t.string "language", limit: 8
+    t.index ["ended_at"], name: "index_stat_visits_on_ended_at"
     t.index ["started_at"], name: "index_stat_visits_on_started_at"
     t.index ["visitor_key", "ended_at"], name: "index_stat_visits_on_visitor_key_and_ended_at"
   end

@@ -13,8 +13,8 @@ class VisitorStatsReport
   # New page views arrive every VisitorStatsJob::CHECK_EVERY, so a part of the report is kept that
   # long: reloading the page or switching tabs does not run every query again.
   CACHE_FOR = 5.minutes
-  # Each query of the report may run this long; one that takes longer is stopped and its part of the
-  # page shows empty with a note, so a slow count can not fail the page or hold the database.
+  # Each query of the report may run this long; one that takes longer is stopped, and it and the
+  # parts after it show empty with a note, so a slow count can not fail the page or hold the database.
   QUERY_TIME_LIMIT = "5s".freeze
 
   Totals = Struct.new(:visitors, :visits, :pageviews, :pages_per_visit, :avg_duration, :bounce_rate, keyword_init: true)
@@ -98,6 +98,9 @@ class VisitorStatsReport
   # One part of the report for this date range and staff choice, kept CACHE_FOR. Parts that do not
   # depend on the range (active now, last page view) share one entry per staff choice.
   def cached(part, by_range: true, &block)
+    # After one part runs out of time the others would too (they read the same rows): show them
+    # empty at once, so a page costs at most one time limit instead of one for each part.
+    return EMPTY.fetch(part, []) if @timed_out
     key = [ "visitor-stats/v1", part, @hide_staff ]
     key += [ @from.iso8601, @to.iso8601, @zone.tzinfo.identifier ] if by_range
     Rails.cache.fetch(key, expires_in: CACHE_FOR) { limited(&block) }

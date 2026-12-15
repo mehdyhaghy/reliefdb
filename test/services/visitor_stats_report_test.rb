@@ -79,13 +79,14 @@ class VisitorStatsReportTest < ActiveSupport::TestCase
     assert_includes settings, "SET LOCAL statement_timeout = '#{VisitorStatsReport::QUERY_TIME_LIMIT}'"
 
     slow = report({})
-    # Visit counts (totals, chart, panels) run out of time; page view counts do not.
-    slow.define_singleton_method(:visits) { raise ActiveRecord::QueryCanceled, "canceling statement due to statement timeout" }
+    tries = 0
+    slow.define_singleton_method(:visits) { tries += 1; raise ActiveRecord::QueryCanceled, "canceling statement due to statement timeout" }
     slow.load
     assert slow.incomplete?
-    assert_equal 0, slow.totals.visits
-    assert_equal [], slow.countries
-    assert_equal [ [ "/", 1, 1 ] ], slow.top_pages, "other parts still count"
+    assert_equal 1, tries, "after one part runs out of time the others are not run"
+    assert_equal [ 0, 0 ], [ slow.totals.visits, slow.previous_totals.visits ]
+    assert_equal [ [], [], 0 ], [ slow.countries, slow.top_pages, slow.active_now ]
+    assert_equal 24, slow.series.size
     assert_not report({}).load.incomplete?
   end
 
