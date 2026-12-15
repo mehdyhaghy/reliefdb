@@ -18,6 +18,12 @@ class VisitorLogIngest
   CHUNK = 4.megabytes
   # Pages that are not part of the public site, and requests that are not pages.
   SKIPPED_PREFIXES = %w[/admin /assets /api/ /rails/ /up /cable /map/facilities /map/details /map/locate /map/reverse].freeze
+  # BrowserCheck answers a page load with a query string and no cookie with a tiny page that sets
+  # the cookie and reloads: crawlers get only that page, people get it once a day. It is not the
+  # page asked for, so it is not a page view. On 2026-12-14 it was 90% of the page views counted
+  # (533,733 of 590,695); it is under 400 bytes compressed and under 1 KB plain, while every real
+  # page with a query string was over 2 KB.
+  CHECK_PAGE_MAX_BYTES = 1500
   # Visits are staff, and Admin › Visitor stats can leave them out, when a signed-in admin or editor
   # used that browser that day (StatStaffKey, recorded by the app; bug bash 261108-001) or when they
   # come from the addresses in Admin › Settings › Visitor stats (testers' connections).
@@ -179,6 +185,7 @@ class VisitorLogIngest
     return false unless entry["method"] == "GET" && (status.between?(200, 299) || status == 304)
     return false if entry["requested_with"].to_s.casecmp?("XMLHttpRequest") || entry["purpose"].to_s.include?("prefetch")
     return false unless dest.nil? || dest == "document"
+    return false if status == 200 && entry["uri"].to_s.include?("?") && entry["size"].to_i < CHECK_PAGE_MAX_BYTES
     type.start_with?("text/html", "application/pdf") || (type.empty? && status == 304 && dest == "document")
   end
 

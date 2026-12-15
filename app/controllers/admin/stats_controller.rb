@@ -4,7 +4,7 @@ module Admin
   class StatsController < ApplicationController
     def index
       @title = t("admin.stats.index.title")
-      @report = VisitorStatsReport.new(params.permit(:range, :from, :to, :staff))
+      @report = VisitorStatsReport.new(params.permit(:range, :from, :to, :staff)).load
       @page_names = page_names(@report.top_pages.map(&:first) + @report.entry_pages.map(&:first))
     end
 

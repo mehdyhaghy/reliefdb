@@ -668,6 +668,7 @@ en:
         direct: "Direct or unknown"
         unknown: "Unknown"
         empty_range: "No visits in this period."
+        incomplete: "Some numbers took too long to count and show empty. Try again in a few minutes, or pick a shorter period."
         not_connected: "No visitor data yet. It appears a few minutes after the web server log is connected."
         notes: "A visitor is one browser on one day, so someone who comes back on another day counts again. Staff are admins and editors, marked when they sign in on that browser. A visit ends after 30 minutes without a page view. Visit duration runs from the first to the last page view and averages visits of two or more pages; a one-page visit can't be timed and counts as a bounce. Addresses are not stored."
     activity:

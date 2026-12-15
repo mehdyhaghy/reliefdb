@@ -668,6 +668,7 @@ es:
         direct: "Directo o desconocido"
         unknown: "Desconocido"
         empty_range: "No hay visitas en este periodo."
+        incomplete: "Algunas cifras tardaron demasiado en calcularse y aparecen vacías. Inténtelo de nuevo en unos minutos o elija un periodo más corto."
         not_connected: "Todavía no hay datos de visitas. Aparecen unos minutos después de conectar el registro del servidor web."
         notes: "Un visitante es un navegador en un día, así que quien vuelve otro día cuenta de nuevo. El equipo son administradores y editores, marcados al iniciar sesión en ese navegador. Una visita termina tras 30 minutos sin ver páginas. La duración va de la primera a la última página vista y promedia las visitas de dos o más páginas; una visita de una sola página no se puede medir y cuenta como rebote. No se guardan direcciones."
     activity:

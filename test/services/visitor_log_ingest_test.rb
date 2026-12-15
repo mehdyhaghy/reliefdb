@@ -8,7 +8,7 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
   teardown { FileUtils.rm_rf(@dir) }
 
   def line(time, uri, ip: "203.0.113.9", agent: IPHONE, status: 200, type: "text/html; charset=utf-8", dest: "document", referer: nil, **extra)
-    { time: time, ip: ip, host: "reliefdb.org", method: "GET", uri: uri, status: status, size: 100, latency: 5,
+    { time: time, ip: ip, host: "reliefdb.org", method: "GET", uri: uri, status: status, size: 20_000, latency: 5,
       user_agent: agent, referer: referer, dest: dest, requested_with: nil, purpose: nil, type: type }.merge(extra).to_json + "\n"
   end
 
@@ -117,6 +117,20 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
           line("2026-10-18T14:01:00.000Z", "/", ip: "198.51.100.7", lang: nil), line("2026-10-18T14:02:00.000Z", "/", ip: "198.51.100.8", lang: "*")
     ingest
     assert_equal [ "es", nil, nil ], StatVisit.order(:started_at).pluck(:language)
+  end
+
+  test "the browser check page a crawler gets is not a page view" do
+    _, _, body = BrowserCheck.new(nil, secret: "s").send(:challenge, "a" * 32)
+    plain = body.join.bytesize
+    assert_operator plain, :<, VisitorLogIngest::CHECK_PAGE_MAX_BYTES, "the check page, even uncompressed, stays under the limit"
+    write "access.log.2026-10-15",
+      line("2026-10-15T14:00:00.000Z", "/conditions/list?page=2", size: 348, ip: "192.0.2.1"),
+      line("2026-10-15T14:00:01.000Z", "/fr/map?types=1", size: plain, ip: "192.0.2.2"),
+      line("2026-10-15T14:00:02.000Z", "/conditions/list?page=2", size: 48_000),
+      line("2026-10-15T14:00:03.000Z", "/about", size: 0, status: 304, type: "")
+
+    assert_equal 2, ingest
+    assert_equal [ "/about", "/conditions/list" ], StatPageview.order(:path).pluck(:path)
   end
 
   test "visits from the staff addresses in Admin › Settings are staff, past ones too" do

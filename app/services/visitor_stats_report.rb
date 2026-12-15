@@ -13,6 +13,9 @@ class VisitorStatsReport
   # New page views arrive every VisitorStatsJob::CHECK_EVERY, so a part of the report is kept that
   # long: reloading the page or switching tabs does not run every query again.
   CACHE_FOR = 5.minutes
+  # Each query of the report may run this long; one that takes longer is stopped and its part of the
+  # page shows empty with a note, so a slow count can not fail the page or hold the database.
+  QUERY_TIME_LIMIT = "5s".freeze
 
   Totals = Struct.new(:visitors, :visits, :pageviews, :pages_per_visit, :avg_duration, :bounce_rate, keyword_init: true)
 
@@ -80,6 +83,16 @@ class VisitorStatsReport
 
   def last_page_view_at = @last_page_view_at ||= cached(:last_page_view_at, by_range: false) { StatPageview.maximum(:occurred_at) }
 
+  # Runs every part now, so the page knows before it renders whether any ran out of time.
+  def load
+    [ totals, previous_totals, series, top_pages, active_now, last_page_view_at ]
+    %i[entry_pages referrers countries languages devices browsers operating_systems].each { |panel| public_send(panel) }
+    self
+  end
+
+  # True when a part's query ran out of time and shows empty.
+  def incomplete? = @timed_out == true
+
   private
 
   # One part of the report for this date range and staff choice, kept CACHE_FOR. Parts that do not
@@ -87,7 +100,27 @@ class VisitorStatsReport
   def cached(part, by_range: true, &block)
     key = [ "visitor-stats/v1", part, @hide_staff ]
     key += [ @from.iso8601, @to.iso8601, @zone.tzinfo.identifier ] if by_range
-    Rails.cache.fetch(key, expires_in: CACHE_FOR, &block)
+    Rails.cache.fetch(key, expires_in: CACHE_FOR) { limited(&block) }
+  rescue ActiveRecord::QueryCanceled
+    @timed_out = true
+    EMPTY.fetch(part, [])
+  end
+
+  # What a part shows when its query ran out of time (lists show nothing).
+  EMPTY = { totals: { visitors: 0, visits: 0, pageviews: 0, pages_per_visit: 0, avg_duration: 0, bounce_rate: 0 },
+            previous_totals: { visitors: 0, visits: 0, pageviews: 0, pages_per_visit: 0, avg_duration: 0, bounce_rate: 0 },
+            series: [ {}, {} ], active_now: 0, last_page_view_at: nil }.freeze
+
+  # Runs a part's queries with the time limit and without parallel workers: Postgres shares a
+  # parallel query's hash tables through /dev/shm, which Docker caps at 64 MB, and the page view
+  # counts overran it ("could not resize shared memory segment", 2026-12-14). Without them every
+  # query of the report finished on the same data, in 1.5 to 4.4 seconds each.
+  def limited
+    StatVisit.transaction(requires_new: true) do
+      StatVisit.connection.execute("SET LOCAL max_parallel_workers_per_gather = 0")
+      StatVisit.connection.execute("SET LOCAL statement_timeout = '#{QUERY_TIME_LIMIT}'")
+      yield
+    end
   end
 
   def preset_dates(preset)

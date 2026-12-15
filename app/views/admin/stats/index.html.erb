@@ -32,6 +32,7 @@
   <noscript><button class="btn btn-secondary btn-small" type="submit"><%= t(".apply") %></button></noscript>
 </form>
 
+<% if report.incomplete? %><p class="callout callout-warning" role="status"><%= t(".incomplete") %></p><% end %>
 <% totals = report.totals %>
 <ul class="stat-tiles stats-tiles">
   <% [ [ :visitors, number_with_delimiter(totals.visitors) ], [ :visits, number_with_delimiter(totals.visits) ], [ :pageviews, number_with_delimiter(totals.pageviews) ],

@@ -69,6 +69,26 @@ class VisitorStatsReportTest < ActiveSupport::TestCase
     assert_equal [ 1, 1 ], today.series[23][1..]
   end
 
+  test "runs without parallel workers, and a query that runs out of time shows empty instead of failing" do
+    visit "a", "2026-10-15 09:00"
+    settings = []
+    sub = ActiveSupport::Notifications.subscribe("sql.active_record") { |*, payload| settings << payload[:sql] if payload[:sql].start_with?("SET LOCAL") }
+    assert_equal 1, report({}).totals.visits
+    ActiveSupport::Notifications.unsubscribe(sub)
+    assert_includes settings, "SET LOCAL max_parallel_workers_per_gather = 0"
+    assert_includes settings, "SET LOCAL statement_timeout = '#{VisitorStatsReport::QUERY_TIME_LIMIT}'"
+
+    slow = report({})
+    # Visit counts (totals, chart, panels) run out of time; page view counts do not.
+    slow.define_singleton_method(:visits) { raise ActiveRecord::QueryCanceled, "canceling statement due to statement timeout" }
+    slow.load
+    assert slow.incomplete?
+    assert_equal 0, slow.totals.visits
+    assert_equal [], slow.countries
+    assert_equal [ [ "/", 1, 1 ] ], slow.top_pages, "other parts still count"
+    assert_not report({}).load.incomplete?
+  end
+
   test "staff visits are left out unless shown" do
     visit "a", "2026-10-14 09:00"
     visit "s", "2026-10-14 10:00", pages: [ "/admin-ish", "/" ], staff: true
