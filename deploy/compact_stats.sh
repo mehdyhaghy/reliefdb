@@ -7,12 +7,13 @@
 set -eu
 cd /opt/reliefdb
 dc="docker compose --env-file .env.production -f deploy/docker-compose.prod.yml"
-sql() { $dc exec -T db psql -U relief_user -d relief_production -v ON_ERROR_STOP=1 -Atc "$1"; }
+# Each -c runs on its own: VACUUM can not run in the transaction psql makes of one -c with several statements.
+sql() { $dc exec -T db psql -U relief_user -d relief_production -v ON_ERROR_STOP=1 -At -c "set lock_timeout = '30s'" -c "$1"; }
 size="select relname, pg_size_pretty(pg_total_relation_size(oid)) from pg_class where relname in ('stat_visits', 'stat_pageviews') order by 1"
 
 echo "== before"; sql "$size"
 for table in stat_pageviews stat_visits; do
   echo "== compacting $table"
-  sql "set lock_timeout = '30s'; vacuum (full, analyze) $table"
+  sql "vacuum (full, analyze) $table"
 done
 echo "== after"; sql "$size"
