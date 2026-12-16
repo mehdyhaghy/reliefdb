@@ -148,4 +148,29 @@ class VisitorLogIngestTest < ActiveSupport::TestCase
     assert_equal 1, ingest
     assert StatVisit.order(:started_at).last.staff
   end
+
+  test "each visit keeps its client: the JA4 when direct, a hash of the browser headers through Cloudflare" do
+    chrome_headers = { accept: "text/html,*/*;q=0.8", ch_ua: '"Chromium";v="141"', ch_platform: '"Windows"', fetch_mode: "navigate", priority: "u=0, i" }
+    write "access.log.2026-10-15",
+      line("2026-10-15T14:00:00.000Z", "/", agent: CHROME, ip: "198.51.100.4", remote: "198.51.100.4", ja4: "t13d1516h2_8daaf6152771_02713d6af862", **chrome_headers),
+      line("2026-10-15T14:00:01.000Z", "/", agent: CHROME, ip: "198.51.100.5", remote: "172.70.1.1", ja4: "t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb", **chrome_headers),
+      line("2026-10-15T14:00:02.000Z", "/", agent: CHROME, ip: "198.51.100.6", remote: "172.70.1.2", ja4: "t13d1516h2_cccccccccccc_dddddddddddd", **chrome_headers),
+      line("2026-10-15T14:00:03.000Z", "/", agent: CHROME, ip: "198.51.100.7", remote: "172.70.1.3", accept: "*/*")
+    assert_equal 4, ingest
+    direct, *through = StatVisit.order(:started_at).map(&:client)
+    assert_equal "t13d1516h2_8daaf6152771_02713d6af862", direct
+    assert_match(/\Ah_\h{12}\z/, through[0])
+    assert_equal through[0], through[1], "Cloudflare's own JA4 is not the visitor's"
+    assert_not_equal through[0], through[2]
+  end
+
+  test "a direct TLS handshake without ALPN is not a browser; through Cloudflare there is nothing to judge" do
+    no_alpn = "t13d311200_1d947a95fc68_7e1102d2036b"
+    write "access.log.2026-10-15",
+      line("2026-10-15T14:00:00.000Z", "/", agent: CHROME, ip: "198.51.100.4", remote: "198.51.100.4", ja4: no_alpn),
+      line("2026-10-15T14:00:01.000Z", "/", agent: CHROME, ip: "198.51.100.5", remote: "2606:4700::1", ja4: no_alpn),
+      line("2026-10-15T14:00:02.000Z", "/", agent: CHROME, ip: "198.51.100.6")
+    assert_equal 2, ingest
+    assert_equal [ nil, nil ], StatVisit.order(:started_at).map(&:client)
+  end
 end

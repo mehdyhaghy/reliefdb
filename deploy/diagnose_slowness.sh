@@ -65,6 +65,7 @@ cat <<'RUBY'
 require "json"
 require "time"
 require "digest"
+require File.expand_path("app/services/client_fingerprint") # web's working folder is the app
 hours = ENV.fetch("HOURS", "24").to_i
 since = Time.now.utc - hours * 3600
 since_text = since.iso8601
@@ -91,7 +92,8 @@ people = new_set.()
 assets = new_set.()
 statuses = Hash.new(0)
 who = Hash.new { |h, k| h[k] = [ 0, 0, "" ] }
-# TLS client fingerprints: requests, distinct addresses (capped), and which agents sent them.
+# Client fingerprints (ClientFingerprint: the JA4 when direct, a header hash through Cloudflare):
+# requests, distinct addresses (capped), and which agents sent them.
 ja4s = Hash.new { |h, k| h[k] = { n: 0, ips: {}, agents: Hash.new(0), limited: 0 } }
 slowest = []
 total = 0
@@ -118,7 +120,7 @@ STDIN.each_line do |line|
   visitor[0] += 1
   visitor[1] += 1 if status == 429
   visitor[2] = agent[0, 110]
-  fp = ja4s[e["ja4"].to_s.empty? ? "(none)" : e["ja4"].to_s]
+  fp = ja4s[ClientFingerprint.for(e) || "(none)"]
   fp[:n] += 1
   fp[:limited] += 1 if status == 429
   fp[:ips][e["ip"].to_s] = true if fp[:ips].size < 5000
@@ -163,7 +165,7 @@ puts "\n-- Busiest addresses (hashed), 12 of #{who.size}"
 who.sort_by { |_, v| -v[0] }.first(12).each do |ip, v|
   puts "who=#{Digest::SHA256.hexdigest(ip)[0, 6]} requests=#{v[0]} 429=#{v[1]} agent=#{v[2]}"
 end
-puts "\n-- JA4 TLS fingerprints, 12 busiest (addresses capped at 5000; agents = who sent it)"
+puts "\n-- Client fingerprints (JA4 direct, h_ header hash through Cloudflare), 12 busiest (addresses capped at 5000; agents = who sent it)"
 ja4s.sort_by { |_, v| -v[:n] }.first(12).each do |fp, v|
   top = v[:agents].sort_by { |_, n| -n }.first(4).map { |a, n| "#{a}:#{n}" }.join(", ")
   puts "#{fp[0, 36]} requests=#{v[:n]} addresses=#{v[:ips].size}#{v[:ips].size >= 5000 ? "+" : ""} 429=#{v[:limited]} agents=#{top}"

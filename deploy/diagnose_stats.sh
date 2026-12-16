@@ -1,7 +1,7 @@
 #!/bin/sh
 # Read-only report for Admin › Visitor stats: table sizes, visits and page views per day, how long
-# each part of the page takes for a few date ranges, the plan of its main query, and which TLS
-# clients today's counted visitors came from (a browser always sends ALPN: h2 or h1 in its JA4).
+# each part of the page takes for a few date ranges, the plan of its main query, and which clients
+# today's counted visitors came from (ClientFingerprint: JA4 when direct, a header hash via Cloudflare).
 # Every query has a 60 s statement timeout and every step a time limit.
 # From a dev machine: ssh -i "$SSH_KEY" "$HOST" "sh -s" < deploy/diagnose_stats.sh
 set -u
@@ -51,8 +51,7 @@ require "json"
 ingest = VisitorLogIngest.new
 file = Dir.glob(File.join(VisitorLogIngest::LOG_DIR, VisitorLogIngest::FILE_PATTERN)).reject { |f| f.end_with?(".zst") }.max
 abort "no log" unless file
-alpn = Hash.new(0)
-by_ja4 = Hash.new { |h, k| h[k] = [ 0, Hash.new(0) ] }
+by_client = Hash.new { |h, k| h[k] = [ 0, Hash.new(0) ] }
 lines = counted = 0
 deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 150
 File.foreach(file, encoding: Encoding::UTF_8) do |line|
@@ -61,20 +60,18 @@ File.foreach(file, encoding: Encoding::UTF_8) do |line|
   e = JSON.parse(line) rescue next
   next unless e.is_a?(Hash) && ingest.send(:page_load?, e)
   agent = e["user_agent"].to_s
-  next if !agent.start_with?("Mozilla/") || Browser.new(agent).bot? || ingest.send(:page_path, e["uri"]).nil?
+  next if !agent.start_with?("Mozilla/") || Browser.new(agent).bot? || !ClientFingerprint.browser_tls?(e) || ingest.send(:page_path, e["uri"]).nil?
   counted += 1
-  ja4 = e["ja4"].to_s
-  alpn[ja4.empty? ? "(no ja4)" : ja4[8, 2]] += 1
-  entry = by_ja4[ja4]
+  entry = by_client[ClientFingerprint.for(e) || "(none)"]
   entry[0] += 1
   entry[1][agent[/(Firefox|Edg|OPR|Chrome|Safari)\/\d+/].to_s] += 1 if entry[1].size < 50
 end
 puts "#{File.basename(file)}: #{lines} lines read, #{counted} counted as page views by people"
-puts "by ALPN in the JA4 (h2/h1 = browser-like, 00 = none): #{alpn.sort_by { |_, n| -n }.to_h}"
-by_ja4.sort_by { |_, v| -v[0] }.first(8).each { |ja4, (n, agents)| puts "#{ja4} counted=#{n} claims=#{agents.sort_by { |_, c| -c }.first(4).to_h}" }
+puts "clients (JA4 when direct, h_ header hash through Cloudflare): #{by_client.size}"
+by_client.sort_by { |_, v| -v[0] }.first(8).each { |client, (n, agents)| puts "#{client} counted=#{n} claims=#{agents.sort_by { |_, c| -c }.first(4).to_h}" }
 RUBY
 )
-echo "\n== Today's counted page views by TLS client"
+echo "\n== Today's counted page views by client"
 timeout 200 $dc exec -T web nice -n 10 bin/rails runner "$ingest_check"
 echo "\n== Done $(date -u +%H:%M:%SZ)"
 }

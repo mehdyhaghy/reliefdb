@@ -665,12 +665,15 @@ pt-BR:
         operating_systems:
           heading: "Sistemas operacionais"
           column: "Sistema"
+        clients:
+          heading: "Clientes"
+          column: "Impressão digital"
         direct: "Direto ou desconhecido"
         unknown: "Desconhecido"
         empty_range: "Nenhuma visita neste período."
         incomplete: "Alguns números demoraram demais para ser calculados e aparecem vazios. Tente de novo em alguns minutos ou escolha um período mais curto."
         not_connected: "Ainda não há dados de visitantes. Eles aparecem alguns minutos depois que o log do servidor web é conectado."
-        notes: "Um visitante é um navegador em um dia, então quem volta em outro dia conta de novo. Equipe são admins e editores, marcados quando entram naquele navegador. Uma visita termina após 30 minutos sem visualização de página. A duração da visita vai da primeira à última visualização e é a média das visitas com duas páginas ou mais; uma visita de uma página não pode ser cronometrada e conta como rejeição. Endereços não são armazenados."
+        notes: "Um visitante é um navegador em um dia, então quem volta em outro dia conta de novo. Equipe são admins e editores, marcados quando entram naquele navegador. Uma visita termina após 30 minutos sem visualização de página. A duração da visita vai da primeira à última visualização e é a média das visitas com duas páginas ou mais; uma visita de uma página não pode ser cronometrada e conta como rejeição. Endereços não são armazenados. Clientes distingue o software do navegador: sua impressão digital TLS (JA4) quando os visitantes chegam diretamente ao servidor, ou um hash de seus cabeçalhos (h_…) pelo Cloudflare."
     activity:
       index:
         title: Atividade

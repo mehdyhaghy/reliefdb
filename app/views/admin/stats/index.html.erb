@@ -60,7 +60,7 @@
         <% end %></tbody></table>
     </section>
     <% { entry_pages: report.entry_pages, referrers: report.referrers, countries: report.countries, languages: report.languages, devices: report.devices,
-         browsers: report.browsers, operating_systems: report.operating_systems }.each do |panel, rows| %>
+         browsers: report.browsers, operating_systems: report.operating_systems, clients: report.clients }.each do |panel, rows| %>
       <section class="content-card stats-panel" aria-labelledby="stats-<%= panel %>">
         <h2 id="stats-<%= panel %>"><%= t(".#{panel}.heading") %></h2>
         <table class="stats-table"><thead><tr><th scope="col"><%= t(".#{panel}.column") %></th><th scope="col"><%= t(".tiles.visits") %></th><th scope="col"><%= t(".tiles.visitors") %></th></tr></thead>

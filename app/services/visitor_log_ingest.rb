@@ -150,7 +150,7 @@ class VisitorLogIngest
     return false unless entry.is_a?(Hash) && page_load?(entry)
     agent = entry["user_agent"].to_s
     browser = Browser.new(agent)
-    return false if browser.bot? || !agent.start_with?("Mozilla/")
+    return false if browser.bot? || !agent.start_with?("Mozilla/") || !ClientFingerprint.browser_tls?(entry)
     time = Time.iso8601(entry["time"].to_s)
     path = page_path(entry["uri"])
     return false unless path
@@ -168,7 +168,7 @@ class VisitorLogIngest
         visitor_key: key, started_at: time, ended_at: time, pageviews: 1, entry_path: path, exit_path: path, staff: staff_ip?(entry["ip"]),
         referrer_host: referrer_host(entry["referer"], entry["host"]), country: IpCountryRange.country_for(entry["ip"]), language: language(entry["lang"]),
         browser: browser.name.to_s.first(40), os: OS_NAMES.fetch(browser.platform.id, browser.platform.name.to_s).first(40),
-        device: browser.device.tablet? ? "Tablet" : browser.device.mobile? ? "Mobile" : "Desktop")
+        device: browser.device.tablet? ? "Tablet" : browser.device.mobile? ? "Mobile" : "Desktop", client: ClientFingerprint.for(entry))
     end
     visit.save! if visit.changed?
     StatPageview.create!(stat_visit_id: visit.id, occurred_at: time, path: path)

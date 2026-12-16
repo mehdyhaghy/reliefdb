@@ -665,12 +665,15 @@ fr:
         operating_systems:
           heading: "Systèmes d’exploitation"
           column: "Système"
+        clients:
+          heading: "Clients"
+          column: "Empreinte"
         direct: "Direct ou inconnu"
         unknown: "Inconnu"
         empty_range: "Aucune visite sur cette période."
         incomplete: "Certains chiffres ont pris trop de temps à calculer et sont vides. Réessayez dans quelques minutes ou choisissez une période plus courte."
         not_connected: "Pas encore de données de visite. Elles apparaissent quelques minutes après la connexion du journal du serveur web."
-        notes: "Un visiteur correspond à un navigateur sur une journée : une personne qui revient un autre jour compte à nouveau. L’équipe regroupe les admins et les éditeurs, repérés lorsqu’ils se connectent sur ce navigateur. Une visite se termine après 30 minutes sans page vue. La durée de visite va de la première à la dernière page vue et fait la moyenne des visites de deux pages ou plus ; une visite d’une seule page ne peut pas être chronométrée et compte comme un rebond. Les adresses ne sont pas conservées."
+        notes: "Un visiteur correspond à un navigateur sur une journée : une personne qui revient un autre jour compte à nouveau. L’équipe regroupe les admins et les éditeurs, repérés lorsqu’ils se connectent sur ce navigateur. Une visite se termine après 30 minutes sans page vue. La durée de visite va de la première à la dernière page vue et fait la moyenne des visites de deux pages ou plus ; une visite d’une seule page ne peut pas être chronométrée et compte comme un rebond. Les adresses ne sont pas conservées. Clients distingue les logiciels de navigation : leur empreinte TLS (JA4) quand les visiteurs arrivent directement sur le serveur, ou une empreinte de leurs en-têtes (h_…) via Cloudflare."
     activity:
       index:
         title: Activité

@@ -151,8 +151,11 @@ locations = ["rails", "assets", "mcp", "condition_lists"]
 global_certificates = true
 enabled_h2 = true
 tls_min_version = "tlsv1.2"
+# JA4 TLS fingerprint of each connection, for ClientFingerprint (visitor stats).
+ja4 = true
 # One JSON object a line, a file a day (access.log.YYYY-MM-DD, UTC) kept 30 days. The web app
 # reads it for Admin › Visitor stats (VisitorLogIngest, which expects these keys): the
 # Sec-Fetch-Dest and X-Requested-With headers and the response type tell page loads from the
-# requests a page makes.
-access_log = '/var/log/pingap/access.log?rolling=daily&keep=30d {"time":{when_utc_iso},"ip":{client_ip},"host":{host},"method":{method},"uri":{uri},"status":{status},"size":{size},"latency":{latency},"user_agent":{user_agent},"referer":{referer},"dest":{>sec-fetch-dest},"requested_with":{>x-requested-with},"purpose":{>sec-purpose},"lang":{>accept-language},"type":{<content-type}}'
+# requests a page makes. "remote" is the connection's own address: a Cloudflare one means the
+# JA4 is Cloudflare's, and ClientFingerprint hashes the browser headers (accept .. priority) instead.
+access_log = '/var/log/pingap/access.log?rolling=daily&keep=30d {"time":{when_utc_iso},"ip":{client_ip},"host":{host},"method":{method},"uri":{uri},"status":{status},"size":{size},"latency":{latency},"remote":{remote},"ja4":{:ja4},"user_agent":{user_agent},"referer":{referer},"dest":{>sec-fetch-dest},"requested_with":{>x-requested-with},"purpose":{>sec-purpose},"lang":{>accept-language},"accept":{>accept},"ch_ua":{>sec-ch-ua},"ch_mobile":{>sec-ch-ua-mobile},"ch_platform":{>sec-ch-ua-platform},"fetch_site":{>sec-fetch-site},"fetch_mode":{>sec-fetch-mode},"fetch_user":{>sec-fetch-user},"upgrade":{>upgrade-insecure-requests},"priority":{>priority},"type":{<content-type}}'

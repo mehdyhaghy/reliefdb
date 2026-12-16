@@ -81,6 +81,7 @@ class VisitorStatsReport
   def devices = grouped(:device)
   def browsers = grouped(:browser)
   def operating_systems = grouped(:os)
+  def clients = grouped(:client)
 
   # Visitors whose latest page view was in the last 30 minutes (as of the last log read).
   def active_now
@@ -92,7 +93,7 @@ class VisitorStatsReport
   # Runs every part now, so the page knows before it renders whether any ran out of time.
   def load
     [ totals, previous_totals, series, top_pages, active_now, last_page_view_at ]
-    %i[entry_pages referrers countries languages devices browsers operating_systems].each { |panel| public_send(panel) }
+    %i[entry_pages referrers countries languages devices browsers operating_systems clients].each { |panel| public_send(panel) }
     self
   end
 
