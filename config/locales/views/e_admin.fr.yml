@@ -250,7 +250,7 @@ fr:
         database: Chaque nuit à 02:00 UTC
         app: Le dimanche à 03:00 UTC
         retention_heading: Conservation
-        retention: 30 jours, en gardant au moins les 3 dernières sauvegardes de chaque type.
+        retention: 30 jours, en gardant au moins les 5 dernières sauvegardes de chaque type.
       scheduler_never: Le planificateur de sauvegardes ne s’est pas encore manifesté. Les sauvegardes apparaîtront ici après la première exécution réussie.
       scheduler_late: "Le planificateur de sauvegardes ne s’est pas manifesté récemment. Dernier signal : %{time}."
       failed:

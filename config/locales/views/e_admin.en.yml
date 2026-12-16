@@ -250,7 +250,7 @@ en:
         database: Nightly at 02:00 UTC
         app: Sundays at 03:00 UTC
         retention_heading: Retention
-        retention: 30 days, with at least the latest 3 backups of each type kept.
+        retention: 30 days, with at least the latest 5 backups of each type kept.
       scheduler_never: The backup scheduler has not reported yet. Backups will appear here after the first successful run.
       scheduler_late: "The backup scheduler has not reported recently. Last check-in: %{time}."
       failed:

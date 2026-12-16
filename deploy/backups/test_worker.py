@@ -10,20 +10,24 @@ w = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(w)
 
 class BackupTests(unittest.TestCase):
-    def test_retention_keeps_three_per_kind_and_all_recent(self):
+    def test_retention_keeps_thirty_days_and_at_least_five_per_kind(self):
         now = dt.datetime(2026, 9, 15, tzinfo=w.UTC)
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             for kind, ext in [('database', 'dump'), ('app', 'tar.gz')]:
-                for age in [1, 2, 3, 31, 40]:
+                for age in [1, 2, 3, 31, 40, 50, 60]:
                     (root / f'{kind}-{now-dt.timedelta(days=age):%Y%m%dT%H%M%SZ}.{ext}').write_bytes(b'backup')
             (root/'unknown.txt').write_text('keep')
             (root/'database-old.dump.partial').write_text('keep')
             w.prune(root, 'database', now)
-            self.assertEqual(len(w.entries(root, 'database')), 3)
-            self.assertEqual(len(w.entries(root, 'app')), 5)
+            self.assertEqual(len(w.entries(root, 'database')), 5)
+            self.assertEqual(len(w.entries(root, 'app')), 7)
             w.prune(root, 'app', now + dt.timedelta(days=100))
-            self.assertEqual(len(w.entries(root, 'app')), 3)
+            self.assertEqual([s for s, _ in w.entries(root, 'app')], [now - dt.timedelta(days=a) for a in [1, 2, 3, 31, 40]])
+            for age in range(4, 26):
+                (root / f'database-{now-dt.timedelta(days=age):%Y%m%dT%H%M%SZ}.dump').write_bytes(b'backup')
+            w.prune(root, 'database', now)
+            self.assertEqual(len(w.entries(root, 'database')), 25)
             self.assertTrue((root/'unknown.txt').exists())
             self.assertTrue((root/'database-old.dump.partial').exists())
 

@@ -31,8 +31,8 @@ def entries(directory, kind):
 
 
 def prune(directory, kind, now):
-    # Only completed recognized backups, of this type; always preserve three.
-    for stamp, path in entries(directory, kind)[3:]:
+    # Only completed recognized backups, of this type: keep 30 days, and always the newest five.
+    for stamp, path in entries(directory, kind)[5:]:
         if stamp < now - dt.timedelta(days=30):
             path.unlink()
 

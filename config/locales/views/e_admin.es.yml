@@ -250,7 +250,7 @@ es:
         database: Todas las noches a las 02:00 UTC
         app: Los domingos a las 03:00 UTC
         retention_heading: Conservación
-        retention: 30 días, conservando como mínimo las 3 copias más recientes de cada tipo.
+        retention: 30 días, conservando como mínimo las 5 copias más recientes de cada tipo.
       scheduler_never: El programador de copias de seguridad aún no ha informado. Las copias aparecerán aquí después de la primera ejecución correcta.
       scheduler_late: "El programador de copias de seguridad no ha informado recientemente. Último registro: %{time}."
       failed:

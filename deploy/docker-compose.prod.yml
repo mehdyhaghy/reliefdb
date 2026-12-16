@@ -1,18 +1,14 @@
-x-logging: &bounded-logging
-  driver: local
+# Every service logs to journald (persistent on the host, size-capped by journald) under its
+# container name, so logs outlive a restart, a deploy that recreates the container, and a reboot:
+# journalctl -t deploy-db-1 --since "2 days ago". docker logs still reads the current container.
+x-logging: &journald-logging
+  driver: journald
   options:
-    max-size: "20m"
-    max-file: "10"
+    tag: "{{.Name}}"
 
 x-web-app: &web-app
-  # Every deploy replaces the web containers, and a container's own log goes with it. journald
-  # keeps them (persistent, size-capped by journald) under a fixed tag, so errors from before a
-  # deploy can still be read: journalctl -t deploy-web-1 --since "2 days ago" (the standby, which
-  # serves during a deploy, is deploy-web_standby-1).
-  logging:
-    driver: journald
-    options:
-      tag: "{{.Name}}"
+  # The standby, which serves during a deploy, logs as deploy-web_standby-1.
+  logging: *journald-logging
   image: reliefdb-web:latest
   expose:
     - "3000"
@@ -95,7 +91,7 @@ services:
       retries: 5
 
   db:
-    logging: *bounded-logging
+    logging: *journald-logging
     image: postgres:19.0
     # Sized for the 2 GB droplet (web uses about 700 MB): the defaults (128 MB buffers, 4 MB per
     # sort) made the visitor stats counts spill to disk. work_mem is per sort, and about 10
@@ -131,7 +127,7 @@ services:
       retries: 20
 
   backups:
-    logging: *bounded-logging
+    logging: *journald-logging
     build:
       context: ./backups
     environment:
@@ -149,7 +145,7 @@ services:
     restart: unless-stopped
 
   valkey:
-    logging: *bounded-logging
+    logging: *journald-logging
     image: valkey/valkey:9.2.1-alpine
     environment:
       VALKEY_PASSWORD: ${VALKEY_PASSWORD:?Set VALKEY_PASSWORD}
@@ -166,7 +162,7 @@ services:
   # Test mail server: catches all outgoing mail (SMTP on the private network only).
   # Web inbox is bound to the host loopback; open it through an SSH tunnel.
   mailpit:
-    logging: *bounded-logging
+    logging: *journald-logging
     image: axllent/mailpit:v1.34.1
     expose:
       - "1025"
@@ -185,7 +181,7 @@ services:
       retries: 5
 
   pingap:
-    logging: *bounded-logging
+    logging: *journald-logging
     image: vicanso/pingap:0.17.0
     command: ["pingap", "--conf", "/opt/pingap/conf/production.toml", "--autoreload"]
     # Each client connection and upstream connection holds a file; the default 1024 ran out

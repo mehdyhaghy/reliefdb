@@ -63,7 +63,7 @@ DigitalOcean blocks outbound SMTP (25/465/587), so account mail goes through **M
 
 - Database nightly 02:00 UTC; app folder Sundays 03:00 UTC; also on first start and after downtime.
 - **Admin → Backups**: download, or request a backup now (the worker picks up requests within a minute; one pending request per type).
-- Retention 30 days, always keeping the latest 3 of each type. The web app mounts backups read-only.
+- Retention 30 days, always keeping the latest 5 of each type. The web app mounts backups read-only.
 - Copy backups off-host. Restore a dump with `pg_restore --no-owner --no-acl` into a new empty database and verify before switching.
 
 ## Data tasks
@@ -105,9 +105,7 @@ $C exec -T web bin/rails map_positions:report > deploy/backup/map-positions-afte
 
 ## Logs
 
-Every service logs to stdout; Docker's `local` driver rotates it: 10 files × 20 MB per service (`docker logs --since 24h <container>`).
-
-The `web` and `web_standby` containers log to journald instead, so their logs outlive the container that a deploy replaces: `journalctl -t deploy-web-1 --since "2 days ago"` (`docker logs` still reads the current container).
+Every service logs to journald under its container name, so its logs outlive restarts, deploys that replace the container, and reboots (the journal is kept in /var/log/journal and capped by journald): `journalctl -t deploy-web-1 --since "2 days ago"`, likewise `deploy-db-1`, `deploy-pingap-1`, `deploy-valkey-1`, `deploy-backups-1`, `deploy-mailpit-1` and the deploy standby `deploy-web_standby-1`. `docker logs` still reads the current container.
 
 - Rails: `info`, each line `2026-10-14T05:53:33.967Z INFO [request-id] …` (UTC).
 - Pingap access log (HTTPS): one JSON object a line in the `pingap_logs` volume, a file a day (`access.log.YYYY-MM-DD`, UTC) kept 30 days. Each line has the UTC time, client IP, host, method, URI, status, size, latency, the client's [JA4](https://github.com/FoxIO-LLC/ja4) TLS fingerprint, User-Agent, Referer, the Sec-Fetch-Dest, X-Requested-With and Sec-Purpose request headers and the response type. JA4 identifies the client's TLS software whatever its User-Agent claims, which helps tell bots from browsers. Read it with `$C exec pingap tail -f /var/log/pingap/access.log.$(date -u +%F)`.

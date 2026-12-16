@@ -250,7 +250,7 @@ pt-BR:
         database: Todas as noites às 02:00 UTC
         app: Aos domingos às 03:00 UTC
         retention_heading: Retenção
-        retention: 30 dias, mantendo pelo menos os 3 backups mais recentes de cada tipo.
+        retention: 30 dias, mantendo pelo menos os 5 backups mais recentes de cada tipo.
       scheduler_never: O agendador de backups ainda não deu sinal. Os backups aparecerão aqui após a primeira execução bem-sucedida.
       scheduler_late: "O agendador de backups não deu sinal recentemente. Último contato: %{time}."
       failed:
