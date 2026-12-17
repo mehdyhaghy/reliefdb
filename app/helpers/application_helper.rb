@@ -22,10 +22,11 @@ module ApplicationHelper
     contact_about_index_path(message: message, anchor: "feedback")
   end
 
-  # Date a record was last updated, e.g. "Jan 25, 2025" (full date in the tooltip).
-  def updated_stamp(time)
+  # Date a record was last updated, e.g. "Jan 25, 2025" (full date in the tooltip). The Last Update
+  # column of lists passes format: :numeric for a short "1/25/25", in the language's day/month order.
+  def updated_stamp(time, format: :grid)
     return tag.span(t("helpers.application.not_recorded"), class: "muted") if time.blank?
-    tag.time(l(time.to_date, format: :grid), datetime: time.to_date.iso8601, title: t("records.updated_on", date: l(time, format: :long)))
+    tag.time(l(time.to_date, format: format), datetime: time.to_date.iso8601, title: t("records.updated_on", date: l(time, format: :long)))
   end
 
   AVATAR_COLORS = %w[#17665b #1a73e8 #8e24aa #d93025 #e37400 #188038 #c2185b #5f6368 #00838f #6d4c41].freeze

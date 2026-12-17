@@ -4,6 +4,8 @@ en:
   date:
     formats:
       grid: "%b %-d, %Y"
+      # Short numeric date of the Last Update column in lists, in the language's day/month order (bug bash 261209-005).
+      numeric: "%-m/%-d/%y"
       long: "%B %-d, %Y"
   time:
     formats:

@@ -98,7 +98,7 @@ fr:
       count:
         one: "%{formatted} entrée"
         other: "%{formatted} entrées"
-      description: Mettez en relation les fournitures et services disponibles avec les besoins locaux. Consultez ci-dessous la liste des disponibilités et des besoins publiés. Cliquez sur un nom de colonne pour trier ; faites glisser les colonnes pour les réorganiser. Faites défiler la liste vers la droite pour voir d’autres colonnes, comme Statut et Dernière mise à jour.
+      description: Mettez en relation les fournitures et services disponibles avec les besoins locaux. Consultez ci-dessous la liste des disponibilités et des besoins publiés. Cliquez sur un nom de colonne pour trier ; faites glisser les colonnes pour les réorganiser. Faites défiler la liste vers la droite pour voir d’autres colonnes, comme Organisation et Statut.
       showing_html: "Affichage : %{filters}"
       about_item: "À propos de %{item}"
       read_more: "En savoir plus"

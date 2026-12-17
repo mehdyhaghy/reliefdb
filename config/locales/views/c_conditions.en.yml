@@ -98,7 +98,7 @@ en:
       count:
         one: "%{formatted} entry"
         other: "%{formatted} entries"
-      description: Connect available supplies and services with local needs. See list of posted availabilities and needs below. Click a column name to sort; drag columns to reorder. Scroll right inside the list to see more columns, like Status and Last Update.
+      description: Connect available supplies and services with local needs. See list of posted availabilities and needs below. Click a column name to sort; drag columns to reorder. Scroll right inside the list to see more columns, like Org and Status.
       showing_html: "Showing: %{filters}"
       about_item: "About %{item}"
       read_more: "Read more"

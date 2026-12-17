@@ -54,11 +54,11 @@ class TesterFollowupTest < ActionDispatch::IntegrationTest
     assert_equal "Still editable", @shelter.reload.notes
   end
 
-  test "avails/needs grid starts with country, state, town, name, item, needed, available, then website and phone (bug bash 261204-001)" do
+  test "avails/needs grid starts with country, state, town, name, item, needed, available, last update, then website and phone (bug bash 261204-001, 261209-001)" do
     get "/conditions/listall"
     keys = css_select("table.data-grid thead th[data-filter-key]").map { |th| th["data-filter-key"] }
     assert_equal [ "shelters.country", "shelters.state", "shelters.town", "shelters.name as shelter_name", "items.name as item_name",
-                   "conditions.qty_needed", "conditions.surplus_individual", "shelters.website", "shelters.main_phone" ], keys.first(9)
+                   "conditions.qty_needed", "conditions.surplus_individual", "conditions.updated_at", "shelters.website", "shelters.main_phone" ], keys.first(10)
   end
 
   test "facility grid has a country column" do

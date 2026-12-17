@@ -59,6 +59,7 @@ document.addEventListener('focusin', event => {
 
 // Rows per page in the pager: 20, 50, 100 or 200, or any number up to 500 typed after "Other…".
 // The choice follows the user between lists in this browser tab, like the old site (bug bash 261114-003).
+// Server lists show it above the list too, so it can be changed without scrolling down (bug bash 261209-003).
 const PAGE_SIZES = [20, 50, 100, 200];
 const MAX_PAGE_SIZE = 500;
 const PAGE_SIZE_KEY = 'grid-page-size';
@@ -67,18 +68,21 @@ function readPageSize() {
 }
 function savePageSize(size) { try { sessionStorage.setItem(PAGE_SIZE_KEY, String(size)); } catch (_) {} }
 
-function addPageSizeControl(api, container) {
-  const panel = container.querySelector('.ag-paging-panel-content') || container.querySelector('.ag-paging-panel');
+function addPageSizeControl(api, container, target = null) {
+  const panel = target || container.querySelector('.ag-paging-panel-content') || container.querySelector('.ag-paging-panel');
   if (!panel) return;
   const box = document.createElement('span'); box.className = 'grid-page-size';
-  const label = document.createElement('label'); label.htmlFor = `${container.id}-page-size`; label.textContent = gridText('rows_per_page', 'Rows per page');
+  const label = document.createElement('label'); label.htmlFor = `${container.id}-page-size${target ? '-top' : ''}`; label.textContent = gridText('rows_per_page', 'Rows per page');
   const select = document.createElement('select'); select.id = label.htmlFor;
   const input = document.createElement('input'); input.type = 'number'; input.min = '1'; input.max = String(MAX_PAGE_SIZE);
   input.inputMode = 'numeric'; input.hidden = true; input.setAttribute('aria-label', label.textContent);
   const fill = size => select.replaceChildren(
     ...[...new Set([...PAGE_SIZES, size])].sort((a, b) => a - b).map(n => new Option(String(n), String(n), false, n === size)),
     new Option(gridText('other_page_size', 'Other…'), 'other'));
-  const apply = size => { api.setGridOption('paginationPageSize', size); savePageSize(size); fill(size); };
+  // Every control of this list (above and below it) shows the same size.
+  const fills = container.pageSizeFills ||= [];
+  fills.push(fill);
+  const apply = size => { api.setGridOption('paginationPageSize', size); savePageSize(size); fills.forEach(each => each(size)); };
   fill(api.paginationGetPageSize());
   select.addEventListener('change', () => {
     if (select.value !== 'other') return apply(Number(select.value));
@@ -98,7 +102,7 @@ function addPageSizeControl(api, container) {
   });
   input.addEventListener('blur', () => finish(true, false));
   box.append(label, select, input);
-  panel.prepend(box);
+  if (target) panel.append(box); else panel.prepend(box);
 }
 
 // A search box over a small list (data-grid-quick-filter): filters the grid, or the cards on phones.
@@ -243,6 +247,7 @@ function addColumnTools(api, container, table) {
     const help = document.createElement('p'); help.className = 'grid-help'; help.textContent = table.dataset.gridHelp;
     tools.append(help);
   }
+  addPageSizeControl(api, container, tools);
   tools.append(menu, reset);
   container.before(tools);
   api.addEventListener('columnVisible', () => boxes.forEach(([column, box]) => { box.checked = column.isVisible(); }));
@@ -380,7 +385,7 @@ function convertTableToAGGrid(table, index) {
       // Narrow starting widths so every column fits on screen; drag a header edge to widen one.
       // The facility/organization name gets the most room so it stays readable.
       resizable: true, flex: actions ? undefined : nameColumn(index) ? 3 : server ? 1 : Math.min(3, Math.max(1, Math.round(textLength(index) / 12))), width: actions ? 112 : undefined,
-      minWidth: actions ? 104 : nameColumn(index) ? 220 : !server ? Math.min(240, Math.max(100, Math.round(textLength(index) * 6))) : /items.name|categories.name/.test(filterKeys[index] || '') ? 140 : 100,
+      minWidth: actions ? 104 : nameColumn(index) ? 260 /* fewer lines per name: bug bash 261204-001 */ : !server ? Math.min(240, Math.max(100, Math.round(textLength(index) * 6))) : /items.name|categories.name/.test(filterKeys[index] || '') ? 140 : 100,
       tooltipField: `column_${index}`,
       getQuickFilterText: header.dataset.quickFilter === 'false' ? () => '' : undefined,
       wrapText: !server || wrapColumn(index), autoHeight: !server, headerTooltip: title,

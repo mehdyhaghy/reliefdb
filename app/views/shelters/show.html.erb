@@ -212,7 +212,7 @@
       <section class="content-card" aria-labelledby="about-heading">
         <h2 id="about-heading"><%= t(".about_heading") %></h2>
         <dl class="detail-list">
-          <% about.each do |label, value| %><dt><%= label %></dt><dd><%= simple_format(value.to_s, {}, wrapper_tag: "span") %></dd><% end %>
+          <% about.each do |label, value| %><dt><%= label %></dt><dd><%= simple_format(value.to_s, { class: "para" }, wrapper_tag: "span") %></dd><% end %>
         </dl>
       </section>
     <% end %>

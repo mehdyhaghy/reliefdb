@@ -98,7 +98,7 @@ pt-BR:
       count:
         one: "%{formatted} registro"
         other: "%{formatted} registros"
-      description: Ligue suprimentos e serviços disponíveis às necessidades locais. Veja abaixo a lista de disponibilidades e necessidades publicadas. Clique no nome de uma coluna para ordenar; arraste colunas para reorganizar. Role para a direita dentro da lista para ver mais colunas, como Status e Última atualização.
+      description: Ligue suprimentos e serviços disponíveis às necessidades locais. Veja abaixo a lista de disponibilidades e necessidades publicadas. Clique no nome de uma coluna para ordenar; arraste colunas para reorganizar. Role para a direita dentro da lista para ver mais colunas, como Organização e Status.
       showing_html: "Mostrando: %{filters}"
       about_item: "Sobre %{item}"
       read_more: "Leia mais"

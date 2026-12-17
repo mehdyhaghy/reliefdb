@@ -11,9 +11,9 @@
             phone = facility_detail.access("main_phone", current_user)
             phone.present? ? link_to(phone, "tel:#{phone.to_s.gsub(/[^+0-9]/, '')}") : t(".not_provided")
         when "updated_at"
-            updated_stamp(facility_detail.updated_at)
+            updated_stamp(facility_detail.updated_at, format: :numeric)
         when "cond_updated_at"
-            updated_stamp(facility_detail.cond_updated_at)
+            updated_stamp(facility_detail.cond_updated_at, format: :numeric)
         when "website"
             website_link(facility_detail.website)
         else

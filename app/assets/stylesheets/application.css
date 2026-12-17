@@ -151,6 +151,7 @@ legend { padding: 0 8px; font-weight: 600; }
 @media (max-width: 700px) { .server-results td:first-child { padding-bottom: 10px !important; font-size: 16px; } }
 @media (max-width: 700px) { .server-results td a { display: inline-block; padding: 4px 0; } }
 @media (max-width: 700px) { .server-results td:empty { display: none; } }
+@media (max-width: 700px) { .server-results td.card-hidden { display: none; } }
 @media (max-width: 700px) { .auth-card { margin: 24px auto; padding: 24px; } }
 @media (max-width: 700px) { .site-footer { padding: 20px 16px; } }
 .language-picker { display: inline-flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
@@ -1037,3 +1038,15 @@ summary.avatar:hover, summary.avatar:focus-visible, .menu-button:hover { box-sha
 .audience-places .choice-options { display: block; max-height: 340px; overflow-y: auto; }
 .audience-places .choice-label { display: flex; }
 .audience-places .audience-state { padding-left: 28px; }
+/* Paragraphs of a facility's About values (Mission and the rest) keep the blank lines typed between them (bug bash 261209-007). */
+.detail-list dd > .para { display: block; }
+.detail-list dd > .para + .para { margin-top: 0.75em; }
+/* Rows per page above a list, at the left of Columns and Reset (bug bash 261209-003). */
+.grid-tools .grid-page-size { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; white-space: nowrap; font-size: 14px; }
+.grid-tools .grid-page-size select, .grid-tools .grid-page-size input { width: auto; min-height: 0; height: 36px; padding: 2px 6px; }
+.grid-tools .grid-page-size input { width: 5em; }
+/* A thin line between rows, so rows of the same facility color can be told apart (bug bash 261215-002). */
+.results-grid .ag-row { border-bottom: 1px solid color-mix(in srgb, var(--color-table-ink) 28%, transparent); }
+@media (min-width: 701px) { .server-results tbody td, table.data-grid tbody td { border-bottom: 1px solid color-mix(in srgb, var(--color-table-ink) 28%, transparent); } }
+/* Search boxes show their clear "x" whenever they hold text, not only on hover (bug bash 261209-006). */
+input[type=search]:not(:placeholder-shown)::-webkit-search-cancel-button { opacity: 1; pointer-events: auto; cursor: pointer; }

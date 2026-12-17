@@ -98,7 +98,7 @@ es:
       count:
         one: "%{formatted} registro"
         other: "%{formatted} registros"
-      description: Conecte suministros y servicios disponibles con las necesidades locales. Vea abajo la lista de disponibilidades y necesidades publicadas. Haga clic en el nombre de una columna para ordenar; arrastre las columnas para moverlas. Desplácese a la derecha dentro de la lista para ver más columnas, como Situación y Última actualización.
+      description: Conecte suministros y servicios disponibles con las necesidades locales. Vea abajo la lista de disponibilidades y necesidades publicadas. Haga clic en el nombre de una columna para ordenar; arrastre las columnas para moverlas. Desplácese a la derecha dentro de la lista para ver más columnas, como Organización y Situación.
       showing_html: "Mostrando: %{filters}"
       about_item: "Acerca de %{item}"
       read_more: "Leer más"

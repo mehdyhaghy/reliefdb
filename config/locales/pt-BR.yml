@@ -4,6 +4,8 @@ pt-BR:
   date:
     formats:
       grid: "%d/%m/%Y"
+      # Short numeric date of the Last Update column in lists, in the language's day/month order (bug bash 261209-005).
+      numeric: "%d/%m/%y"
       long: "%-d de %B de %Y"
   time:
     formats:

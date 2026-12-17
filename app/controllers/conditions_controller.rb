@@ -99,11 +99,11 @@ class ConditionsController < ApplicationController
 
     # Use URL parameters for column visibility
     @cond_hidden = (params[:hidden] || "").split(",").reject(&:blank?)
-    # The first view: place, who, and what is needed or available; then their website and phone
-    # (people come to this list for needs, not links: bug bash 261204-001).
-    # The other columns follow to the right.
+    # The first view: place, who, what is needed or available and when it was last updated; then
+    # their website and phone (people come to this list for needs, not links: bug bash 261204-001,
+    # 261209-001). The other columns follow to the right.
     leading = [ "shelters.country", "shelters.state", "shelters.town", "shelters.name as shelter_name", "items.name as item_name",
-                "conditions.qty_needed", "conditions.surplus_individual", "shelters.website", "shelters.main_phone" ]
+                "conditions.qty_needed", "conditions.surplus_individual", "conditions.updated_at", "shelters.website", "shelters.main_phone" ]
     @cond_columns = (leading + (Condition.cols - leading)) - @cond_hidden
 
     # Handle availability/need filtering from URL parameters

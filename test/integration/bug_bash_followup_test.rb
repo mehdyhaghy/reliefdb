@@ -57,13 +57,13 @@ class BugBashFollowupTest < ActionDispatch::IntegrationTest
     assert_select ".facility-map[data-facility-map-country-value=ALL]"
   end
 
-  test "availability list shows the item after the name, then Needed and Available, then website and phone (bug bash 261204-001)" do
+  test "availability list shows the item after the name, then Needed, Available and Last Update, then website and phone (bug bash 261204-001, 261209-001)" do
     @nepal.update_columns(website: "https://www.wck.org/nepal")
     get "/conditions/listall"
     keys = css_select("table.data-grid thead th[data-filter-key]").map { |th| th["data-filter-key"] }
     assert_equal "items.name as item_name", keys[keys.index("shelters.name as shelter_name") + 1]
-    assert_equal [ "conditions.qty_needed", "conditions.surplus_individual", "shelters.website", "shelters.main_phone" ],
-                 keys[keys.index("items.name as item_name") + 1, 4]
+    assert_equal [ "conditions.qty_needed", "conditions.surplus_individual", "conditions.updated_at", "shelters.website", "shelters.main_phone" ],
+                 keys[keys.index("items.name as item_name") + 1, 5]
     assert_select "td a[href='https://www.wck.org/nepal']", text: "wck.org/nepal"
   end
 
@@ -349,5 +349,16 @@ class BugBashFollowupTest < ActionDispatch::IntegrationTest
     assert_select "section.facility-notes[data-controller=fold][data-fold-media-value=all]"
     assert_select "section.facility-notes .notes-heading time[datetime=?]", "2012-03-04"
     assert_select "section.facility-notes button.fold-more", text: "Show more"
+  end
+
+  test "phone cards leave out Category, list dates are short and numeric, and Mission keeps its paragraphs (bug bash 261215-001, 261209-005, 261209-007)" do
+    @nepal.update_columns(mission: "From the website:\n\nWe cook for people after disasters.")
+    get "/conditions/listall"
+    assert_select "th[data-filter-key='categories.name'][data-hidden=true]"
+    assert_select "td.card-hidden[data-label=Category]"
+    updated = @nepal.conditions.first&.updated_at || Condition.first.updated_at
+    assert_select "td time[datetime='#{updated.to_date.iso8601}']", text: updated.to_date.strftime("%-m/%-d/%y")
+    get shelter_path(@nepal)
+    assert_select ".detail-list dd > span.para", 2
   end
 end
