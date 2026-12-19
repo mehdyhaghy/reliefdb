@@ -146,7 +146,7 @@ services:
 
   valkey:
     logging: *journald-logging
-    image: valkey/valkey:9.2.1-alpine
+    image: valkey/valkey:9.2.2-alpine
     environment:
       VALKEY_PASSWORD: ${VALKEY_PASSWORD:?Set VALKEY_PASSWORD}
     volumes:
