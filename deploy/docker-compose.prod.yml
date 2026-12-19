@@ -163,7 +163,7 @@ services:
   # Web inbox is bound to the host loopback; open it through an SSH tunnel.
   mailpit:
     logging: *journald-logging
-    image: axllent/mailpit:v1.34.1
+    image: axllent/mailpit:v1.35.1
     expose:
       - "1025"
     ports:
