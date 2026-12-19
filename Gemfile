@@ -73,4 +73,4 @@ gem "phlex-rails", "~> 2.4"
 gem "tailwind_merge", "~> 1.5"
 gem "tailwindcss-rails", "~> 4.7" # Tailwind CSS v4 build for theme tokens and utilities (MIT)
 
-gem "mcp", "~> 1.8" # Official MCP SDK for the public /mcp endpoint (Apache-2.0)
+gem "mcp", "~> 1.14" # Official MCP SDK for the public /mcp endpoint (Apache-2.0)
