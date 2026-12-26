@@ -182,7 +182,7 @@ services:
 
   pingap:
     logging: *journald-logging
-    image: vicanso/pingap:0.17.0
+    image: vicanso/pingap:0.18.0
     command: ["pingap", "--conf", "/opt/pingap/conf/production.toml", "--autoreload"]
     # Each client connection and upstream connection holds a file; the default 1024 ran out
     # under a crawl and Pingap then refused every visitor.
