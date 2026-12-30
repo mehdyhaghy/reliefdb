@@ -69,7 +69,7 @@ group :test do
   gem "playwright-ruby-client", "1.66.0"
 end
 
-gem "phlex-rails", "~> 2.4"
+gem "phlex-rails", "~> 3.1"
 gem "tailwind_merge", "~> 1.5"
 gem "tailwindcss-rails", "~> 4.7" # Tailwind CSS v4 build for theme tokens and utilities (MIT)
 
