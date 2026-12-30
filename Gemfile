@@ -65,8 +65,8 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   # Drives headless Chromium for system tests; its playwright npm version must match playwright-ruby-client.
-  gem "capybara-playwright-driver", "0.5.15"
-  gem "playwright-ruby-client", "1.65.1"
+  gem "capybara-playwright-driver", "0.5.17"
+  gem "playwright-ruby-client", "1.66.0"
 end
 
 gem "phlex-rails", "~> 2.4"

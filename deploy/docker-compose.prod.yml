@@ -146,7 +146,7 @@ services:
 
   valkey:
     logging: *journald-logging
-    image: valkey/valkey:9.2.1-alpine
+    image: valkey/valkey:9.2.2-alpine
     environment:
       VALKEY_PASSWORD: ${VALKEY_PASSWORD:?Set VALKEY_PASSWORD}
     volumes:
@@ -163,7 +163,7 @@ services:
   # Web inbox is bound to the host loopback; open it through an SSH tunnel.
   mailpit:
     logging: *journald-logging
-    image: axllent/mailpit:v1.34.1
+    image: axllent/mailpit:v1.35.1
     expose:
       - "1025"
     ports:
