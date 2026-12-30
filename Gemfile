@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Specify Ruby version
-ruby "~> 4.0.10"
+ruby "~> 4.1.0"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4"

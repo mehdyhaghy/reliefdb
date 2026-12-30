@@ -9,7 +9,7 @@ docker compose exec web bin/rails console
 docker compose down                  # stop; volumes are kept
 ```
 
-Runs Pingap, Rails (development), PostgreSQL 19.0, Valkey and the backup worker; only Pingap publishes a port, on localhost. Host tools need Ruby 4.0.10 (`.ruby-version`).
+Runs Pingap, Rails (development), PostgreSQL 19.0, Valkey and the backup worker; only Pingap publishes a port, on localhost. Host tools need Ruby 4.1.0 (`.ruby-version`).
 
 ## Tests and checks
 
