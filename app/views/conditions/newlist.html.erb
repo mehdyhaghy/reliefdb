@@ -71,8 +71,8 @@
 <thead>
     <tr>
         <% @cond_columns.each do |colname| %>
-        <%# Category stays available (Columns menu, category links) but is hidden at first. %>
-        <th scope="col" data-filter-key="<%= colname %>" data-sortable="<%= colname != "categories.name" %>" data-hidden="<%= colname == "categories.name" %>" id="col_<%= colname %>">
+        <%# Category, Org and County stay available in the Columns menu but are hidden at first (bug bash 261209-005, 261215-001). %>
+        <th scope="col" data-filter-key="<%= colname %>" data-sortable="<%= colname != "categories.name" %>" data-hidden="<%= colname.in?(%w[categories.name shelters.organization shelters.parish]) %>" id="col_<%= colname %>">
             <% @newdir = Condition.sort_order[Condition.cols.index(colname)]
                if @current_sort.any?
                  @newdir = "DESC" if @current_sort.include?(colname + " ASC")

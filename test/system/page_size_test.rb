@@ -9,13 +9,13 @@ class PageSizeSystemTest < ApplicationSystemTestCase
     visit "/facilities/list"
     assert_selector ".results-grid .ag-row"
     assert_equal 100, page_size
-    assert_equal %w[20 50 100 200 Other…], all(".grid-page-size select option").map(&:text)
+    assert_equal %w[20 50 100 200 Other…], all(".grid-tools .grid-page-size select option").map(&:text)
 
-    find(".grid-page-size select").select("Other…")
-    input = find(".grid-page-size input[type=number]")
+    find(".grid-tools .grid-page-size select").select("Other…")
+    input = find(".grid-tools .grid-page-size input[type=number]")
     input.fill_in(with: "75")
     input.send_keys(:enter)
-    assert_equal "75", find(".grid-page-size select").value
+    assert_equal "75", find(".grid-tools .grid-page-size select").value
     assert_equal 75, page_size
     assert_equal "75", evaluate_script("sessionStorage.getItem('grid-page-size')")
 

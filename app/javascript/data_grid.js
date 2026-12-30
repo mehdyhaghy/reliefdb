@@ -373,6 +373,14 @@ function convertTableToAGGrid(table, index) {
     sourceRows.some(row => row.cells[index]?.querySelector('a[href*="/shelters/"]'));
   // Wordy columns wrap onto two lines instead of taking extra width.
   const wrapColumn = index => nameColumn(index) || /shelters\.(organization|address|town)|items\.name/.test(filterKeys[index] || '');
+  // Columns with short values are only as wide as their heading (its longest word, the filter icon
+  // and the padding), so Item and the names get the space (bug bash 261215-001).
+  const shortColumn = index => server && /shelters\.(country|state|updated_at|cond_updated_at)|conditions\.(updated_at|qty_needed|surplus_individual|urgency)/.test(filterKeys[index] || '');
+  const headingWidth = title => {
+    const context = document.createElement('canvas').getContext('2d');
+    context.font = `600 14px ${getComputedStyle(document.body).fontFamily}`;
+    return Math.max(72, Math.ceil(Math.max(...title.split(/\s+/).map(word => context.measureText(word).width))) + 44);
+  };
   // Small tables (all rows on the page) size each column by its typical text length.
   const textLength = index => sourceRows.length ? sourceRows.reduce((sum, row) => sum + (row.cells[index]?.textContent.trim().length || 0), 0) / sourceRows.length : 10;
   const columns = headers.map((header, index) => {
@@ -384,11 +392,11 @@ function convertTableToAGGrid(table, index) {
       pinned: actions ? 'right' : undefined, lockPinned: actions,
       // Narrow starting widths so every column fits on screen; drag a header edge to widen one.
       // The facility/organization name gets the most room so it stays readable.
-      resizable: true, flex: actions ? undefined : nameColumn(index) ? 3 : server ? 1 : Math.min(3, Math.max(1, Math.round(textLength(index) / 12))), width: actions ? 112 : undefined,
-      minWidth: actions ? 104 : nameColumn(index) ? 260 /* fewer lines per name: bug bash 261204-001 */ : !server ? Math.min(240, Math.max(100, Math.round(textLength(index) * 6))) : /items.name|categories.name/.test(filterKeys[index] || '') ? 140 : 100,
+      resizable: true, flex: actions || shortColumn(index) ? undefined : nameColumn(index) ? 3 : server ? (/items\.name/.test(filterKeys[index] || '') ? 2 : 1) : Math.min(3, Math.max(1, Math.round(textLength(index) / 12))), width: actions ? 112 : shortColumn(index) ? headingWidth(title) : undefined,
+      minWidth: actions ? 104 : shortColumn(index) ? 60 : nameColumn(index) ? 260 /* fewer lines per name: bug bash 261204-001 */ : !server ? Math.min(240, Math.max(100, Math.round(textLength(index) * 6))) : /items.name|categories.name/.test(filterKeys[index] || '') ? 200 : 100,
       tooltipField: `column_${index}`,
       getQuickFilterText: header.dataset.quickFilter === 'false' ? () => '' : undefined,
-      wrapText: !server || wrapColumn(index), autoHeight: !server, headerTooltip: title,
+      wrapText: !server || wrapColumn(index), autoHeight: !server, headerTooltip: title, wrapHeaderText: server,
       cellClass: wrapColumn(index) ? 'grid-name-cell' : undefined,
       hide: header.dataset.hidden === 'true' || actions && sourceRows.length > 0 && sourceRows.every(row => !row.cells[index].textContent.trim() && !row.cells[index].querySelector('a,button,input,svg')),
       cellRenderer: params => params.data?._cells[index]?.cloneNode(true) || document.createTextNode(!params.data && index === 0 ? gridText('loading', 'Loading…') : '') };

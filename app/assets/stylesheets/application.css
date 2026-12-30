@@ -894,7 +894,7 @@ table.data-grid[hidden] { display: none !important; }
 .grid-scroll-hint:hover, .grid-scroll-hint:focus-visible { opacity: 1; }
 
 .matches-map { height: 380px; border-radius: var(--radius-panel); border: 1px solid var(--color-line); margin: 0 0 8px; }
-.results-grid .ag-header-cell, .results-grid .ag-cell { padding-left: 10px; padding-right: 10px; }
+.results-grid .ag-header-cell, .results-grid .ag-cell { padding-left: 7px; padding-right: 7px; }
 .choice-label input[type=checkbox] { flex-shrink: 0; }
 /* Facility names wrap to two lines inside the fixed-height rows of server grids */
 .results-grid .grid-name-cell { line-height: 1.35; }

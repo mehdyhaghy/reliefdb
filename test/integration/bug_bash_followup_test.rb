@@ -351,6 +351,14 @@ class BugBashFollowupTest < ActionDispatch::IntegrationTest
     assert_select "section.facility-notes button.fold-more", text: "Show more"
   end
 
+  test "the Availability/Needs list keeps Org and County in the Columns menu (bug bash 261209-005, 261215-001)" do
+    get "/conditions/listall"
+    %w[shelters.organization shelters.parish].each { |key| assert_select "th[data-filter-key='#{key}'][data-hidden=true]", count: 1 }
+    assert_select "th[data-filter-key='shelters.main_phone'][data-hidden=false]"
+    get "/facilities/list"
+    assert_select "th[data-filter-key='shelters.parish'][data-hidden=false]"
+  end
+
   test "phone cards leave out Category, list dates are short and numeric, and Mission keeps its paragraphs (bug bash 261215-001, 261209-005, 261209-007)" do
     @nepal.update_columns(mission: "From the website:\n\nWe cook for people after disasters.")
     get "/conditions/listall"
