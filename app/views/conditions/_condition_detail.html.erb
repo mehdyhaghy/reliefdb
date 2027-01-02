@@ -1,7 +1,7 @@
 <tr class="facility-type-row" style="background-color: <%= Shelter::FacilityType.colors[condition_detail.facility_type.to_i] || "#FFFFFF" %>">
 <% @cond_columns.each do |col| %>
 <%# Category is hidden at first in the grid, and left out of the phone cards, where it made every card long (bug bash 261215-001). %>
-<td data-label="<%= Condition.col_names[Condition.cols.index(col)] %>"<%= ' class="card-hidden"'.html_safe if col == "categories.name" %>>
+<td data-label="<%= Condition.col_names[Condition.cols.index(col)] %>" class="<%= "card-hidden" if col == "categories.name" %>">
   <%= case col.split[0]
       when "shelters.name"
         link_to(condition_detail.shelter_name, { controller: "shelters", action: "show", id: condition_detail.shelter_id })

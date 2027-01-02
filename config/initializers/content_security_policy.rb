@@ -8,13 +8,13 @@ Rails.application.configure do
   config.content_security_policy do |policy|
     policy.default_src :self
     policy.font_src    :self, :data
-    # OpenStreetMap tiles for maps; Google Analytics 4 beacons.
+    # OpenStreetMap tiles for maps (vector tiles are under connect_src); Google Analytics 4 beacons.
     policy.img_src     :self, :data, "https://tile.openstreetmap.org", "https://*.google-analytics.com", "https://*.googletagmanager.com"
     policy.object_src  :none
     # AG Grid from jsDelivr; GA4 loader.
     policy.script_src  :self, "https://cdn.jsdelivr.net", "https://www.googletagmanager.com"
     policy.style_src   :self, :unsafe_inline, "https://cdn.jsdelivr.net"
-    policy.connect_src :self, "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"
+    policy.connect_src :self, "https://vector.openstreetmap.org", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"
     policy.frame_ancestors :none
   end
 

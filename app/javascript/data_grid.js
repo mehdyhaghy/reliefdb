@@ -80,9 +80,10 @@ function addPageSizeControl(api, container, target = null) {
     ...[...new Set([...PAGE_SIZES, size])].sort((a, b) => a - b).map(n => new Option(String(n), String(n), false, n === size)),
     new Option(gridText('other_page_size', 'Other…'), 'other'));
   // Every control of this list (above and below it) shows the same size.
-  const fills = container.pageSizeFills ||= [];
+  container.pageSizeFills ||= [];
+  const fills = container.pageSizeFills;
   fills.push(fill);
-  const apply = size => { api.setGridOption('paginationPageSize', size); savePageSize(size); fills.forEach(each => each(size)); };
+  const apply = size => { api.setGridOption('paginationPageSize', size); savePageSize(size); fills.forEach(each => { each(size); }); };
   fill(api.paginationGetPageSize());
   select.addEventListener('change', () => {
     if (select.value !== 'other') return apply(Number(select.value));

@@ -86,7 +86,7 @@ window.addEventListener("pageshow", () => {
 // sent again empty, as the Clear button does (bug bash 261209-006). Boxes that filter in the page
 // already update on the input event the "x" fires. Enter submits by itself, so it is left alone.
 document.addEventListener('submit', event => { event.target.dataset.submitted = 'true'; }, true);
-window.addEventListener('pageshow', () => document.querySelectorAll('form[data-submitted]').forEach(form => delete form.dataset.submitted));
+window.addEventListener('pageshow', () => document.querySelectorAll('form[data-submitted]').forEach(form => { delete form.dataset.submitted; }));
 document.addEventListener('search', event => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || input.value !== '' || !input.defaultValue || !input.name || !input.form) return;

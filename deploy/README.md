@@ -125,4 +125,4 @@ Admin › Activity shows calls per tool and client for 30 days (`agent_calls`, a
 ## Notes
 
 - PostgreSQL 19 uses the `postgres19_data` volume. A new major version needs a new volume: after copying the code, run `sh deploy/upgrade_postgres.sh` (dump, restore, row-count check; the old volume stays for rollback), then `sh deploy/vps.sh`, which refuses to deploy while the running database is on another major version.
-- Pingap has no LTS branch; its version is pinned (0.19.0, upgraded 2026-12-30, three days after it came out, on request, after `pingap -t` against both configs and a side-by-side run with 0.17.0). Dependencies follow LTS where available, wait two weeks after a release unless there's a reason not to, and must stay permissively licensed.
+- Pingap has no LTS branch; its version is pinned (0.20.0, upgraded 2027-01-02, the day after it came out, on request, after `pingap -t` against both configs and a side-by-side run with 0.19.0). Dependencies follow LTS where available, wait two weeks after a release unless there's a reason not to, and must stay permissively licensed.

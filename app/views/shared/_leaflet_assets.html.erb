@@ -7,9 +7,11 @@
   <%= json_script_tag "facility-type-icons", Shelter::FacilityType.icons.transform_values { |name| icon(name) } %>
   <%# Facility type colors fill the pins; the ring is the status (bug bash 261017-018). %>
   <%= json_script_tag "facility-type-colors", Shelter::FacilityType.colors %>
-  <%# Small maps inside pages: GestureHandling 1.2.2 and Leaflet.Locate 0.90.1 (both MIT), self-hosted. %>
+  <%# Small maps inside pages: GestureHandling 1.2.2 and Leaflet.Locate 0.91.0 (both MIT), self-hosted. %>
   <% unless local_assigns[:full_map] %>
     <%= stylesheet_link_tag "vendor/leaflet-gesture-handling", "vendor/leaflet-locatecontrol" %>
     <%= javascript_include_tag "leaflet-gesture-handling/leaflet-gesture-handling.min", "leaflet-locatecontrol/L.Control.Locate.min" %>
   <% end %>
+  <%# The full map's street map, in the page's language: MapLibre GL 6.23.1 (BSD-3-Clause), self-hosted (street_map.js). %>
+  <%= json_script_tag "street-map-assets", { style: asset_path("street-map.json"), worker: asset_path("maplibre-gl/maplibre-gl-worker.js") } if local_assigns[:full_map] %>
 <% end %>

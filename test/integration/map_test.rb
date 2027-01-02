@@ -22,6 +22,22 @@ class MapTest < ActionDispatch::IntegrationTest
     assert_select "a.main-nav-link[href='/'][aria-current=page]", "Home"
   end
 
+  test "the full map gets the street map's look and worker, and the page's language chooses the names" do
+    get "/es"
+    assert_select "html[lang=?]", "es-419"
+    assets = JSON.parse(css_select("#street-map-assets").first.text)
+    assert_match %r{\A/assets/maplibre-gl/maplibre-gl-worker-}, assets["worker"]
+    style = JSON.parse(Rails.root.join("app/assets/maps/street-map.json").read)
+    assert_match %r{\A/assets/street-map-}, assets["style"]
+    assert_equal [ "https://vector.openstreetmap.org/shortbread_v1/{z}/{x}/{y}.mvt" ], style["sources"].values.first["tiles"]
+    # street_map.js replaces these "coalesce" names with the page's language.
+    country = style["layers"].find { |layer| layer["id"] == "label-boundary-country-large" }
+    assert_equal [ "coalesce", [ "get", "name_en" ], [ "get", "name" ] ], country["layout"]["text-field"]
+    # Nothing is asked from any other server: no fonts or icons to download.
+    assert_nil style["glyphs"]
+    assert_nil style["sprite"]
+  end
+
   test "closed facilities are left out, and only admins can include them" do
     ids = points
     assert_includes ids, @open.id

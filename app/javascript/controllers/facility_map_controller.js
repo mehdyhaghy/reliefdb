@@ -1,14 +1,13 @@
-// Facility map: Leaflet (BSD-2-Clause) with OpenStreetMap tiles, clustered in the browser by
+// Facility map: Leaflet (BSD-2-Clause) over OpenStreetMap (street_map.js), clustered in the browser by
 // Supercluster (ISC). Both load as classic scripts on the map page (window.L, window.Supercluster).
 // Points arrive as compact arrays; names are fetched only for popups and the side list.
 import { Controller } from "@hotwired/stimulus"
 import { fillWorldWidth, mainPoints } from "map_bounds"
 import { facilityPin, popupOptions } from "map_controls"
+import { addStreetMap } from "street_map"
 import { t } from "ui_strings"
 
 const STATUS_COLORS = { 0: "#6b7280", 1: "#1a7f37", 2: "#7c3aed", 3: "#c62828" }
-const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 const LIST_SIZE = 30
 // Clusters stay together up to the map's closest zoom, so facilities at the same spot open as a list.
 const MAX_ZOOM = 19
@@ -47,7 +46,7 @@ export default class extends Controller {
     // Otherwise start on the country from the link or the user's profile, else the whole world.
     if (this.sharedView) this.map.setView([view[0], view[1]], Math.min(Math.max(Math.round(view[2] * 4) / 4, 2), 19))
     else this.showCountry(this.country)
-    L.tileLayer(TILE_URL, { maxZoom: MAX_ZOOM, attribution: ATTRIBUTION }).addTo(this.map)
+    addStreetMap(this.map, { maxZoom: MAX_ZOOM })
     this.layer = L.layerGroup().addTo(this.map)
     // A map move keeps the rows "Show more" added; a phone swipe over the map moves it (bug bash 261016-022).
     this.map.on("moveend", () => { this.drawClusters(); this.renderList({ keep: true }); this.updateUrl() })

@@ -56,6 +56,7 @@ PDF tests need `typst` on `PATH` (in both images; `TYPST_BIN` overrides).
 | Agents (API, MCP, WebMCP) | `PublicResourceSearch`, `PublicResourceResponse` (shared answer), `Api::ResourcesController`, `McpController` + `ReliefMcp` tools, `AgentLimits`, `AgentCall` (daily counts), `config/initializers/mcp.rb`, `app/javascript/webmcp_tools.js` |
 | Addresses | `Shelter::US_ZIP` / `POSTAL_CODE`, `country_fields_controller.js`, `AddressCheck`, `FacilityCleanup.state_for_zip`, `PlaceLocator` |
 | Item filter | `ConditionItemFilter` |
+| Street map on the full map, names in the page's language | `app/javascript/street_map.js`, `app/assets/maps/street-map.json` (written by `script/build_map_style.mjs`), `vendor/javascript/maplibre-gl` |
 | Lists (grid, tab-wide filters) | `app/javascript/data_grid.js`, `GridFilters`, `MapFilters`, `FilterChipsHelper` (active-filter chips beside the count) |
 | Archive and trash | `Archivable` (hidden by default scope; admins: "Show archived"), `Admin::ArchiveController`, `TrashPurgeJob` (deletes trash after 30 days; runs daily inside the web server, or `bin/rails trash:purge`) |
 | Rich text editor | `app/javascript/controllers/rich_editor_controller.js`, `vendor/javascript/lexxy.js` (no Action Text) |

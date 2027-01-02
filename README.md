@@ -34,24 +34,26 @@ Rule: every component must be permissively licensed (MIT, Apache-2.0, BSD, ISC o
 | Puma | 8.2.1 | BSD-3-Clause |
 | PostgreSQL | 19.0 | PostgreSQL License |
 | Valkey (Rails cache) | 9.2.2 | BSD-3-Clause |
-| Pingap (proxy, TLS) | 0.19.0 | Apache-2.0 |
+| Pingap (proxy, TLS) | 0.20.0 | Apache-2.0 |
 | Stimulus + importmap | — | MIT |
 | Tailwind CSS (tailwindcss-rails + standalone CLI; theme tokens) | 4.7.1 / 4.3.5 | MIT |
 | AG Grid Community | 37.0.0 | MIT |
-| Tabler Icons | 3.64.0 | MIT |
+| Tabler Icons | 3.65.0 | MIT |
 | Leaflet / Supercluster | 1.9.4 / 9.1.0 | BSD-2-Clause / ISC |
+| MapLibre GL / maplibre-gl-leaflet (full map's street map) | 6.23.1 / 0.1.4 | BSD-3-Clause / ISC |
+| VersaTiles Style (generates the street map's look, `script/build_map_style.mjs`) | 9.3.1 | MIT |
 | Typst (PDF) + Go fonts | 0.15.1 | Apache-2.0 / BSD-3-Clause |
 | caxlsx (XLSX) + rubyzip | 4.5.0 / 3.10.2 | MIT / BSD-2-Clause |
 | browser (visitor stats: browser, OS, device, bots) | 6.2.0 | MIT |
 | rails-i18n (dates, numbers, validation messages) | 8.1.2 | MIT |
-| MCP Ruby SDK (`mcp`, public `/mcp`) + json_schemer | 1.15.0 / 2.5.0 | Apache-2.0 / MIT |
-| Mailpit (test mail) | 1.35.1 | MIT |
+| MCP Ruby SDK (`mcp`, public `/mcp`) + json_schemer | 1.16.0 / 2.5.0 | Apache-2.0 / MIT |
+| Mailpit (test mail) | 1.35.2 | MIT |
 | erb_lint + better_html (dev lint) | 0.9.0 / 2.2.1 | MIT / MIT |
 | Biome (dev lint) | 2.6.12 | MIT or Apache-2.0 |
-| Playwright (system tests) + Ruby driver | 1.66.0 / 0.5.17 | Apache-2.0 / MIT |
+| Playwright (system tests) + Ruby driver | 1.66.1 / 0.5.17 | Apache-2.0 / MIT |
 | Lexxy rich text editor (vendored; bundles Lexical, Prism, marked: MIT; DOMPurify: Apache-2.0) | 1.0.7 | MIT |
 
-Data services: OpenStreetMap tiles and Nominatim (ODbL, attributed); US Census geocoder (public domain). System fonts only.
+Data services: OpenStreetMap tiles (images, and vector tiles on the full map) and Nominatim (ODbL, attributed); US Census geocoder (public domain). System fonts only.
 
 ## Quick start
 
