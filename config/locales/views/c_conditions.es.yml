@@ -12,7 +12,9 @@ es:
       choose_items: Elija artículos existentes *
       filter_items: Filtrar artículos
       filter_items_placeholder: Filtrar artículos…
-      filter_help: "Escriba parte de un nombre; cuando quede uno, Enter lo marca."
+      filter_help: "Abra una categoría o escriba parte de un nombre; cuando quede uno, Enter lo marca."
+      group_ticked: "marcados: %{count}"
+      no_category: "Otros artículos"
       ticked: "Marcado: %{name}"
       network_hint: "“%{name}” ahora es una red, no un artículo: agregue el centro a ella con Unirse a una campaña en su página."
       network_hint_link: "Ir a Unirse a una campaña"

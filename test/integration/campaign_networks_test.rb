@@ -62,7 +62,7 @@ class CampaignNetworksTest < ActionDispatch::IntegrationTest
   test "searching add many items for a network says where it went" do
     post login_user_index_path, params: { user: { login: "bob", password: "atest" } }
     get "/conditions/new", params: { type: "Surplus", shelter: shelters(:first_shelter).id, multiple: 1 }
-    assert_select "fieldset[data-controller=checklist-filter][data-checklist-filter-networks-value*=?]", "Co-ops Network"
+    assert_select "fieldset[data-controller~=checklist-filter][data-checklist-filter-networks-value*=?]", "Co-ops Network"
     assert_select ".network-hint[hidden]"
   end
 

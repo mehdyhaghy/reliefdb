@@ -20,18 +20,22 @@
   <% if local_assigns[:multiple] %>
     <%# "Several at once": one record per checked item; new names go to New/Unassigned. %>
     <%# Affiliations became networks (bug bash 261017-009): a search for one points to "Join campaign". %>
-    <fieldset class="choice-list" data-controller="checklist-filter"
+    <%# Grouped by category, folded (bug bash 261011-51). The groups hold copies of the boxes below, so each item is sent once. %>
+    <fieldset class="choice-list" data-controller="checklist-filter category-groups"
+              data-category-groups-groups-value="<%= item_category_groups(form_items).to_json %>"
+              data-category-groups-ticked-value="<%= t(".group_ticked", count: "%{count}") %>"
               data-checklist-filter-networks-value="<%= Campaign.visible_to(current_user).networks.order(:name).pluck(:name).to_json %>"
               data-checklist-filter-hint-value="<%= t(".network_hint", name: "%{name}") %>"
               data-checklist-filter-hint-url-value="<%= shelter_path(@condition.shelter, anchor: "campaigns-heading") if @condition.shelter %>"
               data-checklist-filter-hint-link-value="<%= t(".network_hint_link") %>">
       <legend><%= t(".choose_items") %></legend>
       <label class="visually-hidden" for="item-checklist-filter"><%= t(".filter_items") %></label>
-      <input autocomplete="off" type="search" id="item-checklist-filter" placeholder="<%= t(".filter_items_placeholder") %>" data-action="input->checklist-filter#filter keydown.enter->checklist-filter#pick">
+      <input autocomplete="off" type="search" id="item-checklist-filter" placeholder="<%= t(".filter_items_placeholder") %>" data-category-groups-target="filter" data-action="input->checklist-filter#filter input->category-groups#show keydown.enter->checklist-filter#pick">
       <p class="field-help"><%= t(".filter_help") %></p>
       <p class="field-help" data-checklist-filter-target="status" data-template="<%= t(".ticked", name: "%{name}") %>" aria-live="polite" hidden></p>
       <p class="field-help network-hint" data-checklist-filter-target="hint" aria-live="polite" hidden></p>
-      <div class="choice-options">
+      <div class="category-groups" data-category-groups-target="groups" hidden></div>
+      <div class="choice-options" data-category-groups-target="list">
         <% form_items.each do |item| %>
           <label class="choice-label" data-checklist-filter-target="option"><%= check_box_tag("items[#{item.id}]", 1, false, id: "items_#{item.id}") %> <span><%= item.name %></span></label>
         <% end %>

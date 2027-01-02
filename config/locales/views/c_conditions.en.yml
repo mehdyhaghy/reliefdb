@@ -12,7 +12,9 @@ en:
       choose_items: Choose existing items *
       filter_items: Filter items
       filter_items_placeholder: Filter items…
-      filter_help: "Type part of a name; when one item is left, Enter ticks it."
+      filter_help: "Open a category, or type part of a name; when one item is left, Enter ticks it."
+      group_ticked: "ticked: %{count}"
+      no_category: "Other items"
       ticked: "Ticked: %{name}"
       network_hint: "“%{name}” is a network now, not an item: add the facility to it with Join campaign on its page."
       network_hint_link: "Go to Join campaign"

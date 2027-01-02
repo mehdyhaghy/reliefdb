@@ -33,7 +33,7 @@ export default class extends Controller {
       this.statusTarget.hidden = false
     }
     event.target.value = ""
-    this.filter(event)
+    event.target.dispatchEvent(new Event("input", { bubbles: true }))
   }
 
   showNetwork(term) {

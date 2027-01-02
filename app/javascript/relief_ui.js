@@ -6,6 +6,7 @@ import CollapsibleController from "controllers/ruby_ui/collapsible_controller"
 import AddressCheckController from "controllers/address_check_controller"
 import AnnouncementController from "controllers/announcement_controller"
 import AutoSubmitController from "controllers/auto_submit_controller"
+import CategoryGroupsController from "controllers/category_groups_controller"
 import ChecklistFilterController from "controllers/checklist_filter_controller"
 import CheckAllController from "controllers/check_all_controller"
 import AudienceCountController from "controllers/audience_count_controller"
@@ -33,6 +34,7 @@ application.register("ruby-ui--collapsible", CollapsibleController)
 application.register("address-check", AddressCheckController)
 application.register("announcement", AnnouncementController)
 application.register("auto-submit", AutoSubmitController)
+application.register("category-groups", CategoryGroupsController)
 application.register("checklist-filter", ChecklistFilterController)
 application.register("check-all", CheckAllController)
 application.register("audience-count", AudienceCountController)

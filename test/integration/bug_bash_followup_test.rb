@@ -223,7 +223,8 @@ class BugBashFollowupTest < ActionDispatch::IntegrationTest
   test "availability/needs says which item or category it shows, with a way back to everything" do
     filter = { "items.name as item_name" => { filterType: "text", type: "equals", filter: "Water" } }.to_json
     get "/conditions/list", params: { grid_filters: filter }
-    assert_select ".list-filter-note strong", "Water"
+    assert_select ".list-filter-note", count: 1
+    assert_select ".page-heading h1 + .list-filter-note strong", "Water" # right under the title (bug bash 261116-005)
     assert_select ".list-filter-note a[href=?]", "/conditions/listall?grid_filters=&q=", text: "Show all items"
     get "/conditions/listall"
     assert_select ".list-filter-note", count: 0

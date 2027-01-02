@@ -1,13 +1,21 @@
-<div class="page-heading">
-  <div><h1 id="conditions-grid-title"><%= @condition_grid_title %></h1>
-  <p class="page-description"><span class="eyebrow"><%= t(".eyebrow") %></span> <%= t(".description") %></p></div>
-
-</div>
-<% @help = url_for controller: "/about", action: "help", id: "conditions" %>
 <% grid_model = (JSON.parse(params[:grid_filters].presence || "{}") rescue {}) %>
 <% grid_model = {} unless grid_model.is_a?(Hash) %>
 <% item_term = grid_model.dig("items.name as item_name", "filter") %>
 <% category_term = grid_model.dig("categories.name", "filter") %>
+<%# One lookup for the rename link and the description below; item names are unique. %>
+<% named_item = Item.visible_to(current_user).find_by(name: item_term) if item_term.is_a?(String) %>
+<% showing = [ category_term, item_term, params[:q] ].select { |term| term.is_a?(String) && term.strip.present? }.map(&:strip) %>
+<div class="page-heading">
+  <div><h1 id="conditions-grid-title"><%= @condition_grid_title %></h1>
+  <%# What the list is narrowed to, with a way back to everything (bug bash 261011-39), right under the title so a posted item link says what it lists (bug bash 261116-005). %>
+  <% if showing.any? %>
+    <p class="list-filter-note" role="status"><%= t(".showing_html", filters: safe_join(showing.map { |term| tag.strong(term) }, " · ")) %> ·
+      <%= link_to t(".show_all"), { controller: "/conditions", action: "listall", q: "", grid_filters: "" } %><%= render "conditions/rename_item", item: named_item %></p>
+  <% end %>
+  <p class="page-description"><span class="eyebrow"><%= t(".eyebrow") %></span> <%= t(".description") %></p></div>
+
+</div>
+<% @help = url_for controller: "/about", action: "help", id: "conditions" %>
 <form class="list-search" action="<%= url_for(controller: "/conditions", action: "list") %>" method="get" role="search" data-keep-list-params>
   <label for="item-search"><%= t(".item_search_label") %></label>
   <div class="list-search-row">
@@ -26,14 +34,6 @@
 <%= render "shared/closed_toggle" %>
 <%= render "shared/export_link", list_controller: "/conditions" %>
 </div>
-<%# What the list is narrowed to, with a way back to everything (bug bash 261011-39). %>
-<%# One lookup for the rename link and the description below; item names are unique. %>
-<% named_item = Item.visible_to(current_user).find_by(name: item_term) if item_term.is_a?(String) %>
-<% showing = [ category_term, item_term, params[:q] ].select { |term| term.is_a?(String) && term.strip.present? }.map(&:strip) %>
-<% if showing.any? %>
-  <p class="list-filter-note" role="status"><%= t(".showing_html", filters: safe_join(showing.map { |term| tag.strong(term) }, " · ")) %> ·
-    <%= link_to t(".show_all"), { controller: "/conditions", action: "listall", q: "", grid_filters: "" } %><%= render "conditions/rename_item", item: named_item %></p>
-<% end %>
 <%# An item's own description (kept from the old site) above its list (bug bash 261011-116). %>
 <% described = named_item if named_item&.notes.present? && grid_model.dig("items.name as item_name", "type") == "equals" %>
 <% if described %>

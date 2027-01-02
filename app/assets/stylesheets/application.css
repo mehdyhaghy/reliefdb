@@ -733,6 +733,12 @@ table.data-grid[hidden] { display: none !important; }
 .choice-list legend { font-weight: 700; padding: 0 6px; }
 .choice-list input[type=search] { width: 100%; box-sizing: border-box; margin-bottom: 10px; }
 .choice-options { max-height: 420px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2px 14px; }
+.choice-options[hidden], .category-groups[hidden] { display: none; }
+/* Items by category, folded (bug bash 261011-51): one scrolling box, the groups inside it grow. */
+.category-groups { max-height: 480px; overflow-y: auto; }
+.category-groups details { border-bottom: 1px solid var(--color-line); }
+.category-groups summary { padding: 9px 4px; cursor: pointer; }
+.category-groups .choice-options { max-height: none; overflow: visible; padding: 0 4px 10px 20px; }
 .choice-options .choice-label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 0; padding: 4px 0; }
 .unassigned-item { font-weight: 700; }
 .uncategorized-item { color: var(--color-urgent); }

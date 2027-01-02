@@ -64,9 +64,16 @@ class ItemPickerTest < ActionDispatch::IntegrationTest
     sign_in(admin: false)
     get new_condition_path, params: { shelter: @shelter.id, type: "Need", multiple: 1 }
     assert_select "[data-controller='item-picker']", count: 0
-    assert_select "fieldset[data-controller='checklist-filter'] input[name='items[#{@shared_item.id}]']"
+    assert_select "fieldset[data-controller~='checklist-filter'] input[name='items[#{@shared_item.id}]']"
     assert_select "input[name='items[#{@internal_item.id}]']", count: 0
     assert_select "input[name='items[#{@archived_item.id}]']", count: 0
+    # Folded groups by category (bug bash 261011-51): only what the editor may see, each item sent once.
+    groups = JSON.parse(css_select("[data-category-groups-groups-value]").first["data-category-groups-groups-value"])
+    assert_includes groups.to_h["Público Help"], @shared_item.id
+    assert_not_includes groups.map(&:first).join, "Internal Use ONLY"
+    assert_select "input[name='items[#{@shared_item.id}]']", count: 1
+    assert_equal "Other items", groups.last.first
+    assert_equal css_select("input[name^='items[']").map { |box| box["id"].delete_prefix("items_").to_i }.sort, groups.flat_map(&:last).uniq.sort
   end
 
   test "the picked item id submits as before; hidden items cannot be submitted" do

@@ -76,6 +76,39 @@ class ItemPickerTest < ApplicationSystemTestCase
     assert_selector "label.choice-label", text: "Pañales para bebé"
     assert_no_selector "label.choice-label", text: "Baby Formula"
     filter.send_keys(:enter)
-    assert find("label.choice-label", text: "Pañales para bebé").find("input[type=checkbox]").checked?
+    find(".category-groups summary", text: "Baby Care").click
+    assert find(".category-groups label.choice-label", text: "Pañales para bebé").find("input[type=checkbox]").checked?
+  end
+
+  test "several items are ticked from folded category groups and sent once each (bug bash 261011-51)" do
+    diapers = @item
+    diapers.categories << Category.create!(name: "Key Items")
+    sign_in
+    visit new_condition_path(shelter: @shelter.id, type: "Surplus", multiple: 1)
+    click_button "Reject" # the cookie banner would cover the submit button
+    assert_no_selector ".cookie-banner"
+    assert_selector ".category-groups details", minimum: 3
+    assert_no_selector "label.choice-label"
+    find(".category-groups summary", text: "Baby Care").click
+    find("label.choice-label", text: "Pañales para bebé").click
+    assert_selector ".category-groups summary", text: "Baby Care 1 ticked: 1"
+    # The same item in another category is ticked too.
+    find(".category-groups summary", text: "Key Items 1 ticked: 1").click
+    assert_selector ".category-groups input[type=checkbox]:checked", count: 2
+
+    filter = find("#item-checklist-filter")
+    filter.send_keys("formula")
+    assert_no_selector ".category-groups"
+    find("label.choice-label", text: "Baby Formula").click
+    filter.set("")
+    assert_selector ".category-groups summary", text: "Other items"
+    assert_selector ".category-groups summary", text: "ticked: 1", count: 3
+
+    fill_in "condition_info_source", with: "Phone call"
+    assert_difference("Surplus.count", 2) do
+      click_button "Create availability"
+      assert_current_path shelter_path(@shelter)
+    end
+    assert_equal [ "Baby Formula", "Pañales para bebé" ], Surplus.order(:id).last(2).map { |surplus| surplus.item.name }.sort
   end
 end

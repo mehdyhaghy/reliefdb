@@ -12,7 +12,9 @@ fr:
       choose_items: Choisissez des articles existants *
       filter_items: Filtrer les articles
       filter_items_placeholder: Filtrer les articles…
-      filter_help: "Tapez une partie d’un nom ; quand il ne reste qu’un article, Entrée le coche."
+      filter_help: "Ouvrez une catégorie ou tapez une partie d’un nom ; quand il ne reste qu’un article, Entrée le coche."
+      group_ticked: "cochés : %{count}"
+      no_category: "Autres articles"
       ticked: "Coché : %{name}"
       network_hint: "« %{name} » est désormais un réseau, pas un article : ajoutez-y l’établissement avec Rejoindre une campagne sur sa page."
       network_hint_link: "Aller à Rejoindre une campagne"
