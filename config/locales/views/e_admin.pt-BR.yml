@@ -775,11 +775,6 @@ pt-BR:
           legend: "Links de “Encontrar ajuda”"
           label: Links
           help: Um por linha como “Rótulo | termo de busca da categoria”, por exemplo “Refeições | Meals”. Cada link mostra itens disponíveis nas categorias que contêm o termo; “type:” e um tipo de estabelecimento, por exemplo “Médico | type:Medical Facility”, lista estabelecimentos desse tipo. Até 12.
-        about:
-          legend: "Página Sobre"
-          help: "O nome e o telefone no fim da página Sobre. Deixe os dois em branco para ocultá-los."
-          name: "Nome"
-          phone: "Telefone"
         contact:
           legend: Página de contato
           general_name: "Dúvidas gerais: nome"

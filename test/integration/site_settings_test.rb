@@ -47,8 +47,12 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     assert_select "a[href^='mailto:']", count: 0
     # No personal names or phone numbers by default.
     assert_select "main a[href^='tel:']", count: 0
-    get "/about"
-    assert_select ".about-credit", count: 0
+    # The team signs the About page, in each language (bug bash 270102-005).
+    { "" => "The Database Coordination Team", "/es" => "El equipo de coordinación", "/fr" => "L’équipe de coordination", "/pt-br" => "A equipe de coordenação" }.each do |prefix, team|
+      get "#{prefix}/about"
+      assert_select "main .signature", text: /#{team}/
+      assert_select "main a[href^='tel:']", count: 0
+    end
     get "/about/donate"
     assert_select "p", text: /Please write your check to:\s+Agaric/
     assert_select "address", text: /PO Box 2525/
@@ -72,8 +76,7 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     patch admin_settings_path, params: { site_setting: {
       site_name: "Aid Hub", site_title: "Aid Hub Directory", contact_general_name: "Jordan Lee", contact_general_email: "help@example.org",
       contact_general_phone: "", donate_payee: "Aid Hub Inc.", donate_address: "1 Main St\nTown, ST 00000",
-      donate_url: "https://example.org/give", quick_links: "Water | Water\nShelter | Housing",
-      about_contact_name: "Sam Rivera", about_contact_phone: "(555) 010-0199"
+      donate_url: "https://example.org/give", quick_links: "Water | Water\nShelter | Housing"
     } }
     assert_redirected_to edit_admin_settings_path
 
@@ -81,10 +84,6 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     assert_select "[data-email-reveal-address-value=?]", "help@example.org".reverse
     assert_select "p", text: "Jordan Lee"
     assert_select "a[href^='tel:']", count: 0
-    # The About page signs off with its own name and phone.
-    get "/about"
-    assert_select ".about-credit", text: /Sam Rivera/
-    assert_select ".about-credit a[href='tel:5550100199']", text: "(555) 010-0199"
     get "/about/donate"
     assert_select "p", text: /Aid Hub Inc\./
     assert_select "a[href='https://example.org/give']", text: "Donate online"

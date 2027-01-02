@@ -95,3 +95,13 @@ document.addEventListener('search', event => {
   setTimeout(() => { if (input.form.dataset.submitted !== 'true') input.form.requestSubmit(); });
 }, true);
 
+
+// A link to an FAQ answer ("/about/faq#20") opens it, not just scrolls to the folded question (bug bash 270102-007).
+function openLinkedAnswer() {
+  const answer = document.getElementById(location.hash.slice(1))
+  if (answer?.tagName !== "DETAILS") return
+  answer.open = true
+  answer.scrollIntoView()
+}
+window.addEventListener("hashchange", openLinkedAnswer)
+openLinkedAnswer()

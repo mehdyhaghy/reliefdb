@@ -257,8 +257,8 @@ en:
       help_hotline_html: If you run a hotline or manage facilities, we'd like this site to serve you and your users. We can update your information daily, or you can.
       help_volunteer_html: If you're a volunteer who would like to help find sites and enter useful data, start right away, or %{link} for guidance.
       help_voad: If you manage a VOAD or a charity/relief group, please contact us so we can take direction from you and help you respond to and recover from disasters in your area.
-      touch_text_html: If you have any questions or comments, please %{link}! We enjoy feedback and are working to make the site as easy to use and as useful as possible. I hope we have served you well.
-      coordinator: Database Coordinator
+      touch_text_html: If you have any questions or comments, please %{link}! We enjoy feedback and are working to make the site as easy to use and as useful as possible. We hope we have served you well.
+      sign_off_html: "Sincerely,<br>The Database Coordination Team"
   user:
     login:
       eyebrow: Relief Database

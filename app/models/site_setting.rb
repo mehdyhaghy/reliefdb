@@ -1,6 +1,9 @@
 # Site-wide settings edited by admins (one row). Until a row exists, the defaults
 # below reproduce the values the templates used to hard-code.
 class SiteSetting < ApplicationRecord
+  # The About page is signed by the team now (bug bash 270102-005); drop these columns in a later release.
+  self.ignored_columns += %w[about_contact_name about_contact_phone]
+
   CACHE_KEY = "site_settings/v2".freeze
   SEVERITIES = %w[info warning urgent].freeze
   EMAIL = URI::MailTo::EMAIL_REGEXP
@@ -17,8 +20,6 @@ class SiteSetting < ApplicationRecord
     contact_general_phone: "",
     contact_support_name: "",
     contact_support_email: "",
-    about_contact_name: "",
-    about_contact_phone: "",
     donate_payee: "Agaric",
     donate_address: "Citizen Action Team\nPO Box 2525\nActon, MA 01720",
     donate_url: "",
@@ -34,8 +35,8 @@ class SiteSetting < ApplicationRecord
 
   validates :site_name, :site_title, presence: true, length: { maximum: 60 }
   validates :site_tagline, :site_tagline_es, :site_tagline_fr, :site_tagline_pt, length: { maximum: 80 }
-  validates :contact_general_name, :contact_support_name, :about_contact_name, :donate_payee, length: { maximum: 120 }
-  validates :contact_general_phone, :about_contact_phone, length: { maximum: 40 }
+  validates :contact_general_name, :contact_support_name, :donate_payee, length: { maximum: 120 }
+  validates :contact_general_phone, length: { maximum: 40 }
   validates :donate_address, length: { maximum: 500 }
   validates :contact_general_email, :contact_support_email, :donate_email,
             format: { with: EMAIL, message: :not_email }, allow_blank: true

@@ -775,11 +775,6 @@ es:
           legend: Enlaces de “Buscar apoyo”
           label: Enlaces
           help: Uno por línea con el formato “Etiqueta | término de búsqueda de categoría”, por ejemplo “Comidas | Meals”. Cada enlace muestra los artículos disponibles en las categorías que contienen el término; “type:” y un tipo de centro, por ejemplo “Salud | type:Medical Facility”, muestra los centros de ese tipo. Hasta 12.
-        about:
-          legend: "Página Acerca de"
-          help: "El nombre y el teléfono al final de la página Acerca de. Déjalos en blanco para ocultarlos."
-          name: "Nombre"
-          phone: "Teléfono"
         contact:
           legend: Página de contacto
           general_name: "Consultas generales: nombre"

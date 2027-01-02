@@ -13,6 +13,7 @@ fr:
   layouts:
     footer:
       cookies: "Cookies"
+      not_vetted: "Nous ne vérifions pas les organisations"
       suggest: "Suggérer une organisation"
       language: Langue
       tagline: Relier les communautés à l’aide locale.

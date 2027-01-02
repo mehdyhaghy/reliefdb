@@ -775,11 +775,6 @@ fr:
           legend: "Liens « Trouver de l’aide »"
           label: Liens
           help: "Un par ligne sous la forme « Libellé | terme de recherche de catégorie », par exemple « Repas | Meals ». Chaque lien affiche les articles disponibles dans les catégories contenant le terme ; « type: » suivi d’un type d’établissement, par exemple « Médical | type:Medical Facility », liste plutôt les établissements de ce type. 12 maximum."
-        about:
-          legend: "Page À propos"
-          help: "Le nom et le téléphone à la fin de la page À propos. Laissez-les vides pour les masquer."
-          name: "Nom"
-          phone: "Téléphone"
         contact:
           legend: Page Contact
           general_name: "Renseignements généraux : nom"

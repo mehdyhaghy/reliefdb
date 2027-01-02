@@ -3,7 +3,7 @@
 module Admin
   class SettingsController < ApplicationController
     FIELDS = %i[site_name site_tagline site_tagline_es site_tagline_fr site_tagline_pt site_title contact_general_name contact_general_email contact_general_phone
-                contact_support_name contact_support_email about_contact_name about_contact_phone donate_payee donate_address donate_url donate_email
+                contact_support_name contact_support_email donate_payee donate_address donate_url donate_email
                 quick_links banner_enabled banner_message banner_link_url banner_link_text banner_severity
                 banner_starts_at banner_ends_at staff_ips mcp_enabled theme email_theme email_daily_limit].freeze
 

@@ -55,7 +55,7 @@
   </main>
 </div>
 
-<footer class="site-footer"><span><%= site_settings.site_title %> · <%= link_to t("layouts.footer.suggest"), contact_about_index_path(anchor: "suggest") %> · <%= link_to t("layouts.footer.cookies"), cookie_policy_path %></span><%= render "layouts/language_picker" %><span><%= t("layouts.footer.tagline") %></span></footer>
+<footer class="site-footer"><span><%= site_settings.site_title %> · <%= link_to t("layouts.footer.suggest"), contact_about_index_path(anchor: "suggest") %> · <%= link_to t("layouts.footer.cookies"), cookie_policy_path %> · <%= link_to t("layouts.footer.not_vetted"), faq_about_index_path(anchor: FaqEntry::VETTING_ID) %></span><%= render "layouts/language_picker" %><span><%= t("layouts.footer.tagline") %></span></footer>
 
 </body>
 </html>

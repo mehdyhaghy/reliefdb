@@ -112,11 +112,7 @@
   <section class="content-section" id="stay-in-touch">
     <h2><%= t(".touch_heading") %></h2>
     <p><%= t(".touch_text_html", link: link_to(t(".contact_us"), action: "contact")) %></p>
-    <%# The sign-off name and phone come from Admin › Settings. %>
-    <% settings = SiteSetting.current %>
-    <% if settings.about_contact_name.present? || settings.about_contact_phone.present? %>
-      <p class="signature about-credit"><%= safe_join([ settings.about_contact_name.presence, (t(".coordinator") if settings.about_contact_name.present?),
-                                                        (link_to(settings.about_contact_phone, "tel:#{settings.about_contact_phone.gsub(/[^+0-9]/, "")}") if settings.about_contact_phone.present?) ].compact, tag.br) %></p>
-    <% end %>
+    <%# Signed by the team, never a person's name or number (bug bash 270102-001 to 270102-005). %>
+    <p class="signature"><%= t(".sign_off_html") %></p>
   </section>
 </div>

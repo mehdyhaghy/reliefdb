@@ -775,11 +775,6 @@ en:
           legend: "“Find support” links"
           label: Links
           help: One per line as “Label | category search term”, for example “Meals | Meals”. Each link shows available items in categories containing the term; “type:” and a facility type, for example “Medical | type:Medical Facility”, lists facilities of that type instead. Up to 12.
-        about:
-          legend: "About page"
-          help: "The name and phone at the end of the About page. Leave both blank to hide them."
-          name: "Name"
-          phone: "Phone"
         contact:
           legend: Contact page
           general_name: "General inquiries: name"

@@ -257,8 +257,8 @@ pt-BR:
       help_hotline_html: "Se você cuida de uma linha de atendimento ou administra estabelecimentos, queremos que este site sirva a você e a quem você atende. Podemos atualizar suas informações todo dia, ou você mesmo pode fazer isso."
       help_volunteer_html: "Se você é voluntário e quer ajudar a encontrar locais e inserir dados úteis, comece agora mesmo ou %{link} para receber orientação."
       help_voad: "Se você coordena uma VOAD ou um grupo beneficente ou de ajuda, fale conosco para seguirmos suas orientações e ajudarmos você a responder a desastres na sua região e a se recuperar deles."
-      touch_text_html: "Se tiver dúvidas ou comentários, %{link}! Gostamos de receber opiniões e trabalhamos para deixar o site o mais fácil e útil possível. Espero que tenhamos ajudado você."
-      coordinator: "Coordenadora do banco de dados"
+      touch_text_html: "Se tiver dúvidas ou comentários, %{link}! Gostamos de receber opiniões e trabalhamos para deixar o site o mais fácil e útil possível. Esperamos ter ajudado você."
+      sign_off_html: "Atenciosamente,<br>A equipe de coordenação do banco de dados"
   user:
     login:
       eyebrow: "Banco de Dados de Ajuda"

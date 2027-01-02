@@ -257,8 +257,8 @@ es:
       help_hotline_html: Si atiende una línea de ayuda o administra centros, queremos que este sitio le sirva a usted y a sus usuarios. Podemos actualizar su información a diario, o puede hacerlo usted.
       help_volunteer_html: Si es voluntario y le gustaría ayudar a encontrar lugares e ingresar datos útiles, empiece ahora mismo, o %{link} para recibir orientación.
       help_voad: Si dirige una VOAD o un grupo benéfico o de ayuda, contáctenos para que podamos seguir sus indicaciones y ayudarle a responder a los desastres de su zona y recuperarse de ellos.
-      touch_text_html: Si tiene preguntas o comentarios, ¡%{link}! Valoramos sus opiniones y trabajamos para que el sitio sea lo más fácil de usar y útil posible. Espero que le hayamos sido de ayuda.
-      coordinator: Coordinadora de la base de datos
+      touch_text_html: Si tiene preguntas o comentarios, ¡%{link}! Valoramos sus opiniones y trabajamos para que el sitio sea lo más fácil de usar y útil posible. Esperamos haberle sido de ayuda.
+      sign_off_html: "Atentamente,<br>El equipo de coordinación de la base de datos"
   user:
     login:
       eyebrow: Base de datos de ayuda

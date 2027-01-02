@@ -269,6 +269,7 @@
       <% else %>
         <p class="muted small"><%= t(".contacts_hidden") %></p>
       <% end %>
+      <p class="small not-vetted"><%= link_to t("layouts.footer.not_vetted"), faq_about_index_path(anchor: FaqEntry::VETTING_ID) %></p>
     </section>
 
     <% capacity = { t(".capacity") => @shelter.access("capacity", current_user), t(".current_population") => @shelter.access("current_population", current_user),
