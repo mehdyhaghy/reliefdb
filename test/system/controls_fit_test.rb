@@ -55,17 +55,15 @@ class ControlsFitSystemTest < ApplicationSystemTestCase
     JS
   end
 
-  def assert_controls_fit(paths, who)
+  def assert_controls_fit(paths, who, locale)
     problems = []
-    SiteLanguage::ALL.each_key do |locale|
-      WIDTHS.each do |width|
-        current_window.resize_to(width, 900)
-        paths.each do |path|
-          # Other languages live under their prefix (/es, /fr, /pt-br); admin pages are English only.
-          visit(path.start_with?("/admin") ? path : SiteLanguage.prefixed(path, locale))
-          wait_for_rich_editors
-          evaluate_script(CLIPPED_CONTROLS_JS).each { |problem| problems << "#{who}, #{locale}, #{width}px, #{path}: #{problem}" }
-        end
+    WIDTHS.each do |width|
+      current_window.resize_to(width, 900)
+      paths.each do |path|
+        # Other languages live under their prefix (/es, /fr, /pt-br); admin pages are English only.
+        visit(path.start_with?("/admin") ? path : SiteLanguage.prefixed(path, locale))
+        wait_for_rich_editors
+        evaluate_script(CLIPPED_CONTROLS_JS).each { |problem| problems << "#{who}, #{locale}, #{width}px, #{path}: #{problem}" }
       end
     end
     assert_empty problems, "Controls cut off at the page edge:\n#{problems.uniq.join("\n")}"
@@ -73,19 +71,22 @@ class ControlsFitSystemTest < ApplicationSystemTestCase
     current_window.resize_to(1400, 1000)
   end
 
-  test "controls fit the window for visitors" do
-    # The email preferences page opened from an email's link (no sign-in).
-    assert_controls_fit(PAGES + [ "/email/preferences/#{users(:bob).generate_token_for(:email_preferences)}" ], "visitor")
-  end
+  # One test per language, so they can run side by side.
+  SiteLanguage::ALL.each_key do |locale|
+    test "controls fit the window for visitors in #{locale}" do
+      # The email preferences page opened from an email's link (no sign-in).
+      assert_controls_fit(PAGES + [ "/email/preferences/#{users(:bob).generate_token_for(:email_preferences)}" ], "visitor", locale)
+    end
 
-  test "controls fit the window for signed-in admins" do
-    visit "/user/login"
-    fill_in "user_login", with: "bob"
-    fill_in "user_password", with: "atest"
-    find("input[type=submit]").click
-    assert_no_current_path "/user/login"
-    # A campaign's edit page with the bulk finder showing results (bug bash 261204-003).
-    campaign = Campaign.create!(name: "Fit Check Network", status: "active", network: true)
-    assert_controls_fit(PAGES + ADMIN_PAGES + [ "/user/#{users(:bob).id}/edit", "/admin/campaigns/#{campaign.slug}/edit?find=test+shelter" ], "admin")
+    test "controls fit the window for signed-in admins in #{locale}" do
+      visit "/user/login"
+      fill_in "user_login", with: "bob"
+      fill_in "user_password", with: "atest"
+      find("input[type=submit]").click
+      assert_no_current_path "/user/login"
+      # A campaign's edit page with the bulk finder showing results (bug bash 261204-003).
+      campaign = Campaign.create!(name: "Fit Check Network", status: "active", network: true)
+      assert_controls_fit(PAGES + ADMIN_PAGES + [ "/user/#{users(:bob).id}/edit", "/admin/campaigns/#{campaign.slug}/edit?find=test+shelter" ], "admin", locale)
+    end
   end
 end

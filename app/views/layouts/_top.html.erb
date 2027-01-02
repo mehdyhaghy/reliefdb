@@ -1,3 +1,14 @@
+<%# The main links: a row on wider screens; on phones they are in the menu, so the page starts higher (bug bash 261016-04). %>
+<%# Help & FAQ in the main menu once the FAQ was ready (bug bash 261020-006). %>
+<% main_links = [
+     [ t(".home"), root_path, controller_name == "map" ],
+     [ t(".campaigns"), campaigns_path, controller_path == "campaigns" && action_name != "networks" ],
+     [ t(".networks"), networks_path, controller_path == "campaigns" && action_name == "networks" ],
+     [ t(".facilities"), { controller: "/facilities", action: "list" }, controller_name.in?(%w[facilities shelters]) ],
+     [ t(".availability"), { controller: "/conditions", action: "listall" }, controller_name == "conditions" ],
+     [ t(".categories"), { controller: "/items", action: "list" }, controller_name.in?(%w[items categories]) ],
+     [ t(".help"), { controller: "/about", action: "help" }, controller_name == "about" && action_name.start_with?("help") ]
+   ] %>
 <header id="header" class="main-header<%= " signed-out" unless current_user %>">
   <div class="header-container">
     <div class="header-bar">
@@ -7,14 +18,9 @@
       <% end %>
 
       <nav class="main-nav primary-links" aria-label="<%= t(".main_navigation") %>">
-        <%= link_to t(".home"), root_path, class: "main-nav-link", aria: { current: (controller_name == "map" ? "page" : nil) } %>
-        <%= link_to t(".campaigns"), campaigns_path, class: "main-nav-link", aria: { current: (controller_path == "campaigns" && action_name != "networks" ? "page" : nil) } %>
-        <%= link_to t(".networks"), networks_path, class: "main-nav-link", aria: { current: (controller_path == "campaigns" && action_name == "networks" ? "page" : nil) } %>
-        <%= link_to t(".facilities"), { controller: "/facilities", action: "list" }, class: "main-nav-link", aria: { current: (controller_name.in?(%w[facilities shelters]) ? "page" : nil) } %>
-        <%= link_to t(".availability"), { controller: "/conditions", action: "listall" }, class: "main-nav-link", aria: { current: (controller_name == "conditions" ? "page" : nil) } %>
-        <%= link_to t(".categories"), { controller: "/items", action: "list" }, class: "main-nav-link", aria: { current: (controller_name.in?(%w[items categories]) ? "page" : nil) } %>
-        <%# Help & FAQ in the main menu once the FAQ was ready (bug bash 261020-006). %>
-        <%= link_to t(".help"), { controller: "/about", action: "help" }, class: "main-nav-link", aria: { current: (controller_name == "about" && action_name.start_with?("help") ? "page" : nil) } %>
+        <% main_links.each do |label, target, current| %>
+          <%= link_to label, target, class: "main-nav-link", aria: { current: ("page" if current) } %>
+        <% end %>
       </nav>
 
       <div class="header-actions">
@@ -47,6 +53,13 @@
                 <%= link_to t(".data_quality"), data_quality_admin_index_path, class: "nav-link" if current_user.priv_write && !current_user.priv_admin %>
               </div>
             <% end %>
+            <% unless current_user %>
+              <div class="phone-links">
+                <% main_links.each do |label, target, current| %>
+                  <%= link_to label, target, class: "nav-link", aria: { current: ("page" if current) } %>
+                <% end %>
+              </div>
+            <% end %>
             <div class="brand-links">
               <%= link_to t(".quick_start"), { controller: "/quick/start" }, class: "nav-link" %>
               <%= link_to t(".about"), { controller: "/about" }, class: "nav-link" %>
@@ -58,6 +71,19 @@
             <% end %>
           </nav>
         </details>
+        <%# Signed in, the picture opens the account menu, so phones get a menu button of its own for the main links. %>
+        <% if current_user %>
+          <details class="header-menu phone-menu">
+            <summary class="menu-button" aria-label="<%= t(".menu") %>"><%= icon "menu-2" %></summary>
+            <nav class="top-nav" aria-label="<%= t(".main_navigation") %>">
+              <div class="phone-links">
+                <% main_links.each do |label, target, current| %>
+                  <%= link_to label, target, class: "nav-link", aria: { current: ("page" if current) } %>
+                <% end %>
+              </div>
+            </nav>
+          </details>
+        <% end %>
       </div>
     </div>
 

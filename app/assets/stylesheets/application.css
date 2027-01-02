@@ -766,6 +766,11 @@ table.data-grid[hidden] { display: none !important; }
 .announcement-message { flex: 1 1 260px; overflow-wrap: anywhere; }
 .announcement-link { font-weight: 600; color: inherit; }
 .announcement-dismiss { margin-left: auto; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; border-radius: var(--radius-md); }
+/* Phones: the text flows in full beside the "x", instead of leaving it a row of its own (bug bash 261016-04). */
+@media (max-width: 700px) {
+  .announcement-inner { display: block; position: relative; padding: 9px 52px 9px 16px; font-size: 14px; line-height: 1.4; }
+  .announcement-dismiss { position: absolute; top: 0; right: 4px; }
+}
 .announcement-dismiss:hover, .announcement-dismiss:focus-visible { background: rgb(0 0 0 / 8%); }
 .announcement-info { background: var(--color-info-soft); color: var(--color-info); border-color: var(--color-info-line); }
 .announcement-warning { background: var(--color-warning-soft); color: var(--color-warning); border-color: var(--color-warning-line); }
@@ -951,7 +956,16 @@ summary.avatar:hover, summary.avatar:focus-visible, .menu-button:hover { box-sha
   .header-bar .site-brand { font-size: 20px; }
   .header-bar .brand-subtitle { display: none; }
   .header-actions { gap: 6px; }
+  /* The main links are in the menu, so the page starts higher (bug bash 261016-04). */
+  #header .primary-links { display: none; }
+  .header-menu[open] .top-nav { width: min(280px, calc(100vw - 80px)); }
+  .top-nav .nav-link { padding: 11px 12px; }
+  #header .header-bar { padding-bottom: 6px; }
 }
+.top-nav .phone-links { display: flex; flex-direction: column; gap: 4px; }
+@media (min-width: 701px) { .top-nav .phone-links, .phone-menu { display: none; } }
+@media (max-width: 700px) { .top-nav .phone-links + .brand-links { border-top: 1px solid var(--color-line); padding-top: 8px; margin-top: 4px; } }
+.top-nav .nav-link[aria-current=page] { background: var(--color-primary-soft); color: var(--color-primary-ink); font-weight: 600; }
 #main > :last-child, #main > :last-child > :last-child { margin-bottom: 0; }
 /* Admin lists: compact action buttons side by side; phones show each row as a card. */
 .nowrap { white-space: nowrap; }
