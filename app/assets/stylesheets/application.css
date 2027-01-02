@@ -1045,8 +1045,9 @@ summary.avatar:hover, summary.avatar:focus-visible, .menu-button:hover { box-sha
 .grid-tools .grid-page-size { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; white-space: nowrap; font-size: 14px; }
 .grid-tools .grid-page-size select, .grid-tools .grid-page-size input { width: auto; min-height: 0; height: 36px; padding: 2px 6px; }
 .grid-tools .grid-page-size input { width: 5em; }
-/* A thin line between rows, so rows of the same facility color can be told apart (bug bash 261215-002). */
-.results-grid .ag-row { border-bottom: 1px solid color-mix(in srgb, var(--color-table-ink) 28%, transparent); }
-@media (min-width: 701px) { .server-results tbody td, table.data-grid tbody td { border-bottom: 1px solid color-mix(in srgb, var(--color-table-ink) 28%, transparent); } }
+/* A thin line between rows, so rows of the same facility color can be told apart (bug bash 261215-002).
+   A plain color: color-mix needs Chrome 111, and older browsers drop the whole line. */
+.results-grid .ag-row { border-bottom: 1px solid var(--color-table-line); }
+@media (min-width: 701px) { .server-results tbody td, table.data-grid tbody td { border-bottom: 1px solid var(--color-table-line); } }
 /* Search boxes show their clear "x" whenever they hold text, not only on hover (bug bash 261209-006). */
 input[type=search]:not(:placeholder-shown)::-webkit-search-cancel-button { opacity: 1; pointer-events: auto; cursor: pointer; }
