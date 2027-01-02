@@ -18,34 +18,71 @@
 /deploy/secrets/
 /deploy/ssl/
 /deploy/backup/
+# Env files anywhere else too, like deploy/host.env and deploy/cloudflare.env.
+*.env
+.env
+.env.*
+!.env.*.example
 # Per-directory env and local tool configs (direnv, MCP clients) often hold tokens.
-/.envrc
+.envrc
 /.mcp.json
+# Password and sign-in files of command-line tools.
+.netrc
+.pgpass
+.npmrc
+.aws/
+.ssh/
+*credentials*.json
+*service-account*.json
+client_secret*.json
 
 # Keys and certificates, wherever they are.
 /config/credentials/*.key
 *.pem
 *.key
+*.crt
+*.cer
+*.csr
+*.der
+*.ppk
+*.gpg
+*.asc
 *.p12
 *.pfx
 *.jks
 *.keystore
 id_rsa*
 id_ed25519*
+id_ecdsa*
 
 # Database dumps, backups and data exports (they hold people's contact details).
 *.dump
-*.sql.gz
+*.sql
+*.sql.*
+*.pgdump
+*.rdb
+*.aof
+*.tar
+*.tar.*
+*.tgz
+*.zip
+*.7z
+*.bundle
 *.sqlite3
 *.sqlite3-*
 /backups/
 /reports/
+*.xls
 *.xlsx
+*.tsv
 *.csv
 !/test/fixtures/**/*.csv
 
 # Ignore all logfiles and tempfiles.
 *.log
+*.log.*
+# Recorded browser traffic holds cookies and form contents.
+*.har
 /log/*
 /tmp/*
 !/log/.keep
@@ -109,6 +146,3 @@ __pycache__/
 
 # Editor settings
 /.vscode/
-/deploy/host.env
-
-/deploy/cloudflare.env

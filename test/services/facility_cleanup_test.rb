@@ -14,8 +14,8 @@ class FacilityCleanupTest < ActiveSupport::TestCase
 
   test "archives junk and keeps real names" do
     junk = [ facility("delete"), facility("Duplicate record"), facility("Delete1"), facility("BLANK"), facility("."), facility("dupe of 5628"),
-             facility("test"), facility("TESTING"), facility("Terra Test"), facility("SERVER MIGRATION TEST, please ignore"),
-             facility("Katie Rast’s Test Site"), facility("Sawyerville Relief Center (DUPLICATE RECORD - CHECK)") ]
+             facility("test"), facility("TESTING"), facility("SERVER MIGRATION TEST, please ignore"),
+             facility("Pat Doe’s Test Site"), facility("Sawyerville Relief Center (DUPLICATE RECORD - CHECK)") ]
     keep = [ facility("Dupont Community Center"), facility("COVID-19 Test Site Finder"), facility("HC PM Test 2"),
              facility("Food Bank (possible duplicate)") ]
     result = FacilityCleanup.new(apply: true).run

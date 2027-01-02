@@ -11,16 +11,18 @@ One server runs everything with Docker Compose. Only Pingap is reachable from th
 ## Features
 
 - **Facilities**: searchable grid (recently updated first, 100 rows a page) by name, city, state or country name, with a campaign filter; Website in the first view; printable resource book (PDF, up to 50 pages of the most recently updated open facilities). Facility pages: items first (long lists fold), about and notes beside them, contacts, map and change history; management tools last.
-- **Availability/Needs**: per-item grid with an item search, a place search and a multi-select item filter; a "Showing" line says what the list is narrowed to. Need/availability matches start within 50 miles (10/250/any; shown in km on non-English pages), with the radius on the map.
+- **Availability/Needs**: per-item grid with an item search, a place search and a multi-select item filter; a "Showing" line under the title says what the list is narrowed to, so item links can be shared. "Add several items" lists items in folded categories. Need/availability matches start within 50 miles (10/250/any; shown in km on non-English pages), with the radius on the map.
 - **Lists follow the tab**: the place search and country/state/city filters carry between Facilities, Availability/Needs and the map in the same browser tab; Reset clears them.
-- **Map** (home, `/map`): Leaflet + OpenStreetMap; opens on the whole world; search by name, city, country or item; near a place or the browser's location; filter by campaign; "View list" opens the same facilities as a list. Facilities without an address are placed at their city, state or country (lighter marker). The URL keeps the view, so links can be shared.
+- **Map** (home, `/map`): Leaflet + OpenStreetMap; opens on the whole world; search by name, city, country or item; near a place or the browser's location; filter by campaign; "View list" opens the same facilities as a list. Place names are in the page's language. Facilities without an address are placed at their city, state or country (lighter marker). The URL keeps the view, so links can be shared.
 - **Campaigns** (`/campaigns`): Natural Disasters (by when the first facility joined) and On-going Causes (by latest activity); facilities join them; recent campaigns on the home page; printable PDF guide per campaign; admins add them from the page.
-- **Accounts**: read, write, new-facility, sensitive-read and admin privileges; bcrypt with transparent legacy-password migration; signing in or out keeps the page; saved searches (up to 1000, renamable).
-- **Admin**: users, site settings and announcement banner, campaigns, activity dashboard, data quality worklists (CSV), full facility export (XLSX), categories, FAQ, Quick Start (rich text editor, no HTML), backups (scheduled and on demand), sent mail.
+- **Suggestions**: anyone can suggest an organization or send feedback from the Contact page, without an account; admins handle them in Admin › Suggestions. Every page links to the FAQ answer on vetting: organizations are listed, not vetted.
+- **Accounts**: read, write, new-facility, sensitive-read and admin privileges; bcrypt with transparent legacy-password migration; signing in or out keeps the page; saved searches (up to 1000, renamable) and favorites.
+- **Admin**: users, site settings and announcement banner, announcement emails, campaigns, activity dashboard, data quality worklists (CSV), full facility export (XLSX), categories, FAQ, Quick Start (rich text editor, no HTML), backups (scheduled and on demand), sent mail.
 - **Languages**: English, Latin American Spanish (`/es`, `es-419`), Standard International French (`/fr`) and Brazilian Portuguese (`/pt-br`), one address per language with hreflang and sitemaps; admin pages are English only. Distances in miles on English pages, km elsewhere.
 - **Addresses worldwide**: postal codes as written locally; the US state, County and the 5-digit/ZIP+4 check apply to US facilities only, which keep their ZIP and state data quality checks.
 - **Agents**: public JSON search API (`/api/facilities`, `/api/availability`), a public read-only MCP server (`/mcp`, Streamable HTTP, stateless; limited per address, per day and in total, with an admin switch and usage in Admin › Activity) and the same tools as WebMCP for AI assistants in the browser.
-- **Phones**: result grids become cards; pages fit 390 px.
+- **Phones**: the main links are in the menu, the home page search folds its less used fields under "More options", result grids become cards; pages fit 360 px.
+- **Browsers**: Chrome and Firefox 100, Safari 15.4, Opera 85 and newer. Older CSS support matters: some editors use Chrome 109 on Windows 7.
 
 ## Stack and licenses
 

@@ -20,9 +20,11 @@ bin/rails db:test:prepare test
 bun install                          # once: Biome and Playwright (dev tools only; the app has no JS build)
 bunx playwright install chromium-headless-shell   # once, and after each Playwright update
 bin/rails test:system                # headless Chromium through Playwright
-bin/lint                             # RuboCop, erb_lint, Biome and Brakeman; expected: no offenses
+bin/lint                             # RuboCop, erb_lint, Biome and Brakeman; expected: only the 2 Brakeman warnings below
 (cd deploy/backups && python3 -m unittest)
 ```
+
+Brakeman lists two possible SQL injections that were reviewed on 2027-01-02 and are false alarms, so `bin/lint` ends with an error status: `Announcement.audience_users` (every place is quoted by `sanitize_sql_array`) and `VisitorStatsReport#grouped` (column names come from the code only). Look into any other warning.
 
 PDF tests need `typst` on `PATH` (in both images; `TYPST_BIN` overrides).
 

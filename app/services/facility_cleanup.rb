@@ -7,7 +7,7 @@ class FacilityCleanup
   JUNK_NAME = /\A[\W_]*(delete|deleted|dupe?|duplicate|blank)(\d|[\W_]|\z)/i
   # Throwaway test entries and records marked as duplicates; real records that merely
   # mention testing ("COVID-19 Test Site Finder") are left alone.
-  TEST_NAME = /\A\s*(test(ing)?|terra\s*test|dfsfstest facility)\s*\z|please ignore|\A\S+.*['’]s test site\z|duplicate record/i
+  TEST_NAME = /\A\s*(test(ing)?|dfsfstest facility)\s*\z|please ignore|\A\S+.*['’]s test site\z|duplicate record/i
   # Names that only flag a record for review; reported, never archived automatically.
   REVIEW_NAME = /\b(delete|deleted|duplicate|dupe)\b|\A\s*test\s*\z/i
   ADDRESS_STATE = /,?\s*\b([A-Z]{2})\.?\s+(\d{5})(?:-\d{4})?\b/

@@ -19,10 +19,10 @@ class EmailPreferencesController < ApplicationController
   end
 
   # The mail program's Unsubscribe button. A kind turns off that type; none turns off all email.
-  # A GET (a person opening the address) shows the preferences instead, since link checkers
-  # and previews open links too.
+  # Anything but a POST (a person opening the address) shows the preferences instead, since link
+  # checkers and previews open links too, some with a HEAD request.
   def unsubscribe
-    return redirect_to(email_preferences_path(token: params[:token])) if request.get?
+    return redirect_to(email_preferences_path(token: params[:token])) unless request.post?
     kind = params[:kind].to_s
     if EmailPreference::KINDS.key?(kind)
       @user.update_email_preferences(kinds: { kind => false })
@@ -48,7 +48,7 @@ class EmailPreferencesController < ApplicationController
     @user = User.find_by_token_for(:email_preferences, params[:token].to_s)
     @user = nil if @user && @user.deleted != 0
     return if @user
-    return head(:not_found) if action_name == "unsubscribe" && !request.get?
+    return head(:not_found) if action_name == "unsubscribe" && request.post?
     @title = t("email_preferences.invalid.title")
     render "invalid", status: :not_found
   end

@@ -52,6 +52,9 @@ class EmailPreferencesTest < ActionDispatch::IntegrationTest
   end
 
   test "one-click unsubscribe turns off that type with a POST, and a GET only shows the page" do
+    head email_unsubscribe_path(token: @token) # mail scanners check links this way
+    assert_response :redirect
+    assert_nil User.find_by_token_for(:email_preferences, @token).emails_off_at
     get email_unsubscribe_path(token: @token, kind: "announcements")
     assert_redirected_to email_preferences_path(token: @token)
     assert @user.reload.wants_email?(:announcements)

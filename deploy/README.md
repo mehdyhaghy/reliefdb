@@ -24,6 +24,19 @@ It snapshots the database first (keeping the newest 3 snapshots in `deploy/backu
 
 Inspect: `docker compose --env-file .env.production -f deploy/docker-compose.prod.yml ps` (or `logs --tail=100 web`).
 
+## Server upkeep
+
+- **Docker and Ubuntu updates**: Docker updates restart every container and kernel updates need a reboot, so do both together at a quiet hour (about 80 seconds offline on 2027-01-02). Take a snapshot first (see Data tasks), then as root:
+
+  ```sh
+  apt-get update
+  apt-get install --only-upgrade docker-ce docker-ce-cli containerd.io docker-compose-plugin
+  reboot
+  ```
+
+  All containers come back on their own. Then check `docker ps`, `swapon --show` and the site. `/var/run/reboot-required` exists when Ubuntu is waiting for a reboot.
+- **Swap**: keep at least twice the memory. `deploy/add_swap.sh` brings the total to `SWAP_GB` (default 8) without turning off the swap in use.
+
 ## Configuration
 
 | Variable | Purpose |
@@ -48,6 +61,8 @@ The site's address is `reliefdb.org` (A records for `@` and `www` point at the s
 One Let's Encrypt certificate covers `reliefdb.org` and `www.reliefdb.org`; it lives in `deploy/ssl/cert.pem` and `deploy/ssl/key.pem`. The droplet renews it with certbot (standalone): hooks in `/etc/letsencrypt/renewal-hooks/{pre,deploy,post}/reliefdb.sh` stop Pingap, copy the new certificate into `deploy/ssl/` (`deploy/certbot_deploy_hook.sh`), and start Pingap. Check with `certbot certificates`; test renewal with `certbot renew --dry-run`.
 
 The site is HTTPS-only: port 80 serves nothing but a `308` redirect to HTTPS, Rails forces SSL and sends HSTS (one year, subdomains), and cookies are `Secure`. Keep port 80 open: certbot renews through it and typed `http://` addresses need the redirect. HSTS preload is deliberately not used: it is hard to undo once browsers ship it.
+
+TLS 1.2 is the oldest version accepted, and 1.3 is used when the browser has it: `tls_min_version` in `deploy/pingap/production.toml`, and **Minimum TLS Version** at Cloudflare (SSL/TLS → Edge Certificates), which answers visitors while the site is behind it.
 
 ## Mail
 
