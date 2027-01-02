@@ -421,6 +421,7 @@ es:
       country_label: "en"
       search: "Buscar"
       include_closed: "Incluir cerrados"
+      more_options: "Más opciones"
       map_label: "Mapa de centros"
       nearest_label: "Centros más cercanos"
       nearest_heading: "Más cercanos en la vista"

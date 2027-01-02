@@ -421,6 +421,7 @@ fr:
       country_label: "dans"
       search: "Rechercher"
       include_closed: "Inclure les fermés"
+      more_options: "Plus d’options"
       map_label: "Carte des établissements"
       nearest_label: "Établissements les plus proches"
       nearest_heading: "Les plus proches dans la vue"

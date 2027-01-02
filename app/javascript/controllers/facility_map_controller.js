@@ -26,7 +26,7 @@ const tn = (key, count, vars = {}) => {
 }
 
 export default class extends Controller {
-  static targets = ["map", "query", "type", "closed", "close", "place", "country", "status", "list", "listLink"]
+  static targets = ["map", "query", "type", "closed", "close", "place", "country", "status", "list", "listLink", "form", "moreToggle"]
   static values = { url: String, detailsUrl: String, locateUrl: String, reverseUrl: String, showUrl: String, campaign: String, country: String, state: String, town: String, item: String, category: String, kind: String }
 
   connect() {
@@ -109,6 +109,17 @@ export default class extends Controller {
     this.search()
   }
 
+  // Phones: shows or hides the fields under "More options".
+  toggleMore() {
+    this.showMore(!this.formTarget.classList.contains("is-open"))
+  }
+
+  showMore(open) {
+    if (!this.hasMoreToggleTarget) return
+    this.formTarget.classList.toggle("is-open", open)
+    this.moreToggleTarget.setAttribute("aria-expanded", open)
+  }
+
   // "Search [what] near [where]": with a place, load the matches and center on the place.
   async find(event) {
     event?.preventDefault()
@@ -147,6 +158,8 @@ export default class extends Controller {
   async load({ fit = false, push = false } = {}) {
     const params = this.searchParams()
     this.updateUrl({ push })
+    // A filter in use is never left folded away (the color key and Back can set one).
+    if (this.typeTarget.value || params.get("close") === "1" || params.get("closed") === "1") this.showMore(true)
     this.statusTarget.textContent = t("facility_map.loading")
     try {
       const response = await fetch(`${this.urlValue}?${params}`, { headers: { Accept: "application/json" } })

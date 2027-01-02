@@ -23,10 +23,13 @@
   <% if @list_filters.any? %>
     <p class="map-campaign-filter"><%= t(".list_filter_html", filters: tag.strong(@list_filters.join(" · "))) %> · <%= link_to t(".show_all"), map_path(link_query_parameters.slice("q", "type")) %></p>
   <% end %>
-  <form class="map-search map-find" data-action="submit->facility-map#find" role="search" aria-label="<%= t(".search_form") %>">
+  <%# Phones fold the less used fields under "More options" so the map starts higher (bug bash 261016-04);
+      open when one of them narrows the map, so no filter is active unseen. %>
+  <% more_open = params[:type].present? || close_spellings? || params[:closed] == "1" %>
+  <form class="map-search map-find<%= " is-open" if more_open %>" data-facility-map-target="form" data-action="submit->facility-map#find" role="search" aria-label="<%= t(".search_form") %>">
     <span class="map-pair"><label for="map-q" class="map-inline-label"><%= t(".search_label") %></label>
     <input autocomplete="off" type="search" id="map-q" name="q" value="<%= params[:q] %>" placeholder="<%= t(".search_placeholder") %>" data-facility-map-target="query" maxlength="100"></span>
-    <span class="map-pair"><label for="map-type" class="map-inline-label"><%= t(".type_label") %></label>
+    <span class="map-pair map-more"><label for="map-type" class="map-inline-label"><%= t(".type_label") %></label>
     <select id="map-type" name="type" data-facility-map-target="type" data-action="change->facility-map#search">
       <option value=""><%= t(".all_types") %></option>
       <% @types.each do |value, label| %>
@@ -38,16 +41,17 @@
       <input autocomplete="off" type="text" id="map-place" name="near" value="<%= params[:near] %>" placeholder="<%= t(".place_placeholder") %>" data-facility-map-target="place" maxlength="120">
       <button type="button" class="map-locate-me" data-action="facility-map#useMyLocation" title="<%= t(".use_my_location") %>" aria-label="<%= t(".use_my_location") %>"><%= icon "current-location" %></button>
     </span></span>
-    <span class="map-pair"><label for="map-country" class="map-inline-label"><%= t(".country_label") %></label>
+    <span class="map-pair map-more"><label for="map-country" class="map-inline-label"><%= t(".country_label") %></label>
     <% country = params[:country].to_s.upcase.presence_in([ Country::WORLDWIDE, *Country::NAMES.keys ]) || map_start_country %>
     <select id="map-country" name="country" data-facility-map-target="country" data-action="change->facility-map#changeCountry">
       <%= options_for_select(Country.options, country) %>
     </select></span>
     <button type="submit" class="btn btn-primary"><%= icon "search" %> <%= t(".search") %></button>
     <%= link_to map_list_path(link_query_parameters.slice("q", "close", "type", "campaign", "state", "town", "item", "country")), class: "btn btn-secondary", data: { facility_map_target: "listLink" } do %><%= icon "list" %> <%= t(".view_list") %><% end %>
-    <label class="map-checkbox"><input type="checkbox" name="close" value="1" data-facility-map-target="close" data-action="change->facility-map#find" <%= "checked" if close_spellings? %>> <%= t("shared.close_spellings") %></label>
+    <button type="button" class="btn btn-secondary map-more-toggle" data-facility-map-target="moreToggle" data-action="facility-map#toggleMore" aria-expanded="<%= more_open %>"><%= icon "chevron-down" %> <%= t(".more_options") %></button>
+    <label class="map-checkbox map-more"><input type="checkbox" name="close" value="1" data-facility-map-target="close" data-action="change->facility-map#find" <%= "checked" if close_spellings? %>> <%= t("shared.close_spellings") %></label>
     <% if current_user %>
-    <label class="map-checkbox"><input type="checkbox" name="closed" value="1" data-facility-map-target="closed" data-action="change->facility-map#search" <%= "checked" if params[:closed] == "1" %>> <%= t(".include_closed") %></label>
+    <label class="map-checkbox map-more"><input type="checkbox" name="closed" value="1" data-facility-map-target="closed" data-action="change->facility-map#search" <%= "checked" if params[:closed] == "1" %>> <%= t(".include_closed") %></label>
     <% end %>
   </form>
   <p class="map-status" role="status" aria-live="polite" data-facility-map-target="status"></p>

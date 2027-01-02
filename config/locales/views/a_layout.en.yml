@@ -421,6 +421,7 @@ en:
       country_label: "in"
       search: "Search"
       include_closed: "Include closed"
+      more_options: "More options"
       map_label: "Map of facilities"
       nearest_label: "Nearest facilities"
       nearest_heading: "Nearest in view"

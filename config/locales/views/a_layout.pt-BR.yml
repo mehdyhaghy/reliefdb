@@ -421,6 +421,7 @@ pt-BR:
       country_label: "em"
       search: "Buscar"
       include_closed: "Incluir fechados"
+      more_options: "Mais opções"
       map_label: "Mapa de estabelecimentos"
       nearest_label: "Estabelecimentos mais próximos"
       nearest_heading: "Mais próximos na tela"

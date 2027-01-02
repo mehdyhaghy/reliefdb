@@ -387,6 +387,15 @@ table.data-grid[hidden] { display: none !important; }
   .facility-map .map-near-field { flex: 1 1 auto; min-width: 0; }
 }
 .map-inline-label { font-size: 14px; font-weight: 600; }
+/* Phones: search, near and the buttons first; the other fields unfold below "More options" (bug bash 261016-04). */
+.facility-map .map-more-toggle { display: none; }
+@media (max-width: 600px) {
+  .facility-map .map-more-toggle { display: inline-flex; order: 1; border-color: transparent; background: transparent; padding-left: 4px; }
+  .facility-map .map-more-toggle .icon { transition: transform .15s; }
+  .facility-map .is-open .map-more-toggle .icon { transform: rotate(180deg); }
+  .facility-map .map-more { order: 2; }
+  .facility-map .map-find:not(.is-open) .map-more { display: none; }
+}
 .map-checkbox, .list-checkbox { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; white-space: nowrap; }
 .map-status { margin: 6px 0 10px; color: var(--color-ink-soft); font-size: 14px; min-height: 1.4em; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
